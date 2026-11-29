@@ -97,6 +97,8 @@
         trackEvent("phone_call_click", { page_path: location.pathname, link_url: href });
       } else if (href.includes("wa.me/")) {
         trackEvent("whatsapp_click", { page_path: location.pathname, link_url: href });
+      } else if (href.startsWith("mailto:")) {
+        trackEvent("email_click", { page_path: location.pathname, link_url: href });
       }
     });
 
@@ -114,6 +116,14 @@
         trackEvent("mirzapur_3d_zone_select", {
           page_path: location.pathname,
           zone: zoneBtn.getAttribute("data-mzp-zone")
+        });
+        return;
+      }
+      const toolBtn = event.target.closest && event.target.closest("[data-track-tool]");
+      if (toolBtn) {
+        trackEvent("interactive_tool_used", {
+          page_path: location.pathname,
+          tool: toolBtn.getAttribute("data-track-tool")
         });
       }
     });

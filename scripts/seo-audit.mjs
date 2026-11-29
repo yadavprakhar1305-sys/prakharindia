@@ -196,6 +196,9 @@ function runAudit() {
     }
 
     const content = checkContentAndSchema(html, relPath, issues, warnings);
+    if (/aggregateRating/i.test(html) && !/data-verified-reviews=["']true["']/i.test(html)) {
+      warnings.push("Unverified AggregateRating schema without visible verified reviews");
+    }
     const links = checkImagesAndLinks(html, relPath, issues, warnings, inboundCounts);
 
     let infraScore = 0;

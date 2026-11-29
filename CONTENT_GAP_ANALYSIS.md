@@ -1,22 +1,32 @@
-# Content Gap & Intent Alignment Analysis — Prakhar India
+# Content Gap & Search Intent Alignment Analysis — Prakhar India
 
-## 1. Existing Page Optimization Wins (Completed — Avoided Duplicate Pages)
-Instead of spinning up duplicate URLs that cannibalize rankings, existing assets were upgraded directly:
-1. **`blog/turnkey-house-construction-vs-local-thekedar-up.html` (Thin Content `309` Words -> Expanded `950+` Words):** Closed the informational comparison gap by adding a 6-row specification table (`₹1,450–₹2,400 Turnkey` vs `₹220–₹320 Labour`), 5 hidden oral-thekedari traps, a stamped agreement checklist, and visible FAQs.
-2. **`blog/construction-cost-per-sqft-uttar-pradesh.html` (Pos 1.75 Zero-Click Gap):** Added `BreadcrumbList` schema, tightened title/meta to prevent mobile truncation, and added an inline Cost Estimator CTA linking readers to `/#estimator`.
-3. **`blog/best-residential-localities-in-prayagraj.html` (Landmark Query Leak):** Rewrote title (`Prayagraj Colony List & Posh Areas (2026 Plot Rates)`) and meta description so hospital/building searchers (`park hospital`, `indira bhawan`) filter out while colony plot seekers convert.
-4. **`pages/plots-in-lucknow.html` (Pos 25–62 Gap):** Added a 2026 Corridor Benchmark Matrix comparing `Gomti Nagar Ext`, `Sultanpur Road`, `Raebareli Road (SGPGI)`, and `Kisan Path`.
-5. **6 Cloned Regional Hubs (`agra`, `bareilly`, `ghaziabad`, `gorakhpur`, `jhansi`, `kanpur`):** Eliminated `94.9–95.9%` doorway similarity by authoring genuine 480+ word city engineering, soil strata, development authority, and corridor pricing modules per page.
+**Audit Baseline:** `2026-11-30` GSC ZIP (`112` clicks / `3,438` impressions over 92 days; `Pages.csv` `53` active URLs)  
+**Core Rule Applied:** Upgrade & consolidate existing ranking URLs first (`0` cannibalizing clones created); reserve new URLs strictly for unserved distinct intents.
 
-## 2. Strategic Content Gaps Still Missing (Prioritized for 90-Day Roadmap)
-Every item below satisfies a **distinct search intent** with zero cannibalization of existing URLs:
+---
 
-| Gap # | Missing Topic / Asset | Distinct Search Intent | Why Competitors Rank Above Us | Recommended Execution |
-| :--- | :--- | :--- | :--- | :--- |
-| **G1** | **Real Delivered Project Case Studies (With Site Photos, BOQ Scope & District Names)** | Trust / E-E-A-T Validation (`builders in Mirzapur`, `best construction company UP`) | Buyers comparing `Rudra Group` / `Houzz` / local builders look for completed slab-to-handover proof | Upgrade `pages/projects.html` + launch 3 verified real-project case studies (`Mirzapur`, `Varanasi`, `Lucknow`) with real on-site photos, timelines, and Plot No./scope metrics |
-| **G2** | **Interactive UP Stamp Duty & Plot Registry Cost Calculator (Inside Existing Guide)** | Transactional Tool (`up stamp duty calculator 2026`) | `blog/property-registration-stamp-duty-charges-up-2026.html` sits at `Pos 7.67` with a static table only | Embed a lightweight client-side Male (`7%`) / Female (`6%`) / Joint (`6.5%`) + `1%` registration calculator right at the top of the existing URL (`no duplicate URL`) |
-| **G3** | **LDA Approved vs RERA Registered vs Zila Panchayat Plots — UP Buyer Legal Guide** | Risk-Mitigation / Pre-Purchase Research | `DevgangaProjects` captures cautious Lucknow buyers with plain-English approval comparisons | Publish dedicated `/blog/lda-approved-vs-up-rera-vs-zila-panchayat-plots-lucknow.html` and link from `plots-in-lucknow.html` |
-| **G4** | **District-by-District Authority Map Approval Guide (VDA, PDA, ADA, MVDA, LDA Fees & Timelines)** | Pre-Build Administrative Intent (`vda map approval fees varanasi`) | *GharKaBudget* ranks via concrete `60–120 day` & fee estimates for VDA | Publish `/blog/up-development-authority-naksha-approval-guide-vda-lda-pda.html` covering map sanction steps, FAR/setbacks, and fee ranges |
-| **G5** | **Varanasi Ring Road & Purvanchal Expressway Commercial Plot Investment Guide** | High-Ticket Investor Research | Aggregators list scattered parcels without Ring Road Phase I/II industrial/logistics context | Upgrade `pages/real-estate-construction-varanasi.html` & publish Ring Road corridor analysis blog linking cleanly to `chandauli` & `varanasi` hubs |
-| **G6** | **Factory & Warehouse Manpower Compliance Handbook (EPF, ESIC, Labour License UP)** | Corporate B2B Procurement (`manpower agency Chandauli / UP`) | `Labour.Company` highlights compliance checkmarks cleanly | Expand `pages/manpower.html` & `pages/manpower-chandauli.html` with printable B2B statutory onboarding SLA table & supervisor ratio |
-| **G7** | **1200 Sq Ft & 1500 Sq Ft G+1 Duplex Floor Plan + Material Quantity Guides** | High-Intent Residential Planners | Currently only `1000 sq ft` Hindi post exists; `1200/1500 sq ft` (`30x40` & `30x50` plots) is UP's #1 plot size | Publish `/blog/1200-sq-ft-30x40-house-construction-cost-design-up-2026.html` with 30x40 Vaastu layout metrics + cement/sariya takeoff |
+## 1. Existing URL Upgrades Completed (Nov 2026 Execution Wave)
+
+| Existing Ranking Asset | GSC Issue Addressed (`2026-11-30`) | Executed Upgrade (Zero URL Duplication) |
+| :--- | :--- | :--- |
+| `blog/property-registration-stamp-duty-charges-up-2026.html` | `1c / 491i` (**`0.20%` CTR**) @ Pos `16.73`; outdated `₹10k` rebate FAQ & Joint `7.5%` math error | Built interactive **`#upStampCalc`** (Male `7%`, Female `6%`, Joint `6.5%`, **UP July 2025 `₹1 Crore` 1% Female Rebate**, **`₹5,000` Blood-Relative Gift Deed**), fixed math table, added `re-township.jpg`, Legal Entity schema |
+| `blog/best-residential-localities-in-prayagraj.html` | `8c / 612i` (**`1.31%` CTR**) @ Pos `6.31`; missed `colony name list` / `posh area` structure | Built **`#prayagrajFinder`** live search/tier filter + `16`-colony UP plot/flat rate table (`Civil Lines`, `Tagore Town`, `George Town`, `Mumfordganj`, `ADA Colony Naini`, `Jhunsi`), added `re-hero-tower.jpg` |
+| `blog/construction-cost-per-sqft-uttar-pradesh.html` | `1c / 247i` (**`0.40%` CTR**) @ **Pos `2.16`**; lost clicks to interactive competitor calculators | Embedded **`#upCostCalc`** live BOQ calculator, 5-tier UP city cost comparison, material breakup & `re-construction-site.jpg` |
+| `blog/1000-sq-ft-makan-banane-me-kharcha-up-2026.html` | `1c / 113i` (**`0.88%` CTR**) @ Pos `5.24`; static text | Embedded Hinglish **`#upCostCalc`**, aligned `₹14.5L–₹18.5L` package split & Legal Entity schema |
+| `blog/rera-approved-projects-in-varanasi-guide.html` | `2c / 164i` (**`1.22%` CTR**) @ Pos `8.12`; stale `₹10k` FAQ & no turnkey bridge | Fixed `₹1 Cr` female rebate FAQ, added prominent `/turnkey-house-construction-varanasi/` CTA card & `re-villa.jpg` |
+| `pages/plots-in-mirzapur.html` vs `real-estate-construction-mirzapur.html` | Cannibalization + `0c / 53i @ 7.02` (`plots-in-mirzapur`), CSS background cards, raw backticks | Rebuilt `plots-in-mirzapur.html` with price-first title (`from ₹850/sq.ft`), 6 `<img>` tags, clean `Dakhil Kharij` copy & AEO FAQ; focused `real-estate-construction-mirzapur.html` cleanly on **Turnkey House Construction** |
+| `pages/manpower-chandauli.html` & `pages/manpower.html` | `manpower.html` `0i`; fake `aggregateRating` spam risk on both + `thekedar` | Purged unverified `aggregateRating` from all 3 pages, rebuilt `manpower.html` pan-UP industrial supply positioning & `manpower-chandauli.html` Ramnagar–Mughalsarai industrial belt copy + images |
+| `pages/projects.html` & `pages/government.html` | Query `successfully delivered projects in gorakhpur` (`0c @ Pos 20.11`); duplicate cards & `0` imgs on `government.html` | Added Gorakhpur/Purvanchal delivery capability + inspection CTAs on `projects.html`; removed duplicate `.about-points`, added `civil-infrastructure.jpg` + PWD FAQ on `government.html` |
+| `blog/home-loan...`, `best-areas-lucknow...`, `plots-mirzapur-guide...`, `ayodhya...`, `turnkey-vs-thekedar...` | Zero images (`imgs=0`), stale `dateModified: 2026-10-15`, `BOQ` jargon title | Added `<figure><img>`, `dateModified: 2026-11-30`, AEO `FAQPage`, Legal Entity JSON-LD, removed jargon (`Turnkey House Construction vs Local Thekedar`) |
+
+---
+
+## 2. Prioritized Remaining Content & Asset Gaps (Q1–Q2 Pipeline)
+
+| Gap # | Distinct Topic / Asset Still Missing | Search Intent | Why Competitors Still Hold Edge | Planned Execution |
+| :---: | :--- | :--- | :--- | :--- |
+| **G1** | **Authentic Delivered Project Dossiers (Real Photos & Site Proof)** | E-E-A-T Trust Validation (`builders in Mirzapur`, `best construction company UP`) | Real clients demand non-stock slab, foundation, finishing & key-handover proof | Pending user photo approval (`Pending Action #5`): upgrade `pages/projects.html` with `3` real project dossiers (Mirzapur, Varanasi, Lucknow) |
+| **G2** | **LDA Approved vs UP-RERA vs Zila Panchayat Plots Buyer Guide** | Risk-Mitigation (`plots in lucknow` currently `2c / 55i @ Pos 27.04`) | `DevgangaProjects` captures cautious Lucknow buyers comparing approval authorities & SBI/HDFC eligibility | Publish `/blog/lda-approved-vs-up-rera-vs-zila-panchayat-plots-lucknow.html` and link from `pages/plots-in-lucknow.html` |
+| **G3** | **1200 Sq Ft & 1500 Sq Ft (30x40 / 30x50) House Plan & BOQ Guide** | High-Intent Residential Planners (`30x40 house construction cost UP`) | Currently only `1000 sq ft` Hindi/Hinglish post exists; `1200/1500 sq ft` is UP's highest-demand family plot footprint | Publish `/blog/1200-sq-ft-30x40-house-construction-cost-design-up-2026.html` with interactive calculator preset + cement/TMT takeoff |
+| **G4** | **UP Authority Map Sanction Fees & Timelines (VDA, PDA, LDA, ADA, MVDA)** | Pre-Build Regulatory Intent (`VDA map approval fees Varanasi`) | Local architects rank with concrete fee/setback/FAR expectations (`45–120 days`) | Expand or link `/blog/vda-map-approval-house-construction-varanasi-process.html` -> state-wide `/blog/up-development-authority-naksha-approval-guide-vda-lda-pda.html` |
+| **G5** | **Varanasi Ring Road Phase II & Chandauli Freight Corridor Industrial/Plot Brief** | High-Ticket B2B & Commercial Investors | Regional warehousing & highway plot queries lack dedicated Ring Road II + NH logistics context | Publish corridor brief linking `real-estate-construction-varanasi.html`, `construction-company-chandauli.html` & `manpower-chandauli.html` |

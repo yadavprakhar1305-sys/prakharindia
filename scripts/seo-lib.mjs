@@ -6,6 +6,7 @@ export const SITE_URL = "https://prakharind.com";
 export const ROOT_DIR = path.resolve(import.meta.dirname, "..");
 export const EXCLUDED_PUBLIC_PAGES = new Set([
   "pages/admin.html",
+  "pages/admin/dashboard.html",
   "pages/login.html",
   "pages/signup.html"
 ]);

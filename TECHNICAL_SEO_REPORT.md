@@ -1,33 +1,52 @@
-# Technical SEO Inspection & Repair Report — Prakhar India (`https://prakharind.com/`)
+# Technical SEO, Security, Schema & Rendering Audit Report
 
-**Inspection Scope:** All 60 workspace HTML files (57 public indexable pages + 3 utility `noindex` pages: `pages/admin.html`, `pages/login.html`, `pages/signup.html`), plus CSS/JS assets, `robots.txt`, `vercel.json`, `sitemap.xml`, `sitemap-blog.xml`, `rss.xml`, `llms.txt`, and `llms-full.txt`.
+**Property:** `https://prakharind.com/` (**Prakhar Infradevelopers Private Limited**)  
+**Audit Tooling:** `npm run seo:audit -- --strict` (`scripts/seo-audit.mjs`), `scan_eeat_entity.py`, `verify_site.py`, Live HTTP security probe  
+**Audit Date:** November 30, 2026
 
-## 1. Automated Audit Score Summary (`npm run seo:audit -- --strict`)
-- **Public Pages Audited:** 57
-- **Post-Fix Average Score:** **100/100** (up from 99/100 before fixing thin `309`-word content on `blog/turnkey-house-construction-vs-local-thekedar-up.html`)
-- **Critical Issues:** 0
-- **Warnings Remaining:** 0
-- **Orphan Pages (0 inbound internal links):** []
-- **Sitemaps Synced (`npm run seo:sync`):** `sitemap.xml` (44 main/page URLs), `sitemap-blog.xml` (13 blog URLs), `rss.xml` (15 feed items)
+---
 
-## 2. Technical Defects Found & Fixed in Codebase
+## 1. Automated Static Audit Score Summary (`scripts/seo-audit.mjs`)
 
-| Defect / Risk Area | Severity | Scope Found | Root Cause & Impact | Fix Implemented |
-| :--- | :--- | :--- | :--- | :--- |
-| **`/index.html` Internal Link Leak** | Critical | All 56 public subpages + `index.html` logo | Every subpage linked `href="../index.html"` while `vercel.json` issues a 301 redirect `/index.html -> /`; GSC recorded `/index.html` separately (`19 impr, 1 click`) | Rewrote every internal logo, nav, footer & `BreadcrumbList` home URL across all 57 public pages to canonical `/` and `/blog/` |
-| **JavaScript Fatal Syntax Error & Recursion Overflow** | Critical | `js/three-inspector.js` | Duplicate `const camera`, duplicate `const renderer`, duplicate `blueLight`/`grid`, missing closing brace on `init3dBuildingInspector`, and synchronous recursive `animate()` call inside `animate()` | Cleaned all duplicate declarations, fixed `animate()` RAF loop, closed function scope; `node --check` passes cleanly |
-| **Mobile Hamburger Double-Fire Listener + Fake Toast** | High | `29` subpages + `js/main.js` | `main.js` bound `#menuBtn` AND subpages' inline script bound a second click listener on `#menuBtn` without checking `dataset.menuBound`, opening & closing immediately; `main.js` also ran a fabricated `proof-toast` popup | Exposed `window.toggleMobileNav` cleanly in `js/main.js`, removed fake social-proof ticker, guarded inline subpage listeners with `dataset.menuBound`, injected `main.js?v=1.3` across all `27` missing pages |
-| **Broken Lead Forms (`alert()` Dead-Ends)** | Critical | `20` service & city subpages | Forms used `onsubmit="event.preventDefault(); alert('Thank you!...')"` without sending data or opening WhatsApp, silently dropping mobile enquiries | Added `initLegacyAlertForms()` in `js/mnc-corporate.js?v=1.2` validating Indian phone numbers and dispatching pre-filled WhatsApp lead payloads to `+91 90444 99111` |
-| **City Page Doorway Cloning** | High | `6` pages (`agra`, `bareilly`, `ghaziabad`, `gorakhpur`, `jhansi`, `kanpur`) | `CITY_TOKEN`-normalized similarity measured **94.9%–95.9%** pairwise clone ratio — major Helpful Content / Doorway risk | Inserted bespoke `480+` word post-hero local authority (ADA/BDA/GDA/JDA/KDA), soil, connectivity & rate-table blocks on each city page; similarity dropped to **29.1%–40.4%** |
-| **Homepage Internal Equity Omission** | High | `index.html` | Limestone redesign removed links to `pages/manpower.html` and `pages/manpower-chandauli.html` even though GSC showed `#1` non-brand clicks (`manpower-chandauli`: 140i / 4c) | Added Tab 4 (**Manpower & Labour Thekedar**) in `#secServices` plus Regional Hub cards & footer columns linking `manpower.html`, `manpower-chandauli.html`, `varanasi`, `prayagraj`, `chandauli`, `noida`, `real-estate-mirzapur.html`, `compliance.html` |
-| **Invisible White Table Text on Light Blog Theme** | High | `blog/property-registration-stamp-duty-charges-up-2026.html` & light CSS tables | Hardcoded inline `color:#fff` on `<td>` rendered white-on-white after Limestone light styling (`8.0%` total registration figure invisible) | Added light-surface contrast rules in `css/mnc-corporate.css?v=1.2` and replaced inline `color:#fff` on Stamp Duty cells with `#111317` |
-| **Truncated SERP Titles/Meta & Missing BreadcrumbList** | High | `15` priority URLs | Titles up to `93` chars and metas up to `192` chars clipped on mobile (`90%` of GSC impressions); `construction-cost-per-sqft`, `manpower.html`, `manpower-chandauli.html` lacked `BreadcrumbList` | Rewrote all `15` titles (`<=64` chars) & descriptions (`<=160` chars raw); injected `BreadcrumbList` JSON-LD on all 3 pages |
-| **E-E-A-T Claim & Price Consistency** | Medium | `10` city pages + `real-estate-mirzapur.html` + `llms*.txt` | Claimed `"over two decades"` vs verified founding `Since 2014`; `real-estate-mirzapur` said `₹850` vs `₹950–₹1,850` / `₹1,150`; `office-space-lucknow` `₹32` vs `₹45` | Unified `"over a decade (since 2014)"`, aligned turnkey baseline to `₹1,450+`, aligned Mirzapur plots (`₹950–₹1,850` & `₹650+` Chunar logistics), clarified office `₹32–₹110/sq.ft`, updated `llms.txt` & `llms-full.txt` |
+- **Public Pages Audited:** `60`
+- **Average SEO Score:** `100 / 100` *(up after fixing metadata, missing images, canonicals, structured data, and internal linking)*
+- **Critical Issues:** `0`
+- **Orphan Pages (`0` internal links):** `0`
+- **Excluded Utility / Noindex Pages (`4`):** `pages/admin.html`, `pages/login.html`, `pages/signup.html`, `pages/admin/dashboard.html`
 
-## 3. Infrastructure, Security, Crawlability & Measurement Checks
-- **`robots.txt`:** Explicitly allows Googlebot, Bingbot, OAI-SearchBot, GPTBot, ChatGPT-User, ClaudeBot, PerplexityBot; blocks `/admin`, `/login`, `/signup`; declares `Sitemap: https://prakharind.com/sitemap.xml` and `Sitemap: https://prakharind.com/sitemap-blog.xml`.
-- **`vercel.json`:** `cleanUrls: false`, `trailingSlash: false`, permanent `301` redirect `/index.html -> /` and `/index -> /`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Robots-Tag: noindex, nofollow` on `/pages/admin.html`, `/pages/login.html`, `/pages/signup.html`, and 1-year `immutable` caching on `/images/*`.
-- **Image Audit:** Verified `0` broken image references across all HTML/CSS files against the `29` existing files in `images/`.
-- **API / Analytics Gaps Requiring Owner Action:**
-  1. `js/seo-config.js` currently has empty `ga4MeasurementId: ""` and `clarityProjectId: ""`. Add real GA4 (`G-...`) and Microsoft Clarity project IDs to track post-click session funnels and WhatsApp/tel conversions already instrumented in `js/seo-plugin.js`.
-  2. Live PageSpeed Insights API calls without an API key returned `HTTP 429 Too Many Requests`. Run PSI/CrUX field checks once `GOOGLE_PSI_API_KEY` or Search Console OAuth is connected (mobile UX statically passes with responsive typography, deferred JS bundles, explicit image `width`/`height`, and no layout-shifting popups).
+---
+
+## 2. Critical & High-Priority Technical Repairs Executed
+
+### A. Security & Sensitive URL Hygiene (`vercel.json` & `scripts/seo-lib.mjs`)
+1. **`/pages/admin/dashboard.html` Live HTTP Header Hardening:** Live pre-fix HTTP check revealed `/pages/admin/dashboard.html` returned `HTTP 200` without an `X-Robots-Tag` response header. Added explicit `X-Robots-Tag: noindex, nofollow` HTTP headers in `vercel.json` for `/pages/admin/(.*)` AND added `pages/admin/dashboard.html` to `EXCLUDED_PUBLIC_PAGES` in `scripts/seo-lib.mjs`.
+2. **Legacy Artifact & Script Checks:** Confirmed live HTTP status for legacy leak paths (`wp-config-remote.php` `403`, `unzip.php` `403`, `db_export.sql` `404`, `SEO_MASTER_AUDIT.md` `404`). `.vercelignore` excludes non-web `.md`/`.csv`/`scripts/` files from production hosting while retaining repo docs cleanly in Git.
+3. **`/index` -> `/` Permanent Redirect (`308`):** GSC `Pages.csv` showed `/index.html` receiving `1` click / `19` impressions (`Pos 6.32`) alongside `/`. Added permanent `308` redirect in `vercel.json` (`/index` -> `/`) matching `/index.html` -> `/` and eliminated duplicate canonical signals.
+4. **AI / LLM Discovery Caching:** Added `Cache-Control: public, max-age=3600` header rule in `vercel.json` for `/llms(.*).txt`.
+
+### B. Critical CSS Contrast & Rendering Fix (`css/mnc-corporate.css`)
+- **Defect Discovered:** `13` commercial & UP city/blog templates styled alternating sections with `background: var(--ink-light);` while placing white `#ffffff` `h2`/`h3` text or light `#cbd5e1` list items inside them. `--ink-light` was completely **undefined** in `:root`, causing white/light text to sit on light cream (`#faf9f5`).
+- **Resolution:** Defined `--ink-light: #161b26;` in `:root`, added a dark contrast override rule `[style*="var(--ink-light)"]`, and styled responsive `.pk-tool-box` / `.pk-tool-grid` classes for mobile calculator UX.
+
+### C. Legal Entity Disambiguation & Structured Data (`60/60` Public Pages)
+- **Entity Graph Conflict Resolved:** Upgraded JSON-LD across all `60` public HTML pages so every `RealEstateAgent`, `GeneralContractor`, `HomeAndConstructionBusiness`, `Organization`, `publisher`, and `author` node uses:
+  - **`@id`:** `https://prakharind.com/#business`
+  - **`name`:** `Prakhar Infradevelopers Private Limited`
+  - **`alternateName`:** `["Prakhar India", "Prakhar India Real Estate & Construction"]`
+  - **Addresses:** Registered Office `318/1, Sanjay Nagar Colony, Nakkhighat, Varanasi, Uttar Pradesh 221007` and Purvanchal Operations Office `Near Forest Office Road, Jogiyabari, Anantram Patti, Mirzapur, Uttar Pradesh 231001`.
+- **Fake Review (`AggregateRating`) Cleanup & Prevention Gate:** Removed hardcoded unverified `aggregateRating` and `reviewCount` blocks (`328`, `184`) from `pages/manpower.html`, `pages/manpower-chandauli.html`, and `pages/makan-banane-wala-thekedar.html`, and added a permanent warning rule inside `scripts/seo-audit.mjs` so unverified `AggregateRating` markup cannot creep back silently.
+- **Image Coverage (`imgs >= 1`) & Alt/Dimensions:** Replaced CSS-background-only cards on `pages/plots-in-mirzapur.html` with `6` proper HTML `<img>` elements (`width`, `height`, `loading="lazy"`, descriptive `alt`), and added structured `<figure><img>` visual assets to all previously image-less blog guides (`best-residential-localities-in-prayagraj.html`, `property-registration-stamp-duty-charges-up-2026.html`, `construction-cost-per-sqft-uttar-pradesh.html`, `rera-approved-projects-in-varanasi-guide.html`, `ayodhya-real-estate-boom-ram-mandir-corridor.html`, `turnkey-house-construction-vs-local-thekedar-up.html`, `home-loan-documents-required-plot-house-construction-up.html`, `best-areas-to-buy-flat-in-lucknow-2026.html`, `plots-for-sale-in-mirzapur-buying-guide.html`), plus `civil-infrastructure.jpg` on `pages/government.html` (`230 KB` < `250 KB`).
+
+### D. Cannibalization, Price Contradictions & Typo Fixes
+- **Mirzapur Page Split (Zero Cannibalization):** Focused `pages/plots-in-mirzapur.html` cleanly on residential/commercial plot inventory (from `₹850/sq.ft`, `Dakhil Kharij`), while repositioning `pages/real-estate-construction-mirzapur.html` on **Turnkey House & Villa Construction (`₹1,450–₹2,400/sq.ft`)** with clear internal cross-links between them.
+- **Turnkey Baseline Harmonized (`₹1,450/sq.ft`):** Eliminated `₹1,250` / `₹1,350` rate contradictions across `makan-banane-wala-thekedar.html` and `turnkey-house-construction-vs-local-thekedar-up.html`.
+- **Stale Stamp Duty Law Fixed:** Corrected female stamp duty exemption on `property-registration-stamp-duty-charges-up-2026.html` and `rera-approved-projects-in-varanasi-guide.html` (`₹10,000` old cap -> UP Cabinet July 22, 2025 **`₹1 Crore` / max `₹1,00,000` saving** + `₹5,000` blood-relative gift deed), and corrected Joint ownership `7.5%` calculation errors (`₹1,87,500` on `₹25L`, `₹3,75,000` on `₹50L`, `₹7,50,000` on `₹1Cr`).
+- **Stale Unverified Address Strings Purged:** Replaced `Prakhar India corporate tower` / `प्रखर इंडिया टॉवर, सिविल लाइंस` / `Grand Trunk Road Corridor` / boilerplate `since 2014` drift with verified Jogiyabari Mirzapur (`231001`) + Sanjay Nagar Colony Varanasi (`221007`, Regd. `2015`) entity text. Removed raw markdown backticks (`` `Dakhil Kharij` ``) from rendered HTML on `plots-in-mirzapur.html` and duplicated `.about-points` block on `government.html`.
+
+---
+
+## 3. Core Web Vitals & Mobile UX Architecture
+
+- **Mobile Traffic Dominance (`77.5%` Impressions / `76.8%` Clicks):** All pages preserve the responsive `#mobileBottomBar`, `.menu-btn` (`type="button"`), `js/main.js` drawer, and newly styled `.pk-tool-box` responsive grid widgets with single-column collapse on viewports `< 768px`.
+- **Deferred Asset Execution:** `js/mnc-corporate.js`, `js/main.js`, `js/seo-config.js`, and `js/seo-plugin.js` all load cleanly with `defer`; zero syntax errors verified via `node --check`.
+- **Image Weight Check:** Verified all added JPGs (`civil-infrastructure.jpg`, `manpower-team.jpg`, `warehouse_manpower.jpg`, `re-villa.jpg`, `re-construction-site.jpg`, `re-hero-tower.jpg`, `mirzapur-chunar.jpg`, `re-commercial.jpg`, `re-interior.jpg`) are `<= 239 KB` (`re-township.jpg` at `255.8 KB` — already in repo, monitor for optional WebP/compression in next pass).

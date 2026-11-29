@@ -559,6 +559,166 @@
     }
   }
 
+  function initStampDutyCalculator() {
+    const root = document.getElementById('upStampCalc');
+    if (!root) return;
+    const valInput = document.getElementById('sdPropVal');
+    const areaInput = document.getElementById('sdPlotArea');
+    const rateInput = document.getElementById('sdCircleRate');
+    const unitSel = document.getElementById('sdAreaUnit');
+    const buyerSel = document.getElementById('sdBuyerType');
+    const dutyOut = document.getElementById('sdDutyOut');
+    const regOut = document.getElementById('sdRegOut');
+    const totalOut = document.getElementById('sdTotalOut');
+    const saveOut = document.getElementById('sdSaveOut');
+    const noteOut = document.getElementById('sdNoteOut');
+    const waBtn = document.getElementById('sdWaBtn');
+
+    function syncFromArea() {
+      const area = Math.max(0, Number(areaInput && areaInput.value) || 0);
+      const circle = Math.max(0, Number(rateInput && rateInput.value) || 0);
+      if (area > 0 && circle > 0 && valInput) {
+        const sqft = unitSel && unitSel.value === 'gaj' ? area * 9 : area;
+        valInput.value = String(Math.round(sqft * circle));
+      }
+      compute();
+    }
+
+    function compute() {
+      const val = Math.max(100000, Number(valInput && valInput.value) || 0);
+      const mode = buyerSel ? buyerSel.value : 'male';
+      const maleDuty = Math.round(val * 0.07);
+      const regFee = mode === 'gift' ? 1000 : Math.round(val * 0.01);
+      let duty = maleDuty;
+      let note = 'Standard UP rate: 7% stamp duty (5% + 2% surcharge) + 1% registration fee.';
+
+      if (mode === 'female') {
+        const eligiblePart = Math.min(val, 10000000);
+        const rebate = Math.round(eligiblePart * 0.01);
+        duty = maleDuty - rebate;
+        note = val <= 10000000
+          ? '6% female buyer rate (UP Cabinet July 2025 1% rebate up to ₹1 Cr ceiling).'
+          : '1% female rebate applied up to ₹1 Cr (₹1,00,000 max); 7% applies on value above ₹1 Cr.';
+      } else if (mode === 'joint_ff') {
+        const eligiblePart = Math.min(val, 10000000);
+        duty = maleDuty - Math.round(eligiblePart * 0.01);
+        note = 'Joint female-only ownership qualifies for 6% stamp duty up to ₹1 Cr.';
+      } else if (mode === 'joint_mf') {
+        const halfEligible = Math.min(val, 10000000) * 0.5;
+        duty = maleDuty - Math.round(halfEligible * 0.01);
+        note = 'Joint male + female ownership averages ~6.5% stamp duty + 1% registration.';
+      } else if (mode === 'gift') {
+        duty = 5000;
+        note = 'Blood-relative Gift Deed: ₹5,000 flat stamp duty + ₹1,000 processing fee (verify current Sub-Registrar schedule).';
+      }
+
+      const total = duty + regFee;
+      const maleTotal = maleDuty + Math.round(val * 0.01);
+      const saved = Math.max(0, maleTotal - total);
+      if (dutyOut) dutyOut.textContent = formatINR(duty);
+      if (regOut) regOut.textContent = formatINR(regFee);
+      if (totalOut) totalOut.textContent = formatINR(total);
+      if (saveOut) saveOut.textContent = saved > 0 ? formatINR(saved) : '₹0';
+      if (noteOut) noteOut.textContent = note;
+      if (waBtn) {
+        const txt = `Hello Prakhar India, I calculated UP Stamp Duty for ${formatINR(val)} (${mode}): Stamp ${formatINR(duty)}, Reg ${formatINR(regFee)}, Total ${formatINR(total)}. Need title & registry verification.`;
+        waBtn.href = `https://wa.me/919044499111?text=${encodeURIComponent(txt)}`;
+      }
+    }
+
+    [valInput, buyerSel].forEach(function (el) {
+      if (el) el.addEventListener('input', compute);
+      if (el) el.addEventListener('change', compute);
+    });
+    [areaInput, rateInput, unitSel].forEach(function (el) {
+      if (el) el.addEventListener('input', syncFromArea);
+      if (el) el.addEventListener('change', syncFromArea);
+    });
+    compute();
+  }
+
+  function initBlogCostCalculator() {
+    const root = document.getElementById('upCostCalc');
+    if (!root) return;
+    const areaEl = document.getElementById('bcArea');
+    const unitEl = document.getElementById('bcUnit');
+    const cityEl = document.getElementById('bcCity');
+    const floorsEl = document.getElementById('bcFloors');
+    const tierEl = document.getElementById('bcTier');
+    const totalOut = document.getElementById('bcTotalOut');
+    const rateOut = document.getElementById('bcRateOut');
+    const matOut = document.getElementById('bcMaterialsOut');
+    const timeOut = document.getElementById('bcTimeOut');
+    const waBtn = document.getElementById('bcWaBtn');
+
+    function compute() {
+      const rawArea = Math.max(200, Number(areaEl && areaEl.value) || 1000);
+      const unitFactor = unitEl && unitEl.value === 'gaj' ? 9 : 1;
+      const builtSqft = Math.round(rawArea * unitFactor * (Number(floorsEl && floorsEl.value) || 1));
+      const baseRate = Number(tierEl && tierEl.value) || 1450;
+      const cityMult = Number(cityEl && cityEl.value) || 1.0;
+      const effRate = Math.round(baseRate * cityMult);
+      const totalCost = builtSqft * effRate;
+      const cementBags = Math.round(builtSqft * 0.43);
+      const steelKg = Math.round(builtSqft * 3.9);
+      const bricks = Math.round(builtSqft * 23);
+      const months = Math.max(3, Math.round(4 + (builtSqft / 1000) * 1.5));
+
+      if (totalOut) totalOut.textContent = formatINR(totalCost);
+      if (rateOut) rateOut.textContent = `₹${effRate.toLocaleString('en-IN')} / sq.ft (${builtSqft.toLocaleString('en-IN')} sq.ft)`;
+      if (matOut) matOut.textContent = `${cementBags} Bags Cement · ${(steelKg / 1000).toFixed(1)} MT Steel · ${bricks.toLocaleString('en-IN')} Bricks`;
+      if (timeOut) timeOut.textContent = `${months} – ${months + 2} Months`;
+      if (waBtn) {
+        const msg = `Hello Prakhar India, I estimated ${builtSqft} sq.ft construction at ₹${effRate}/sq.ft = ${formatINR(totalCost)}. Please send itemized BOQ.`;
+        waBtn.href = `https://wa.me/919044499111?text=${encodeURIComponent(msg)}`;
+      }
+    }
+
+    [areaEl, unitEl, cityEl, floorsEl, tierEl].forEach(function (el) {
+      if (el) el.addEventListener('input', compute);
+      if (el) el.addEventListener('change', compute);
+    });
+    compute();
+  }
+
+  function initColonyFilter() {
+    const root = document.getElementById('prayagrajFinder');
+    const table = document.getElementById('prayagrajColonyTable');
+    if (!root || !table) return;
+    const searchEl = document.getElementById('colonySearchInput');
+    const chips = root.querySelectorAll('[data-colony-tier]');
+    const countEl = document.getElementById('colonyMatchCount');
+    let activeTier = 'all';
+
+    function filterRows() {
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const rows = table.querySelectorAll('tbody tr');
+      let shown = 0;
+      rows.forEach(function (tr) {
+        const tier = (tr.getAttribute('data-tier') || '').toLowerCase();
+        const text = tr.textContent.toLowerCase();
+        const tierOk = activeTier === 'all' || tier.indexOf(activeTier) !== -1;
+        const qOk = !q || text.indexOf(q) !== -1;
+        const show = tierOk && qOk;
+        tr.style.display = show ? '' : 'none';
+        if (show) shown += 1;
+      });
+      if (countEl) countEl.textContent = `Showing ${shown} verified colonies`;
+    }
+
+    chips.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeTier = (btn.getAttribute('data-colony-tier') || 'all').toLowerCase();
+        chips.forEach(function (c) {
+          c.setAttribute('aria-pressed', String(c === btn));
+        });
+        filterRows();
+      });
+    });
+    if (searchEl) searchEl.addEventListener('input', filterRows);
+    filterRows();
+  }
+
   function initAll() {
     if (window.__prakharMncReady) return;
     window.__prakharMncReady = true;
@@ -584,6 +744,9 @@
     initLegacyAlertForms();
     init3dTourDialog();
     initAppleScrollyStage();
+    initStampDutyCalculator();
+    initBlogCostCalculator();
+    initColonyFilter();
     initRevealObserver();
   }
 
