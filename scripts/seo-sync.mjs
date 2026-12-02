@@ -40,7 +40,7 @@ ${rows}
 }
 
 function buildRssXml(items) {
-  const nowRfc = new Date().toUTCString();
+  const newestDate = items.length ? items[0].pubDate : new Date("2026-12-02T00:00:00Z").toUTCString();
   const renderedItems = items
     .map(
       (item) => `    <item>
@@ -61,7 +61,7 @@ function buildRssXml(items) {
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
     <description>Verified RERA-approved plot townships, Vindhyachal corridor real estate, house construction cost guides &amp; civil contracting updates across Uttar Pradesh.</description>
     <language>en-in</language>
-    <lastBuildDate>${nowRfc}</lastBuildDate>
+    <lastBuildDate>${newestDate}</lastBuildDate>
 ${renderedItems}
   </channel>
 </rss>

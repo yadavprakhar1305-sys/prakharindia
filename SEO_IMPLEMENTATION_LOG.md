@@ -1,50 +1,35 @@
 # SEO, GEO, AEO & Technical Implementation Log
 
 **Site:** `https://prakharind.com/` (**Prakhar Infradevelopers Private Limited**, CIN `U70102UP2015PTC072853`)  
-**Log Window:** November 2026 (Updated November 30, 2026 post `2026-11-30` GSC analysis)
+**Log Window:** November 30 – December 2, 2026
 
 ---
 
-## 1. Infrastructure, Security & UI Fixes Deployed (`Nov 30, 2026`)
+## Phase B: December 2, 2026 — Master GEO/AEO, Internal Link Boost & Traffic Pillars
 
-1. **`vercel.json`:**
-   - Added permanent `308` redirect `/index` -> `/` (ending GSC `/index.html` canonical leak alongside `/`).
-   - Added HTTP response header `X-Robots-Tag: noindex, nofollow` for `/pages/admin/(.*)` (securing `admin/dashboard.html`, which previously returned `200` without robots headers).
-   - Added `Cache-Control: public, max-age=3600` on `/llms(.*).txt`.
-2. **`css/mnc-corporate.css`:**
-   - Defined missing `--ink-light: #161b26;` root token + dark background contrast rules (`[style*="var(--ink-light)"]`), fixing white headings/light body text invisible on cream backgrounds across `13` pages.
-   - Added mobile-first responsive `.pk-tool-box`, `.pk-tool-grid`, and `.pk-tool-result` styles for interactive calculators.
-3. **`js/mnc-corporate.js`:**
-   - Implemented interactive `initStampDutyCalculator()` (`#upStampCalc`), `initBlogCostCalculator()` (`#upCostCalc` in English & Hinglish), and `initColonyFilter()` (`#prayagrajFinder` / `#prayagrajColonyTable`) using shared `formatINR()`.
-4. **`js/seo-plugin.js`:**
-   - Added automatic GA4/Clarity event dispatch for `email_click` (`mailto:`) and `interactive_tool_used` (`[data-track-tool]`) alongside existing `tel_click`, `whatsapp_click`, and `form_submit` hooks (`awaiting real IDs in js/seo-config.js`).
-5. **`scripts/seo-lib.mjs` & `scripts/seo-audit.mjs`:**
-   - Excluded `pages/admin/dashboard.html` from public page audit lists and added a warning rule against unverified hardcoded `AggregateRating` markup.
+### 1. Strategic Documentation & Crawler / RSS Hygiene
+- **[PRAKHAR_MASTER_SEO_GEO_AEO_PROMPT.md](PRAKHAR_MASTER_SEO_GEO_AEO_PROMPT.md):** Created canonical reusable SEO + GEO + AEO + Traffic prompt aligned with `prakharind.com` entity rules and static audit gates.
+- **[GEO-ANALYSIS.md](GEO-ANALYSIS.md):** Documented `seo-geo` readiness across Citability (`134–167` word passages), Question H2s, SSR HTML tables, `Person` E-E-A-T, and AI platform selection rules.
+- **[scripts/seo-sync.mjs](scripts/seo-sync.mjs):** Fixed `buildRssXml()` so `<lastBuildDate>` derives deterministically from the newest feed item rather than `new Date().toUTCString()`, stopping twice-daily empty `rss.xml`-only automated pushes on `main`.
+- **[robots.txt](robots.txt), [llms.txt](llms.txt), [llms-full.txt](llms-full.txt):** Cleaned UTF-8 comments, added explicit `Applebot-Extended` and `Amazonbot` AI Allow directives, added `RSL 1.0` open-citation attribution, removed conflicting `since 2014` ambiguity, and embedded UP July 2025 `₹1 Crore` female stamp rebate + all new pillars.
 
----
+### 2. Zero-Impression Money Page Recovery & Dec 2 SERP CTR Tuning
+- **[turnkey-house-construction-varanasi/index.html](turnkey-house-construction-varanasi/index.html):** Expanded from `598 -> 860` words, added `150`-word GEO engineering answer block, Question `<h2>`s, `re-villa.jpg`, `FAQPage` JSON-LD + visible `<details>` accordions, and boosted internal inlinks (`20 -> 50`).
+- **[blog/property-registration-stamp-duty-charges-up-2026.html](blog/property-registration-stamp-duty-charges-up-2026.html):** Tuned Title for **`registry charges in up for female`** (`UP Registry Charges 2026: Female 6% (₹1Cr Rebate) & Male 7%`), added `WebApplication` + `Person` schema, `145`-word AEO block, updated `December 2, 2026` badge, lifted inlinks (`17 -> 50`).
+- **[blog/best-residential-localities-in-prayagraj.html](blog/best-residential-localities-in-prayagraj.html):** Added Question `<h2>`, `Dataset` + `Person` schema, `145`-word Prayagraj colony summary, `December 2, 2026` stamp, lifted inlinks (`2 -> 32`).
+- **[blog/construction-cost-per-sqft-uttar-pradesh.html](blog/construction-cost-per-sqft-uttar-pradesh.html):** Updated visible `October/November` date -> `December 2, 2026 · Reviewed by Akhilesh Kumar Singh`, added `WebApplication` + `Person` schema, Question `<h2>`, lifted inlinks (`9 -> 40`).
+- **[pages/plots-in-lucknow.html](pages/plots-in-lucknow.html):** Added 2026 **LDA Scheme Comparison** (`IT City`, `Wellness City`, `Varun Vihar`, `Naimish Nagar`), Question `<h2>`, and linked to new LDA vs UP-RERA buyer guide.
+- **[pages/manpower.html](pages/manpower.html) & [pages/manpower-chandauli.html](pages/manpower-chandauli.html):** Added SSR Trade Rate & Deployment SLA `<table>`s + Question `<h2>`s; trimmed `manpower.html`, `plots-in-mirzapur.html`, and `real-estate-construction-mirzapur.html` meta descriptions strictly under `155` chars; lifted `manpower.html` inlinks (`10 -> 40`).
+- **[blog/turnkey-construction-cost-breakdown-varanasi-2026.html](blog/turnkey-construction-cost-breakdown-varanasi-2026.html) & [blog/vda-map-approval-house-construction-varanasi-process.html](blog/vda-map-approval-house-construction-varanasi-process.html):** Added `FAQPage` JSON-LD + `<details>` FAQ blocks and lifted inlinks (`4–5 -> 35`).
+- **[index.html](index.html) & [pages/about.html](pages/about.html):** Clarified `Ops Since 2014 · Regd. Pvt Ltd 2015`, added SSR UP Benchmark `<table>` + `145`-word AEO block on homepage `#secProcess`, and added new pillar cards in `#contact` & [blog/index.html](blog/index.html).
 
-## 2. High-Impression / Low-CTR Page & Blog Upgrades (`Nov 30, 2026`)
-
-- **`blog/property-registration-stamp-duty-charges-up-2026.html` (`1c/491i @ Pos 16.73`):** Added `#upStampCalc` calculator, corrected female rebate to UP Cabinet July 22, 2025 **`₹1 Crore` cap (`₹1,00,000` saving)**, added `₹5,000` blood-relative Gift Deed row, fixed Joint `7.5%` math (`₹1,87,500` / `₹3,75,000` / `₹7,50,000`), added `re-township.jpg`, Legal Entity schema (`dateModified: 2026-11-30`).
-- **`blog/best-residential-localities-in-prayagraj.html` (`8c/612i @ Pos 6.31`):** Added `#prayagrajFinder` live search/tier filter + `16`-colony UP rate matrix (`ADA Colony Naini`, `Tagore Town`, `George Town`, `Mumfordganj`, etc.), added `re-hero-tower.jpg` & Legal Entity schema.
-- **`blog/construction-cost-per-sqft-uttar-pradesh.html` (`1c/247i @ Pos 2.16`):** Added `#upCostCalc` interactive BOQ calculator, 5-tier UP city breakdown, raw material split, `re-construction-site.jpg`, Legal Entity schema.
-- **`blog/1000-sq-ft-makan-banane-me-kharcha-up-2026.html` (`1c/113i @ Pos 5.24`):** Aligned `₹14.5L–₹18.5L` package math, added interactive Hinglish `#upCostCalc` & Legal Entity schema/footer.
-- **`blog/rera-approved-projects-in-varanasi-guide.html` (`2c/164i @ Pos 8.12`):** Corrected female stamp rebate FAQ (`₹1 Cr`), added `re-villa.jpg`, added prominent `/turnkey-house-construction-varanasi/` CTA card.
-- **`blog/ayodhya-real-estate-boom-ram-mandir-corridor.html` (`0c/57i @ Pos 12.89`):** Shortened title (`59ch`), added `mirzapur-chunar.jpg`, `FAQPage` JSON-LD & Legal Entity schema.
-- **`blog/turnkey-house-construction-vs-local-thekedar-up.html` (`0c/33i @ Pos 6.94`):** Replaced "BOQ" jargon in title, aligned `₹1,450/sq.ft` baseline, added `re-villa.jpg`, `FAQPage` & Legal Entity schema.
-- **`blog/home-loan-documents-required-plot-house-construction-up.html` (`0c/51i @ Pos 57.16`), `best-areas-to-buy-flat-in-lucknow-2026.html`, `plots-for-sale-in-mirzapur-buying-guide.html`:** Added `<figure><img>` assets, updated `dateModified: 2026-11-30`, Legal Entity schema & internal Stamp Duty Calculator CTA.
-- **`blog/vindhyachal-corridor-plots-for-sale-mirzapur-real-estate.html`:** Removed stale Hindi office mentions (`प्रखर इंडिया टॉवर`), replaced with `Near Forest Office Road, Jogiyabari, Anantram Patti, Mirzapur 231001` & `Prakhar Infradevelopers Private Limited` Varanasi (`221007`) schema/footer.
+### 3. Three New Traffic Pillars & Sitewide Internal Link Graph Boost
+- Launched [blog/up-circle-rate-2026-district-wise-stamp-duty-guide.html](blog/up-circle-rate-2026-district-wise-stamp-duty-guide.html) (`#upStampCalc` circle valuation calculator + 5-city table).
+- Launched [blog/lda-approved-vs-up-rera-vs-zila-panchayat-plots-lucknow.html](blog/lda-approved-vs-up-rera-vs-zila-panchayat-plots-lucknow.html) (authority comparison + loan eligibility matrix).
+- Launched [blog/1200-sq-ft-30x40-house-construction-cost-design-up-2026.html](blog/1200-sq-ft-30x40-house-construction-cost-design-up-2026.html) (`#upCostCalc` preset `1,200 sq.ft` + material takeoff table).
+- Injected internal resource hub links across `29` regional city & construction pages and upgraded `Person` E-E-A-T + `dateModified: "2026-12-02"` across `11` remaining blog schemas.
 
 ---
 
-## 3. Commercial, Mirzapur, Manpower & Corporate Entity Harmonization
-
-- **`pages/manpower.html`, `pages/manpower-chandauli.html`, `pages/makan-banane-wala-thekedar.html`:** Removed all unverified `aggregateRating` (`328` / `184`), replaced stale unverified addresses, unified `₹1,450/sq.ft` turnkey baseline, added genuine local images (`manpower-team.jpg`, `warehouse_manpower.jpg`), and reinforced pan-UP/Chandauli Ramnagar-Mughalsarai industrial copy.
-- **`pages/plots-in-mirzapur.html` (`0c/53i @ Pos 7.02`):** Title led with `Plots in Mirzapur from ₹850/sq.ft`, converted all `6` CSS-background cards to semantic `<img>` tags with `width`/`height`/`alt`, removed markdown backticks around `Dakhil Kharij`, added AEO FAQ, Legal Entity schema & footer brand alignment.
-- **`pages/real-estate-construction-mirzapur.html` (`1c/37i @ Pos 4.49`):** Differentiated squarely as Turnkey House & Villa Construction in Mirzapur (`153`-char meta), added `FAQPage`/`BreadcrumbList`, cross-linked cleanly to `plots-in-mirzapur.html`, `makan-banane-wala-thekedar.html`, and `/turnkey-house-construction-varanasi/`.
-- **`pages/government.html`:** Added `civil-infrastructure.jpg`, removed duplicate `.about-points` block, added `FAQPage` schema + visible institutional Q&A and `manpower.html`/`compliance.html` links.
-- **`pages/projects.html`:** Added explicit UP district delivery capability (covering `Gorakhpur` [`Pos 20.11` query], `Ayodhya`, `Chandauli`, `Kanpur`, `Varanasi`, `Prayagraj`, `Mirzapur`, `Lucknow`) + direct site-visit/WhatsApp CTAs.
-- **`pages/locations.html`, `pages/office-space-for-rent-lucknow.html`, `pages/real-estate-construction-lucknow.html`, `pages/grievance.html`, & Batch Script (`standardize_legal_entities.py`):**
-  - Replaced stale `Prakhar India corporate tower` / boilerplate `since 2014` mentions across `29` pages & updated all `36` remaining JSON-LD blocks so `60/60` public HTML pages bind `@id: https://prakharind.com/#business` to **`Prakhar Infradevelopers Private Limited`** (`Regd. 2015`, `318/1 Sanjay Nagar Colony, Varanasi 221007` + `Jogiyabari, Mirzapur 231001`).
-- **`index.html`:** Added 5-card *Interactive Calculators & UP Buyer Guides* section + footer links routing homepage link equity straight to top GSC CTR recovery URLs.
-- **Sitemaps & Reports Synced:** `npm run seo:inject`, `npm run seo:sync` (`45` main URLs + `15` blog URLs = `60` public URLs, `17` RSS items), `npm run seo:audit -- --strict` (`Average SEO Score: 100/100`, `0` issues, `0` orphans), plus all CSV and Markdown deliverables regenerated at repo root.
+## Phase A Summary (November 30, 2026 Baseline Release — Commit `2319360`)
+- Hardened `vercel.json` (`X-Robots-Tag: noindex, nofollow` on `/pages/admin/(.*)`, `/index -> /` `308`, `/llms(.*).txt` cache headers), fixed undefined `--ink-light` CSS contrast token across `13` pages, deployed initial interactive calculators (`#upStampCalc`, `#upCostCalc`, `#prayagrajFinder`), removed fake `AggregateRating` markup (`328` / `184`), added `<figure><img>` tags across blog/Mirzapur cards, and standardized `Prakhar Infradevelopers Private Limited` across `60` public JSON-LD schemas.

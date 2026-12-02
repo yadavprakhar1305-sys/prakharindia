@@ -1,13 +1,15 @@
-# Prakhar India Real Estate & Construction — robots.txt
+# Prakhar India Real Estate & Construction - robots.txt
+# Legal Entity: Prakhar Infradevelopers Private Limited
 # Domain: https://prakharind.com
 
 User-agent: *
 Allow: /
 Allow: /pages/
 Allow: /blog/
+Allow: /turnkey-house-construction-varanasi/
 Allow: /images/
 
-# Block admin and temporary files
+# Block admin, authentication and internal helper folders
 Disallow: /pages/admin.html
 Disallow: /pages/admin/
 Disallow: /pages/login.html
@@ -17,11 +19,14 @@ Disallow: /scratch/
 Disallow: /.git/
 Disallow: /.vercel/
 
-# Explicitly Allow AI Search Engines & LLM Citations (GEO Optimized)
+# Explicitly Allow AI Search Engines & LLM Answer Retrieval (GEO / AEO Ready)
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
 Allow: /
 
 User-agent: Claude-SearchBot
@@ -34,6 +39,12 @@ User-agent: PerplexityBot
 Allow: /
 
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
 Allow: /
 
 User-agent: Googlebot
@@ -49,6 +60,6 @@ Sitemap: https://prakharind.com/sitemap-blog.xml
 # RSS Feed
 # https://prakharind.com/rss.xml
 
-# LLM Knowledge Endpoint (GEO / AI Discovery)
+# LLM Knowledge Endpoints & RSL 1.0 Licensing Reference (GEO / AI Discovery)
 # https://prakharind.com/llms.txt
 # https://prakharind.com/llms-full.txt
