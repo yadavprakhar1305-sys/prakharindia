@@ -9,18 +9,17 @@
 <link rel="apple-touch-icon" href="../images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/home.css?v=1.4">
-<link rel="stylesheet" href="../css/mnc-corporate.css?v=2.0">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/demo3.css?v=1.1">
 </head>
-<body class="mnc-corp">
-<header class="header" id="siteHeader">
-  <div class="wrap">
-    <a href="/" class="brand">
-      <img src="../images/logo.png" alt="Prakhar India emblem" width="42" height="42">
+<body class="d3-body">
+<header class="d3-header header" id="siteHeader">
+  <div class="d3-wrap d3-header-inner">
+    <a href="/" class="d3-brand brand">
+      <img src="../images/logo.png" alt="Prakhar India emblem" width="36" height="36">
       <div>
-        <span class="brand-name">PRAKHAR INDIA</span>
-        <span class="brand-tag">Prakhar Infradevelopers Pvt. Ltd. · UP</span>
+        <span class="d3-brand-name">PRAKHAR INDIA</span>
+        <span class="d3-brand-sub">Prakhar Infradevelopers Pvt. Ltd. · UP</span>
       </div>
     </a>
     <nav class="nav" id="mainNav">
@@ -34,8 +33,8 @@
         <a href="https://wa.me/919044499111" target="_blank" rel="noopener" class="nav-drawer-btn nav-drawer-wa">WhatsApp Advisory</a>
       </div>
     </nav>
-    <div class="header-cta" style="display:flex;align-items:center;gap:10px;">
-      <a href="login.html" class="p-btn-outline d3-hdr-login" style="min-block-size:2.3rem;padding:0.42rem 1rem;font-size:0.8rem;">Client Login</a>
+    <div class="d3-hdr-actions">
+      <a href="login.html" class="d3-hdr-login">Client Login</a>
       <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu" type="button"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -43,47 +42,41 @@
 <div id="navBackdrop" class="nav-backdrop"></div>
 
 <main id="main-content" class="d3-auth-page">
-  <div class="p-wrap d3-auth-split">
+  <div class="d3-wrap d3-auth-split">
     <div>
-      <span class="d3-trust-pill"><i></i> 10-Second Free Registration · UP-RERA Compliant</span>
-      <h1 style="color:#ffffff;font-family:var(--font-sans);font-size:clamp(1.85rem,3.4vw,2.7rem);font-weight:800;margin:16px 0 12px;line-height:1.12;">Free BOQ Estimate &amp; 3D Plot Layout Paayein.</h1>
-      <p style="color:#cbd5e1;font-size:1rem;max-width:48ch;margin-bottom:20px;">Sirf 10 second mein apna free Prakhar India Client Account banayein aur ₹1,450–₹2,400/sq.ft detailed material breakup, VDA map checklist, aur site visit token unlock karein.</p>
-      <div style="display:grid;gap:10px;max-width:440px;">
-        <div class="d3-hero-chip"><strong>Fixed-Rate Guarantee Since 2015</strong><small>Prakhar Infradevelopers Pvt. Ltd. · Varanasi 221007 &amp; Mirzapur 231001</small></div>
-        <div class="d3-hero-chip"><strong>100% Branded TATA &amp; UltraTech BOQ</strong><small>Free engineering cost estimate with 10-year structural warranty</small></div>
-      </div>
+      <span class="d3-verified-pill"><i></i> 10-Second Free Registration · UP-RERA Compliant</span>
+      <h1 style="color:#ffffff;font-size:clamp(1.75rem,3.4vw,2.6rem);font-weight:800;margin:14px 0 10px;line-height:1.12;">Free BOQ Estimate &amp; 3D Plot Layout Paayein.</h1>
+      <p style="color:#cbd5e1;font-size:0.96rem;max-width:48ch;margin-bottom:16px;">Sirf 10 second mein apna free Prakhar India Client Account banayein aur ₹1,450–₹2,400/sq.ft detailed material breakup, VDA map checklist, aur site visit token unlock karein.</p>
     </div>
 
-    <div class="d3-tilt-stage">
-      <div class="d3-auth-card" data-tilt-3d>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <h2 style="margin:0;">Create Free Account</h2>
-          <a href="login.html" style="font-size:0.8rem;font-weight:800;color:#7a550e;text-decoration:underline;">Already Registered? Login</a>
-        </div>
-        <p class="d3-auth-sub">Apna naam, city aur 10-digit mobile number daalein.</p>
-        <form id="pageSignupForm" class="d3-field-grid">
-          <input type="text" id="suName" class="d3-input" required placeholder="Full Name *">
-          <input type="tel" id="suPhone" class="d3-input" required maxlength="10" placeholder="10-Digit Mobile Number *">
-          <div class="d3-field-row2">
-            <select id="suCity" class="d3-input">
-              <option value="Varanasi">Varanasi</option>
-              <option value="Mirzapur">Mirzapur</option>
-              <option value="Lucknow">Lucknow</option>
-              <option value="Prayagraj">Prayagraj</option>
-              <option value="Ayodhya">Ayodhya</option>
-            </select>
-            <select id="suGoal" class="d3-input">
-              <option value="Ghar Banwana Hai">Ghar Banwana Hai</option>
-              <option value="RERA Plot Chahiye">RERA Plot Chahiye</option>
-              <option value="Manpower Supply">Manpower Supply</option>
-            </select>
-          </div>
-          <input type="password" class="d3-input" required placeholder="Create 4+ Digit PIN / Password *">
-          <button type="submit" class="d3-submit-gold">Free Sign Up &amp; Open Client Portal →</button>
-          <p id="signupMsg" role="status" aria-live="polite" style="font-size:0.84rem;font-weight:700;color:#15803d;margin:4px 0 0;"></p>
-        </form>
-        <div class="d3-trust-mini">Zero Spam Guarantee · Call +91 90444 99111</div>
+    <div class="d3-sheet-form-wrap" data-tilt-3d>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h2 style="font-size:1.2rem;font-weight:800;color:#09182c;margin:0;">Create Free Account</h2>
+        <a href="login.html" style="font-size:0.78rem;font-weight:800;color:#7a550e;text-decoration:underline;">Login Now</a>
       </div>
+      <p class="d3-auth-sub">Apna naam, city aur 10-digit mobile number daalein.</p>
+      <form id="pageSignupForm" class="d3-field-grid">
+        <input type="text" id="suName" class="d3-input" required placeholder="Full Name *">
+        <input type="tel" id="suPhone" class="d3-input" required maxlength="10" placeholder="10-Digit Mobile Number *">
+        <div class="d3-field-row2">
+          <select id="suCity" class="d3-input">
+            <option value="Varanasi">Varanasi</option>
+            <option value="Mirzapur">Mirzapur</option>
+            <option value="Lucknow">Lucknow</option>
+            <option value="Prayagraj">Prayagraj</option>
+            <option value="Ayodhya">Ayodhya</option>
+          </select>
+          <select id="suGoal" class="d3-input">
+            <option value="Ghar Banwana Hai">Ghar Banwana Hai</option>
+            <option value="RERA Plot Chahiye">RERA Plot Chahiye</option>
+            <option value="Manpower Supply">Manpower Supply</option>
+          </select>
+        </div>
+        <input type="password" class="d3-input" required placeholder="Create 4+ Digit PIN / Password *">
+        <button type="submit" class="d3-btn-gold">Free Sign Up &amp; Open Client Portal →</button>
+        <p id="signupMsg" role="status" aria-live="polite" style="font-size:0.84rem;font-weight:700;color:#15803d;margin:4px 0 0;"></p>
+      </form>
+      <div style="text-align:center;font-size:0.74rem;font-weight:700;color:#15803d;margin-top:8px;">Zero Spam Guarantee · Call +91 90444 99111</div>
     </div>
   </div>
 </main>
@@ -116,7 +109,7 @@ document.getElementById('pageSignupForm').addEventListener('submit', function(e)
   setTimeout(function () { window.location.href = 'portal.html'; }, 380);
 });
 </script>
-<script src="../js/mnc-corporate.js?v=2.0" defer></script>
+<script src="../js/mnc-corporate.js?v=2.1" defer></script>
 <script src="../js/main.js?v=1.6" defer></script>
 </body>
 </html>

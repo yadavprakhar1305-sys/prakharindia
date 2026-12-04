@@ -9,18 +9,17 @@
 <link rel="apple-touch-icon" href="../images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/home.css?v=1.4">
-<link rel="stylesheet" href="../css/mnc-corporate.css?v=2.0">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/demo3.css?v=1.1">
 </head>
-<body class="mnc-corp">
-<header class="header" id="siteHeader">
-  <div class="wrap">
-    <a class="logo brand" href="/" aria-label="Prakhar India Home">
-      <img src="../images/logo.png" alt="Prakhar India emblem" width="40" height="40" style="width:40px;height:40px;object-fit:contain;">
-      <div>
-        <b class="brand-name" style="display:block;font-size:0.98rem;line-height:1.1;">PRAKHAR INDIA</b>
-        <small class="brand-tag" style="display:block;font-size:0.68rem;">Client Control Portal · UP</small>
+<body class="d3-body">
+<header class="d3-header header" id="siteHeader">
+  <div class="d3-wrap d3-header-inner">
+    <a class="d3-brand logo brand" href="/" aria-label="Prakhar India Home">
+      <img src="../images/logo.png" alt="Prakhar India emblem" width="32" height="32">
+      <div class="d3-brand-text">
+        <b class="d3-brand-name">PRAKHAR INDIA</b>
+        <small class="d3-brand-sub">Client Portal</small>
       </div>
     </a>
     <nav class="nav" id="mainNav" aria-label="Portal Navigation">
@@ -34,9 +33,9 @@
         <a href="https://wa.me/919044499111?text=Namaste%20Prakhar%20India%20Portal%20Desk" target="_blank" rel="noopener" class="nav-drawer-btn nav-drawer-wa">WhatsApp Engineer Desk</a>
       </div>
     </nav>
-    <div class="header-cta" style="display:flex;align-items:center;gap:10px;">
-      <span id="portalUserBadge" style="font-size:0.78rem;font-weight:700;color:#86efac;background:rgba(21,128,61,0.22);border:1px solid rgba(74,222,128,0.45);padding:5px 12px;border-radius:999px;">Demo Client Active</span>
-      <a href="tel:+919044499111" class="p-btn-outline p-header-phone" style="min-block-size:2.3rem;padding:0.4rem 0.9rem;font-size:0.78rem;">+91 90444 99111</a>
+    <div class="d3-hdr-actions">
+      <span id="portalUserBadge" style="font-size:0.72rem;font-weight:800;color:#86efac;background:rgba(21,128,61,0.28);border:1px solid rgba(74,222,128,0.45);padding:4px 10px;border-radius:999px;">Demo Client</span>
+      <a href="tel:+919044499111" class="d3-hdr-login d3-hdr-phone">+91 90444 99111</a>
       <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -45,19 +44,23 @@
 
 <main id="main-content" class="d3-portal-shell">
   <aside class="d3-portal-sidebar" aria-label="Client Portal Sections">
-    <div style="padding:8px 10px 14px;border-bottom:1px solid rgba(255,255,255,0.12);margin-bottom:6px;">
-      <span style="display:block;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:#f3d799;font-weight:800;">Prakhar Control Center</span>
-      <strong id="sideClientName" style="display:block;font-size:1.05rem;color:#ffffff;margin-top:3px;">Rajesh Verma</strong>
-      <small id="sideClientMeta" style="color:#cbd5e1;font-size:0.76rem;">Varanasi · 1,200 Sq.Ft Turnkey</small>
+    <div class="d3-portal-client-meta">
+      <div>
+        <span style="display:block;font-size:0.64rem;letter-spacing:0.12em;text-transform:uppercase;color:#f3d799;font-weight:800;">Control Center</span>
+        <strong id="sideClientName" style="display:block;font-size:0.98rem;color:#ffffff;">Rajesh Verma</strong>
+      </div>
+      <small id="sideClientMeta" style="color:#cbd5e1;font-size:0.74rem;text-align:right;">Varanasi · 1,200 Sq.Ft</small>
     </div>
 
-    <button type="button" class="d3-portal-nav-btn" data-portal-tab="progress" aria-selected="true">My Project Progress (Active)</button>
-    <button type="button" class="d3-portal-nav-btn" data-portal-tab="photos" aria-selected="false">Daily Site Photos</button>
-    <button type="button" class="d3-portal-nav-btn" data-portal-tab="ledger" aria-selected="false">Payment &amp; BOQ Ledger</button>
-    <button type="button" class="d3-portal-nav-btn" data-portal-tab="docs" aria-selected="false">VDA / RERA Documents</button>
-    <button type="button" class="d3-portal-nav-btn" data-portal-tab="ticket" aria-selected="false">Book Engineer / Visit</button>
+    <div class="d3-portal-nav-strip">
+      <button type="button" class="d3-portal-nav-btn" data-portal-tab="progress" aria-selected="true">Project Progress</button>
+      <button type="button" class="d3-portal-nav-btn" data-portal-tab="photos" aria-selected="false">Site Photos &amp; Video</button>
+      <button type="button" class="d3-portal-nav-btn" data-portal-tab="ledger" aria-selected="false">Payment &amp; BOQ</button>
+      <button type="button" class="d3-portal-nav-btn" data-portal-tab="docs" aria-selected="false">VDA / RERA Docs</button>
+      <button type="button" class="d3-portal-nav-btn" data-portal-tab="ticket" aria-selected="false">Book Visit</button>
+    </div>
 
-    <div style="margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);display:grid;gap:8px;">
+    <div class="d3-portal-side-foot">
       <a href="tel:+919044499111" class="nav-drawer-btn nav-drawer-call" style="font-size:0.8rem;padding:10px;">Call Senior Engineer</a>
       <button type="button" id="portalLogoutBtn" style="background:rgba(255,255,255,0.08);color:#cbd5e1;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:8px;font-size:0.76rem;font-weight:700;cursor:pointer;">Sign Out</button>
     </div>
@@ -70,9 +73,9 @@
         <h1 id="portalProjectHeading" style="font-family:var(--font-sans);font-size:1.55rem;font-weight:800;color:#09182c;margin:6px 0 2px;">Namaste! Project: Varanasi G+1 Residence (1,200 Sq.Ft)</h1>
         <p id="portalProjectSub" style="color:#475569;font-size:0.88rem;margin:0;">Status: <strong>68% Complete</strong> (First Floor Roof Slab Stage) · Fixed-Rate Zero Escalation</p>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button type="button" class="p-btn-outline" data-open-3d-tour>Inspect 3D Structural Model</button>
-        <a id="portalWaDispatch" href="https://wa.me/919044499111?text=Hello%20Prakhar%20India%2C%20requesting%20my%20BOQ%20and%20site%20visit%20details." target="_blank" rel="noopener" class="p-btn-primary">WhatsApp Site Engineer →</a>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;">
+        <button type="button" class="p-btn-outline" data-open-3d-tour>3D Building Model</button>
+        <a id="portalWaDispatch" href="https://wa.me/919044499111?text=Hello%20Prakhar%20India%2C%20requesting%20my%20BOQ%20and%20site%20visit%20details." target="_blank" rel="noopener" class="p-btn-primary">WhatsApp Engineer →</a>
       </div>
     </div>
 
@@ -300,7 +303,7 @@
 })();
 </script>
 <script src="../js/three-inspector.js?v=1.4" defer></script>
-<script src="../js/mnc-corporate.js?v=2.0" defer></script>
+<script src="../js/mnc-corporate.js?v=2.1" defer></script>
 <script src="../js/main.js?v=1.6" defer></script>
 </body>
 </html>

@@ -24,12 +24,12 @@
       brandSub: 'Prakhar Infradevelopers Pvt. Ltd. · UP',
       navServices: 'Packages',
       navCalc: 'Cost Estimator',
-      navPlots: 'Mirzapur 3D',
+      navPlots: 'RERA Plots',
       navHow: 'How It Works',
       navVideo: '3D Video',
       navVisit: 'Free Sign Up',
       heroBadge: 'UP-RERA Compliant · Varanasi · Mirzapur · Lucknow · Prayagraj',
-      heroTitle: 'Build Your Home at a Fixed Rate — Zero Escalation.',
+      heroTitle: 'Fixed-Rate Home Build, Zero Escalation.',
       heroLead: 'Turnkey house construction from ₹1,450/sq.ft and RERA-verified freehold plots across Uttar Pradesh with 100% branded TATA/UltraTech materials, live client portal tracking, and a 10-year structural warranty.',
       g1Title: 'Fixed-Rate Contract',
       g2Title: 'Branded BOQ Specs',
@@ -69,12 +69,12 @@
       brandSub: 'Prakhar Infradevelopers Pvt. Ltd. · UP',
       navServices: 'Packages',
       navCalc: 'Kharcha Calculator',
-      navPlots: 'Mirzapur 3D',
+      navPlots: 'RERA Plots',
       navHow: 'Kaise Kaam Hota Hai',
       navVideo: '3D Video',
       navVisit: 'Free Sign Up',
       heroBadge: 'UP-RERA Verified · Varanasi · Mirzapur · Lucknow · Prayagraj',
-      heroTitle: 'Apna Ghar Banwayein Fixed Rate Mein — Bina Kisi Tension Ke.',
+      heroTitle: 'Fixed-Rate Ghar Banwayein, Bina Tension Ke.',
       heroLead: '₹1,450/sq.ft se Fixed-Rate Turnkey Ghar Construction aur verified freehold plots UP ke 7+ shahron mein — 100% branded material, live Client Portal photo tracking aur 10-saal ki structural warranty ke saath.',
       g1Title: 'Fixed Rate Contract',
       g2Title: 'TATA & UltraTech BOQ',
@@ -894,6 +894,58 @@
     }
   }
 
+  function initQuickCityCalc(setRateFn) {
+    const outMain = document.getElementById('quickBudgetOut');
+    const outSub = document.getElementById('quickBudgetSub');
+    if (!outMain) return;
+    const cityBtns = Array.prototype.slice.call(document.querySelectorAll('[data-quick-city]'));
+    const areaBtns = Array.prototype.slice.call(document.querySelectorAll('[data-quick-area]'));
+    let activeCity = 'Varanasi';
+    let activeArea = 1200;
+    let activeRate = 1850;
+
+    function refreshQuickBanner() {
+      const total = activeArea * activeRate;
+      outMain.textContent = `${activeArea.toLocaleString('en-IN')} Sq.Ft = ${formatINR(total)} Fixed`;
+      if (outSub) {
+        outSub.textContent = `${activeCity} · ₹${activeRate.toLocaleString('en-IN')}/sq.ft Branded Material & 10-Yr Warranty`;
+      }
+      const estAreaInput = document.getElementById('estArea');
+      if (estAreaInput) {
+        estAreaInput.value = String(activeArea);
+        estAreaInput.dispatchEvent(new Event('input'));
+      }
+      if (typeof setRateFn === 'function') setRateFn(activeRate);
+    }
+
+    cityBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeCity = btn.getAttribute('data-quick-city') || 'Varanasi';
+        cityBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        const haCity = document.getElementById('haCity');
+        if (haCity) haCity.value = activeCity;
+        refreshQuickBanner();
+      });
+    });
+
+    areaBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeArea = Number(btn.getAttribute('data-quick-area')) || 1200;
+        areaBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        refreshQuickBanner();
+      });
+    });
+
+    document.querySelectorAll('[data-rate-pick]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeRate = Number(btn.getAttribute('data-rate-pick')) || 1850;
+        refreshQuickBanner();
+      });
+    });
+
+    refreshQuickBanner();
+  }
+
   function initAll() {
     if (window.__prakharMncReady) return;
     window.__prakharMncReady = true;
@@ -913,6 +965,7 @@
     });
 
     const setRateFn = initEstimator();
+    initQuickCityCalc(setRateFn);
     initServiceTabs(setRateFn);
     initPortfolioFilter();
     initAdvisoryForm();
