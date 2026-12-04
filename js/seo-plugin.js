@@ -31,6 +31,7 @@
               { not: { href_matches: "/pages/admin.html" } },
               { not: { href_matches: "/pages/login.html" } },
               { not: { href_matches: "/pages/signup.html" } },
+              { not: { href_matches: "/pages/portal.html" } },
               { not: { selector_matches: "[rel~=nofollow]" } }
             ]
           },

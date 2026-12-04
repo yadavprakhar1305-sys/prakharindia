@@ -24,7 +24,7 @@
 <meta name="geo.position" content="25.3356;83.0219">
 <meta name="ICBM" content="25.3356, 83.0219">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta name="theme-color" content="#111317">
+<meta name="theme-color" content="#09182c">
 
 <link rel="icon" href="images/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="images/favicon.png">
@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="images/re-hero-tower.jpg">
+<link rel="preload" as="image" href="images/video-poster-3d.jpg">
 <link rel="stylesheet" href="css/home.css?v=1.4">
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 
@@ -151,20 +151,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/mnc-corporate.css?v=1.5">
+  <link rel="stylesheet" href="css/mnc-corporate.css?v=2.0">
   <script>
     (function(){
+      document.documentElement.setAttribute('data-site-mnc', 'demo3');
       try {
-        var t = localStorage.getItem('prakhar_mnc_tone');
-        if (t && ['sovereign','corporate','biophilic','obsidian','motion'].indexOf(t) !== -1) {
-          document.documentElement.setAttribute('data-site-mnc', t);
-        }
         var l = localStorage.getItem('prakhar_lang');
-        if (l === 'en') {
-          document.documentElement.setAttribute('data-lang', 'en');
-        } else {
-          document.documentElement.setAttribute('data-lang', 'hinglish');
-        }
+        document.documentElement.setAttribute('data-lang', l === 'en' ? 'en' : 'hinglish');
       } catch(e) {}
     })();
   </script>
@@ -172,83 +165,61 @@
 <body class="mnc-corp">
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<!-- Executive Contact & RERA Trust Topbar -->
+<!-- Executive Contact, Language & RERA Trust Topbar -->
 <div class="topbar">
   <div class="wrap topbar-inner">
-    <span><span class="dot" aria-hidden="true"></span> RERA Approved Enclaves &amp; Fixed-Rate Turnkey Engineering · Uttar Pradesh (Regd. Pvt Ltd 2015 · Ops 2014)</span>
-    <span class="links">
-      <a href="tel:+919044499111">+91 90444 99111</a>
+    <span><span class="dot" aria-hidden="true"></span> UP-RERA Compliant · Prakhar Infradevelopers Pvt. Ltd. (Regd. 2015 · Ops 2014)</span>
+    <div class="links">
+      <div class="d3-lang-strip" role="group" aria-label="Language switcher">
+        <button type="button" data-lang-btn="hinglish" aria-pressed="true">Easy Hinglish</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false">English</button>
+      </div>
       <a href="pages/plots-in-mirzapur.html">Mirzapur Plots</a>
       <a href="pages/locations.html">7+ Cities UP</a>
-      <a href="blog/">Research &amp; Guides</a>
-    </span>
-  </div>
-</div>
-
-<!-- 4-Edition MNC Institutional Switcher Bar (Desktop & Phone Swipeable) -->
-<div class="mnc-studio-bar" role="region" aria-label="Architectural Theme &amp; Language Controls">
-  <div class="p-wrap mnc-studio-inner">
-    <div class="mnc-seg" role="group" aria-label="Language switcher">
-      <button type="button" data-lang-btn="hinglish" aria-pressed="true">Easy Hinglish</button>
-      <button type="button" data-lang-btn="en" aria-pressed="false">Corporate English</button>
-    </div>
-    <div class="mnc-studio-group">
-      <span class="mnc-studio-label" style="font-weight:700;color:var(--p-muted);text-transform:uppercase;letter-spacing:0.12em;font-size:0.68rem;">Corporate Edition:</span>
-      <button type="button" class="mnc-theme-pill" data-mnc-pick="sovereign" aria-pressed="true"><i style="background:#faf9f5;box-shadow:inset 0 0 0 2px #7d5f2d;"></i>1. Emaar / DLF Limestone</button>
-      <button type="button" class="mnc-theme-pill" data-mnc-pick="corporate" aria-pressed="false"><i style="background:#09182c;"></i>2. L&amp;T / CBRE Navy</button>
-      <button type="button" class="mnc-theme-pill" data-mnc-pick="biophilic" aria-pressed="false"><i style="background:#0d261d;"></i>3. Tata / Mahindra Forest</button>
-      <button type="button" class="mnc-theme-pill" data-mnc-pick="obsidian" aria-pressed="false"><i style="background:#08090d;box-shadow:inset 0 0 0 2px #d9b978;"></i>4. Sobha / Sotheby’s Obsidian</button>
-      <button type="button" class="mnc-theme-pill" data-mnc-pick="motion" aria-pressed="false"><i style="background:#f5f5f7;box-shadow:inset 0 0 0 2px #8f6e3e;"></i>5. Apple Scrollytelling</button>
-      <span id="mncSummaryText" style="margin-left:6px;color:var(--p-accent-ink);font-weight:700;">Emaar / DLF Sovereign Limestone</span>
+      <a href="blog/">Guides &amp; Calculators</a>
     </div>
   </div>
 </div>
 
-<!-- Adaptive Sticky MNC Header -->
+<!-- Demo 3 Deep-Navy Sticky Header with Prominent Login / Sign Up -->
 <header class="header" id="siteHeader">
   <div class="wrap">
     <a class="logo brand" href="/" aria-label="Prakhar India Home">
       <img src="images/logo.png" alt="Prakhar India emblem" width="42" height="42" style="width:42px;height:42px;object-fit:contain;">
       <div>
         <b class="brand-name" style="display:block;font-size:1rem;line-height:1.1;">PRAKHAR INDIA</b>
-        <small class="brand-tag" data-i18n="brandSub" style="display:block;font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;">Real Estate &amp; Turnkey Construction · UP</small>
+        <small class="brand-tag" data-i18n="brandSub" style="display:block;font-size:0.68rem;letter-spacing:0.06em;">Prakhar Infradevelopers Pvt. Ltd. · UP</small>
       </div>
     </a>
 
     <nav class="nav" id="mainNav" aria-label="Primary Navigation">
-      <a href="#secServices" data-i18n="navServices">Services</a>
+      <a href="#showcase3d" data-i18n="navVideo">3D Video</a>
+      <a href="#secServices" data-i18n="navServices">Packages</a>
       <a href="#estimator" data-i18n="navCalc">Kharcha Calculator</a>
-      <a href="#mirzapur-plots-3d" data-i18n="navPlots">Mirzapur 3D Plots</a>
-      <a href="#properties">Portfolio</a>
+      <a href="#mirzapur-plots-3d" data-i18n="navPlots">Mirzapur 3D</a>
       <a href="#secProcess" data-i18n="navHow">Kaise Kaam Hota Hai</a>
-      <a href="pages/construction.html">Turnkey Build</a>
+      <a href="pages/portal.html?demo=1">Client Portal</a>
       <a href="pages/mirzapur.html">Mirzapur Hub</a>
-      <a href="pages/about.html">About</a>
 
       <div class="nav-drawer-footer">
-        <div style="margin-bottom:8px;">
-          <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.12em;color:#cbd5e1;margin-bottom:6px;font-weight:700;">Switch Corporate Theme</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
-            <button type="button" class="mnc-theme-pill" data-mnc-pick="sovereign" aria-pressed="true">1. Limestone</button>
-            <button type="button" class="mnc-theme-pill" data-mnc-pick="corporate" aria-pressed="false">2. Navy Portal</button>
-            <button type="button" class="mnc-theme-pill" data-mnc-pick="biophilic" aria-pressed="false">3. Forest Stone</button>
-            <button type="button" class="mnc-theme-pill" data-mnc-pick="obsidian" aria-pressed="false">4. Obsidian</button>
-            <button type="button" class="mnc-theme-pill" data-mnc-pick="motion" aria-pressed="false" style="grid-column:1 / -1;">5. Apple Scrollytelling Motion</button>
-          </div>
-          <div class="mnc-seg" style="width:100%;display:grid;grid-template-columns:1fr 1fr;">
-            <button type="button" data-lang-btn="hinglish" aria-pressed="true">Easy Hinglish</button>
-            <button type="button" data-lang-btn="en" aria-pressed="false">Corporate English</button>
-          </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <a href="pages/login.html" class="nav-drawer-btn" style="background:rgba(255,255,255,0.12);color:#ffffff;border:1px solid rgba(255,255,255,0.28);">Client Login</a>
+          <a href="pages/signup.html" class="nav-drawer-btn" style="background:#c89b3c;color:#09182c;">Free Sign Up</a>
         </div>
-        <a href="tel:+919044499111" class="nav-drawer-btn nav-drawer-call">📞 Call +91 90444 99111</a>
-        <a href="https://wa.me/919044499111?text=Hello%20Prakhar%20India%2C%20I%20would%20like%20to%20book%20a%20site%20visit." target="_blank" rel="noopener" class="nav-drawer-btn nav-drawer-wa">💬 WhatsApp Advisory Desk</a>
-        <div style="text-align:center;font-size:0.74rem;color:#94a3b8;margin-top:6px;">RERA Approved · 10-Yr Structural Warranty</div>
+        <div class="mnc-seg" style="width:100%;display:grid;grid-template-columns:1fr 1fr;margin-bottom:8px;">
+          <button type="button" data-lang-btn="hinglish" aria-pressed="true">Easy Hinglish</button>
+          <button type="button" data-lang-btn="en" aria-pressed="false">Corporate English</button>
+        </div>
+        <a href="tel:+919044499111" class="nav-drawer-btn nav-drawer-call">Call +91 90444 99111</a>
+        <a href="https://wa.me/919044499111?text=Hello%20Prakhar%20India%2C%20I%20would%20like%20to%20book%20a%20site%20visit." target="_blank" rel="noopener" class="nav-drawer-btn nav-drawer-wa">WhatsApp Advisory Desk</a>
+        <div style="text-align:center;font-size:0.74rem;color:#94a3b8;margin-top:6px;">UP-RERA Compliant · 10-Yr Structural Warranty</div>
       </div>
     </nav>
 
-    <div class="header-cta" style="display:flex;align-items:center;gap:10px;">
-      <a href="tel:+919044499111" id="headerPhone" class="p-btn-outline p-header-phone" style="min-block-size:2.4rem;padding:0.45rem 0.9rem;font-size:0.8rem;">+91 90444 99111</a>
-      <a href="#enquire" class="p-btn-primary p-header-visit" data-i18n="navVisit" style="min-block-size:2.4rem;padding:0.45rem 1rem;font-size:0.8rem;">Site Visit Book Karein</a>
+    <div class="header-cta" style="display:flex;align-items:center;gap:8px;">
+      <a href="tel:+919044499111" id="headerPhone" class="p-btn-outline p-header-phone" style="min-block-size:2.35rem;padding:0.42rem 0.85rem;font-size:0.78rem;">+91 90444 99111</a>
+      <a href="pages/login.html" class="p-btn-outline d3-hdr-login" style="min-block-size:2.35rem;padding:0.42rem 0.9rem;font-size:0.78rem;">Client Login</a>
+      <a href="pages/signup.html" class="p-btn-primary p-header-visit" data-open-signup-card data-i18n="navVisit" style="min-block-size:2.35rem;padding:0.42rem 0.95rem;font-size:0.78rem;">Free Sign Up</a>
       <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -257,170 +228,158 @@
 
 <main id="main-content">
 
-<!-- ==================== 1. SOVEREIGN LIMESTONE HERO (Primary H1) ==================== -->
-<section class="mnc-hero-variant hero-sovereign mnc-h-sec">
-  <div class="p-wrap mnc-h-split">
-    <div class="mnc-h-copy">
-      <span class="mnc-badge" data-i18n="heroBadge">RERA Approved · Lucknow · Varanasi · Mirzapur · Ayodhya</span>
-      <h1 class="p-display p-hero-heading" data-i18n="heroTitle">Sahi Zameen, Mazboot Ghar Aur Clear Title — Ek Hi Jagah.</h1>
-      <p class="p-prose" data-i18n="heroLead">UP ke 7+ shahron mein verified freehold plots, RERA flats, aur fixed-rate turnkey ghar construction — 100% branded material aur 10-saal ki structural warranty ke saath.</p>
+<!-- ==================== DEMO 3 TWILIGHT 3D HERO + INSTANT SIGN-UP CARD ==================== -->
+<section class="d3-hero">
+  <video class="d3-hero-bgvid" autoplay muted loop playsinline poster="images/video-poster-3d.jpg" aria-hidden="true">
+    <source src="videos/prakhar-3d-story.mp4" type="video/mp4">
+  </video>
+  <div class="d3-hero-scrim" aria-hidden="true"></div>
 
-      <div class="mnc-h-guarantees">
-        <div class="mnc-h-gcard">
+  <div class="p-wrap d3-hero-grid">
+    <div>
+      <span class="d3-trust-pill"><i aria-hidden="true"></i> <span data-i18n="heroBadge">UP-RERA Verified · Varanasi · Mirzapur · Lucknow · Prayagraj</span></span>
+      <h1 data-i18n="heroTitle">Apna Ghar Banwayein Fixed Rate Mein — Bina Kisi Tension Ke.</h1>
+      <p class="d3-hero-lead" data-i18n="heroLead">₹1,450/sq.ft se Fixed-Rate Turnkey Ghar Construction aur verified freehold plots UP ke 7+ shahron mein — 100% branded material, live Client Portal photo tracking aur 10-saal ki structural warranty ke saath.</p>
+
+      <div class="d3-hero-chips">
+        <div class="d3-hero-chip">
           <strong data-i18n="g1Title">Fixed Rate Contract</strong>
-          <small>Zero Escalation</small>
+          <small>Zero Hidden Escalation</small>
         </div>
-        <div class="mnc-h-gcard">
-          <strong data-i18n="g2Title">Branded BOQ Material</strong>
-          <small>TATA · ACC · Jaquar</small>
+        <div class="d3-hero-chip">
+          <strong data-i18n="g2Title">TATA &amp; UltraTech BOQ</strong>
+          <small>Lab Cube Tested RCC</small>
         </div>
-        <div class="mnc-h-gcard">
+        <div class="d3-hero-chip">
           <strong data-i18n="g3Title">10-Saal Warranty</strong>
-          <small>Lab Cube Verified</small>
+          <small>Live Client Portal Photos</small>
         </div>
       </div>
 
-      <div class="mnc-h-cta">
-        <a href="#estimator" class="p-btn-primary" data-i18n="ctaCalc">Ghar Banwane Ka Kharcha Dekhein</a>
-        <a href="#mirzapur-plots-3d" class="p-btn-outline" data-i18n="ctaPlots">Mirzapur 3D Plots Dekhein</a>
-        <button type="button" class="p-btn-outline" data-open-3d-tour>3D Building Inspector</button>
+      <div class="d3-hero-actions">
+        <button type="button" class="d3-btn-video" data-open-video-story>&#9654; Watch 3D Site Video (24s)</button>
+        <button type="button" class="d3-btn-glass" data-open-3d-tour>Inspect 3D RCC House</button>
+        <a href="#estimator" class="d3-btn-glass" data-i18n="ctaCalc">5 Sec Mein Kharcha Dekhein</a>
       </div>
 
-      <div class="mnc-h-kpis">
-        <div><strong>120+</strong><span>Delivered Turnkey Projects</span></div>
-        <div><strong>7+ Cities</strong><span>Lucknow · Varanasi · Mirzapur</span></div>
+      <div class="d3-hero-kpis">
+        <div><strong>120+</strong><span>Delivered Projects Across UP</span></div>
+        <div><strong>7+ Cities</strong><span>Varanasi · Mirzapur · Lucknow</span></div>
         <div><strong>₹1,450+</strong><span>Per Sq.Ft Lockable BOQ Rate</span></div>
       </div>
     </div>
 
-    <div class="mnc-h-card">
-      <div class="mnc-h-card-img">
-        <img src="images/re-villa.jpg" alt="Prakhar India custom architectural villa and turnkey estate in Uttar Pradesh" width="1200" height="896">
-      </div>
-      <div class="mnc-h-card-foot">
-        <div>
-          <span style="display:block;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--p-muted);">Flagship Delivery Standard</span>
-          <strong style="font-size:0.95rem;">Fe-550D Steel · UltraTech OPC · Vaastu Plans</strong>
+    <div class="d3-tilt-stage">
+      <div class="d3-auth-card" id="quickPortalCard" data-tilt-3d>
+        <div class="d3-auth-tabs" role="tablist" aria-label="Account Mode">
+          <button type="button" class="d3-auth-tab" role="tab" data-auth-tab="signup" aria-selected="true">Free Sign Up</button>
+          <button type="button" class="d3-auth-tab" role="tab" data-auth-tab="login" aria-selected="false">Client Login</button>
         </div>
-        <a href="pages/construction.html" style="font-weight:700;color:var(--p-accent-ink);text-decoration:none;">View BOQ &rarr;</a>
+        <h2 id="haTitle">Apna Free BOQ Estimate &amp; 3D Map Unlock Karein</h2>
+        <p class="d3-auth-sub" id="haSub">10-second free registration · Immediate estimate &amp; site tracking access.</p>
+
+        <form id="heroAuthForm" novalidate>
+          <div class="d3-goal-row" role="group" aria-label="Select requirement">
+            <button type="button" class="d3-goal-btn" data-auth-goal="Ghar Banwana Hai" aria-pressed="true">Ghar Banwana Hai</button>
+            <button type="button" class="d3-goal-btn" data-auth-goal="Plot Chahiye" aria-pressed="false">RERA Plot Chahiye</button>
+          </div>
+          <div class="d3-field-grid">
+            <div id="heroNameFieldWrap">
+              <label for="haName" class="skip-link">Full Name</label>
+              <input type="text" id="haName" class="d3-input" placeholder="Full Name (e.g. Rajesh Verma)" required>
+            </div>
+            <div class="d3-field-row2">
+              <div>
+                <label for="haPhone" class="skip-link">Mobile Number</label>
+                <input type="tel" id="haPhone" class="d3-input" maxlength="10" placeholder="+91 Mobile (10-Digit) *" required>
+              </div>
+              <div>
+                <label for="haCity" class="skip-link">City</label>
+                <select id="haCity" class="d3-input">
+                  <option value="Varanasi">Varanasi</option>
+                  <option value="Mirzapur">Mirzapur</option>
+                  <option value="Lucknow">Lucknow</option>
+                  <option value="Prayagraj">Prayagraj</option>
+                  <option value="Ayodhya">Ayodhya</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="d3-submit-gold" id="haSubmitBtn">Free Sign Up &amp; Unlock Portal →</button>
+          <a href="pages/portal.html?demo=1" class="d3-demo-portal-btn">Explore Demo Client Portal (Live 68% Sample) →</a>
+          <p id="haStatus" role="status" aria-live="polite" style="font-size:0.8rem;font-weight:700;margin:8px 0 0;min-height:1.1em;"></p>
+        </form>
+        <div class="d3-trust-mini">Fixed Rate Guarantee · Direct Helpline +91 90444 99111</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ==================== 2. CORPORATE NAVY & PLATINUM HERO ==================== -->
-<section class="mnc-hero-variant hero-corporate mnc-h-sec">
-  <div class="p-wrap mnc-h-split">
-    <div class="mnc-h-copy">
-      <span class="mnc-badge" data-i18n="heroBadge">RERA Approved · Lucknow · Varanasi · Mirzapur · Ayodhya</span>
-      <h2 class="p-display p-hero-heading" data-i18n="heroTitle">Land Ownership, Custom Residences &amp; Institutional Builds.</h2>
-      <p class="p-prose" data-i18n="heroLead">Verified freehold plots, RERA residences, and fixed-rate turnkey construction across Uttar Pradesh with 100% stage-wise billing transparency and a 10-year structural warranty.</p>
-
-      <div class="mnc-corp-divs">
-        <a href="#secServices" class="mnc-corp-div" style="text-decoration:none;"><span>01 · Engineering</span><strong data-i18n="tab1">Turnkey Home Construction</strong></a>
-        <a href="#mirzapur-plots-3d" class="mnc-corp-div" style="text-decoration:none;"><span>02 · Land Bank</span><strong data-i18n="tab2">RERA Approved Plots</strong></a>
-        <a href="#properties" class="mnc-corp-div" style="text-decoration:none;"><span>03 · Portfolio</span><strong data-i18n="tab3">Ready Villas &amp; Flats</strong></a>
-      </div>
-
-      <div class="mnc-h-cta">
-        <a href="#estimator" class="p-btn-primary" style="background:#d9b978;color:#090b10;" data-i18n="ctaCalc">Estimate Project Cost</a>
-        <a href="#mirzapur-plots-3d" class="p-btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.4);" data-i18n="ctaPlots">Explore Mirzapur 3D Plots</a>
-        <button type="button" class="p-btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.35);" data-open-3d-tour>3D Building Inspector</button>
-      </div>
-    </div>
-
-    <div class="mnc-h-card">
-      <div class="mnc-h-card-img">
-        <img src="images/re-hero-tower.jpg" alt="Prakhar India commercial and high-rise infrastructure developments in UP" width="1376" height="768">
-      </div>
-      <div class="mnc-h-card-foot" style="background:#0d2342;color:#fff;border-top-color:rgba(255,255,255,0.14);">
-        <span>L&amp;T / CBRE Inspired Institutional Engineering</span>
-        <strong style="color:#f3d799;">98.4% On-Schedule Handover</strong>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== 3. BIOPHILIC CEDAR & STONE HERO ==================== -->
-<section class="mnc-hero-variant hero-biophilic">
-  <div class="mnc-bio-banner">
-    <div class="mnc-bio-bgimg" style="background-image:url('images/re-township.jpg');" aria-hidden="true"></div>
-    <div class="p-wrap" style="position:relative;z-index:2;max-width:52rem;">
-      <span class="mnc-badge" data-i18n="heroBadge">RERA Approved · Lucknow · Varanasi · Mirzapur · Ayodhya</span>
-      <h2 class="p-display p-hero-heading" data-i18n="heroTitle" style="color:#ffffff;margin:18px auto 14px;">Land Ownership, Custom Residences &amp; Institutional Builds.</h2>
-      <p data-i18n="heroLead" style="color:#dce9e1;font-size:1.05rem;margin:0 auto 24px;max-width:44rem;">Verified freehold plots, RERA residences, and fixed-rate turnkey construction across Uttar Pradesh with 100% stage-wise billing transparency and a 10-year structural warranty.</p>
-      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
-        <a href="#estimator" class="p-btn-primary" style="background:#d9b978;color:#090b10;" data-i18n="ctaCalc">Estimate Project Cost</a>
-        <a href="#mirzapur-plots-3d" class="p-btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.4);" data-i18n="ctaPlots">Explore Mirzapur 3D Plots</a>
-        <button type="button" class="p-btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.35);" data-open-3d-tour>3D Building Inspector</button>
-      </div>
-    </div>
-  </div>
-  <div class="p-wrap mnc-bio-bento">
-    <div class="mnc-bio-card">
-      <div><span class="num">01 · Governance</span><strong data-i18n="g1Title">Fixed-Rate Contracts</strong><small>Zero escalation stamped BOQ agreement</small></div>
-    </div>
-    <div class="mnc-bio-card">
-      <div><span class="num">02 · Material Quality</span><strong data-i18n="g2Title">Branded BOQ Specs</strong><small>TATA Steel · UltraTech · Kajaria · Jaquar</small></div>
-    </div>
-    <div class="mnc-bio-card">
-      <div><span class="num">03 · Assurance</span><strong data-i18n="g3Title">10-Yr Structural Warranty</strong><small>Stage-by-stage civil engineer audit</small></div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== 4. SOBHA / SOTHEBY'S OBSIDIAN HERO ==================== -->
-<section class="mnc-hero-variant hero-obsidian mnc-h-sec">
+<!-- ==================== 3D ARCHITECTURAL STORYLINE VIDEO CINEMA ==================== -->
+<section class="d3-video-sec reveal" id="showcase3d">
   <div class="p-wrap">
-    <div class="mnc-h-split">
-      <div class="mnc-h-copy">
-        <div class="mnc-ob-lbar">
-          <span class="mnc-badge" data-i18n="heroBadge">RERA Approved · Lucknow · Varanasi · Mirzapur · Ayodhya</span>
-          <h2 class="p-display p-hero-heading" data-i18n="heroTitle" style="margin:16px 0 12px;">Land Ownership, Custom Residences &amp; Institutional Builds.</h2>
-          <p class="p-prose" data-i18n="heroLead">Verified freehold plots, RERA residences, and fixed-rate turnkey construction across Uttar Pradesh with 100% stage-wise billing transparency and a 10-year structural warranty.</p>
-        </div>
-        <div class="mnc-h-cta" style="margin-top:24px;">
-          <a href="#estimator" class="p-btn-primary" data-i18n="ctaCalc">Estimate Project Cost</a>
-          <a href="#mirzapur-plots-3d" class="p-btn-outline" data-i18n="ctaPlots">Explore Mirzapur 3D Plots</a>
-          <button type="button" class="p-btn-outline" data-open-3d-tour>3D Building Inspector</button>
-        </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px;">
+      <div style="max-width:44rem;">
+        <span class="p-eyebrow">3D Storyline Cinema · Blueprint to Key Handover</span>
+        <h2 class="p-display p-sec-heading">Dekhein Kaise Prakhar India Aapka Ghar Aur Plot Deliver Karta Hai</h2>
+        <p style="color:var(--p-muted);margin-top:6px;">4-part interactive walkthrough — kisi bhi stage par click karke real 3D CAD sweep, TATA steel site quality, UP-RERA plot pins aur Client Portal dekhein.</p>
       </div>
-
-      <div class="mnc-h-card">
-        <div class="mnc-h-card-img">
-          <img src="images/re-villa.jpg" alt="Sobha and Sotheby's Atelier edition flagship villa architecture" width="1200" height="896">
-        </div>
-        <div class="mnc-h-card-foot">
-          <span style="color:var(--p-accent-ink);font-weight:700;">Bespoke Turnkey Atelier · UP</span>
-          <span style="color:var(--p-muted);">Gomti Nagar · Varanasi · Mirzapur</span>
-        </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="p-btn-outline" data-open-3d-tour>Interactive 3D Building Model</button>
+        <a href="pages/portal.html?demo=1" class="p-btn-primary">Open Live Client Portal</a>
       </div>
     </div>
 
-    <div class="mnc-ob-grid3">
-      <div class="mnc-ob-tile"><strong style="display:block;color:var(--p-accent-ink);" data-i18n="g1Title">Fixed-Rate Contracts</strong><small style="color:var(--p-muted);">Full cost certainty from layout to handover</small></div>
-      <div class="mnc-ob-tile"><strong style="display:block;color:var(--p-accent-ink);" data-i18n="g2Title">Branded BOQ Specs</strong><small style="color:var(--p-muted);">100% documented bill of quantities</small></div>
-      <div class="mnc-ob-tile"><strong style="display:block;color:var(--p-accent-ink);" data-i18n="g3Title">10-Yr Structural Warranty</strong><small style="color:var(--p-muted);">Audit-certified RCC construction</small></div>
+    <div class="d3-cinema-shell">
+      <div class="d3-video-stage">
+        <div class="d3-video-frame" id="video3dTilt" data-tilt-3d>
+          <video id="story3dVideo" autoplay muted loop playsinline controls preload="metadata" poster="images/video-poster-3d.jpg">
+            <source src="videos/prakhar-3d-story.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+          <div class="d3-video-hud">
+            <span class="d3-hud-badge" id="storyActivePartBadge">Part 01 · CAD Blueprint to 3D Villa</span>
+            <button type="button" class="d3-vid-ctrl" id="storyPlayBtn">Pause Story</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="d3-chapter-panel" aria-label="Video storyline chapters">
+        <div>
+          <span class="p-eyebrow">4-Part Interactive Storyline</span>
+          <h3 style="font-family:var(--font-sans);font-size:1.15rem;color:#09182c;margin:0 0 12px;">Click Any Stage to Jump</h3>
+          <div class="d3-chapter-list">
+            <button type="button" class="d3-chapter-btn" data-vid-start="0" aria-pressed="true">
+              <strong>01 · Clear Planning &amp; 3D CAD Sweep (0:00)</strong>
+              <small>Free Sign Up &amp; VDA/LDA 3D Map Unlock · ₹1,450/sq.ft</small>
+            </button>
+            <button type="button" class="d3-chapter-btn" data-vid-start="6" aria-pressed="false">
+              <strong>02 · Civil Engineer &amp; TATA/UltraTech QC (0:06)</strong>
+              <small>M25 cube lab verification &amp; daily portal updates</small>
+            </button>
+            <button type="button" class="d3-chapter-btn" data-vid-start="12" aria-pressed="false">
+              <strong>03 · UP-RERA Plots &amp; Bank Loan Ready (0:12)</strong>
+              <small>Varanasi 221007, Mirzapur 231001 &amp; Lucknow corridors</small>
+            </button>
+            <button type="button" class="d3-chapter-btn" data-vid-start="18" aria-pressed="false">
+              <strong>04 · Live Portal Ledger &amp; Key Handover (0:18)</strong>
+              <small>10-Yr Structural Warranty Certificate delivery</small>
+            </button>
+          </div>
+        </div>
+        <a href="pages/signup.html" class="d3-submit-gold" data-open-signup-card style="text-decoration:none;">Free Sign Up — Apna Project Shuru Karein →</a>
+      </aside>
     </div>
   </div>
 </section>
 
-<!-- ==================== 5. APPLE ARCHITECTURAL MOTION EDITION HERO ==================== -->
-<section class="mnc-hero-variant hero-motion mnc-h-sec" style="padding:36px 0 28px;border-bottom:0;">
-  <div class="p-wrap" style="text-align:center;max-width:54rem;">
-    <span class="mnc-badge" data-i18n="heroBadge">RERA Approved · Lucknow · Varanasi · Mirzapur · Ayodhya</span>
-    <h2 class="p-display p-hero-heading" style="margin:14px auto 10px;font-family:var(--font-sans);font-weight:700;letter-spacing:-0.025em;" data-i18n="motionTitle">Your Dream Home. Engineered in Motion.</h2>
-    <p style="color:var(--p-hero-muted);font-size:1.06rem;margin:0 auto;">Fixed-rate turnkey homes from ₹1,450/sq.ft &amp; UP-RERA freehold estates by Prakhar Infradevelopers Private Limited.</p>
-  </div>
-</section>
-
-<!-- ==================== INTERACTIVE APPLE SCROLLYTELLING VILLA vs BLUEPRINT ==================== -->
+<!-- ==================== INTERACTIVE BLUEPRINT vs VILLA 3D WIPE ==================== -->
 <section class="apple-motion-sec reveal" id="appleMotionStage">
   <div class="p-wrap">
     <div class="apple-motion-head">
-      <span class="p-eyebrow">Interactive Scrollytelling · Blueprint to Key Handover</span>
-      <h2>Your Dream Home. Engineered in Motion.</h2>
-      <p>Fixed-rate turnkey homes from ₹1,450/sq.ft &amp; UP-RERA estates — drag or scroll to wipe between completed luxury elevation and CAD structural blueprint.</p>
+      <span class="p-eyebrow">Interactive 3D Stage · Drag Blueprint to Villa</span>
+      <h2>Your Dream Home. Engineered From CAD to Handover.</h2>
+      <p>Slider ko left-right drag karein aur dekhein kaise CAD structural grid complete luxury villa mein badalta hai.</p>
     </div>
 
     <div class="apple-stage-frame">
@@ -980,26 +939,54 @@
       <h2 class="p-display p-sec-heading" data-i18n="stepTitle">Four-Phase Turnkey Delivery Protocol</h2>
     </div>
 
-    <div class="p-steps-grid" style="margin-bottom:52px;">
-      <div class="p-step-card">
-        <span class="p-eyebrow">Phase 01</span>
-        <h3 style="font-size:1.15rem;margin-bottom:8px;" data-i18n="s1T">1. Soil Audit &amp; 3D Elevation</h3>
-        <p style="font-size:0.84rem;color:var(--p-muted);margin:0;" data-i18n="s1D">Geo-technical testing, architectural floor plans, Vaastu orientation, and structural beam layouts approved before mobilization.</p>
+    <div class="d3-steps-rail" style="margin-bottom:32px;">
+      <div class="d3-step-dark">
+        <span class="num">Step 01</span>
+        <h3 data-i18n="s1T">1. 10-Sec Free Sign Up</h3>
+        <p data-i18n="s1D">Mobile number se free account banayein aur turant apna BOQ budget &amp; VDA/LDA plot checklist unlock karein.</p>
       </div>
-      <div class="p-step-card">
-        <span class="p-eyebrow">Phase 02</span>
-        <h3 style="font-size:1.15rem;margin-bottom:8px;" data-i18n="s2T">2. Fixed BOQ Agreement</h3>
-        <p style="font-size:0.84rem;color:var(--p-muted);margin:0;" data-i18n="s2D">Locked per-sq.ft rate mentioning steel, cement, tile, and sanitary brands on stamped legal agreement — zero escalation surprise.</p>
+      <div class="d3-step-dark">
+        <span class="num">Step 02</span>
+        <h3 data-i18n="s2T">2. Free Site Visit &amp; 3D Naksha</h3>
+        <p data-i18n="s2D">Civil engineer aapke plot par visit karke soil check aur Vaastu 3D elevation naksha taiyar karta hai.</p>
       </div>
-      <div class="p-step-card">
-        <span class="p-eyebrow">Phase 03</span>
-        <h3 style="font-size:1.15rem;margin-bottom:8px;" data-i18n="s3T">3. Supervised Stage Casting</h3>
-        <p style="font-size:0.84rem;color:var(--p-muted);margin:0;" data-i18n="s3D">Dedicated civil engineer site inspection with digital lab cube testing and stage-linked milestone billing.</p>
+      <div class="d3-step-dark">
+        <span class="num">Step 03</span>
+        <h3 data-i18n="s3T">3. Fixed-Rate Agreement</h3>
+        <p data-i18n="s3D">Sariya, cement aur fittings ke brands stamp agreement par lock — kaam ke beech koi extra kharcha nahi.</p>
       </div>
-      <div class="p-step-card">
-        <span class="p-eyebrow">Phase 04</span>
-        <h3 style="font-size:1.15rem;margin-bottom:8px;" data-i18n="s4T">4. Commissioning &amp; 10-Yr Warranty</h3>
-        <p style="font-size:0.84rem;color:var(--p-muted);margin:0;" data-i18n="s4D">Leakage pressure check, earthing verification, complete key handover, and 10-year structural coverage certificate.</p>
+      <div class="d3-step-dark">
+        <span class="num">Step 04</span>
+        <h3 data-i18n="s4T">4. Daily Portal Photos &amp; Chaabi</h3>
+        <p data-i18n="s4D">Roz ka construction update apne Client Portal par dekhein, phir 10-saal warranty ke saath chaabi paayein.</p>
+      </div>
+    </div>
+
+    <div class="d3-portal-preview" style="margin-bottom:44px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div>
+          <span style="font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;color:#f3d799;font-weight:800;">Live Client Portal Preview (After Free Sign Up)</span>
+          <h2 style="color:#ffffff !important;font-family:var(--font-sans);font-size:1.55rem;margin:4px 0;">Login Ke Baad Dekhein: Live Site Tracking &amp; BOQ Ledger</h2>
+        </div>
+        <a href="pages/portal.html?demo=1" class="p-btn-primary">Try Interactive Client Portal →</a>
+      </div>
+      <div class="d3-portal-preview-grid">
+        <div class="d3-portal-mini-card">
+          <span style="font-size:0.72rem;font-weight:800;color:#15803d;text-transform:uppercase;">Live Milestone Progress</span>
+          <strong style="display:block;font-size:1.1rem;color:#09182c;margin-top:4px;">68% Slab Work Complete</strong>
+          <div class="d3-prog-track"><div class="d3-prog-fill"></div></div>
+          <small style="color:#475569;">Foundation [Done] → Brickwork [Done] → Slab [Active]</small>
+        </div>
+        <div class="d3-portal-mini-card">
+          <span style="font-size:0.72rem;font-weight:800;color:#7a550e;text-transform:uppercase;">Engineer Verified Photos</span>
+          <strong style="display:block;font-size:1.1rem;color:#09182c;margin-top:4px;">Dec 04 · Steel &amp; Cube Lab</strong>
+          <p style="font-size:0.8rem;color:#475569;margin:6px 0 0;">Har hafte site photos, Fe-550D rebar check &amp; M25 cube reports portal par upload hoti hain.</p>
+        </div>
+        <div class="d3-portal-mini-card">
+          <span style="font-size:0.72rem;font-weight:800;color:#09182c;text-transform:uppercase;">Zero Escalation BOQ Vault</span>
+          <strong style="display:block;font-size:1.1rem;color:#09182c;margin-top:4px;">VDA Map &amp; Ledger PDF</strong>
+          <p style="font-size:0.8rem;color:#475569;margin:6px 0 0;">Stage-wise payment bills, TATA Tiscon receipts &amp; 10-Yr Structural Warranty bond 1 click mein.</p>
+        </div>
       </div>
     </div>
 
@@ -1320,9 +1307,9 @@
     <span class="mob-bar-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span>
     <span data-i18n="mobWa">व्हाट्सएप</span>
   </a>
-  <a href="#estimator" class="mob-bar-btn mob-bar-calc" aria-label="Construction Cost Estimator">
-    <span class="mob-bar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="8.01" y2="18"/><line x1="12" y1="18" x2="16" y2="18"/></svg></span>
-    <span data-i18n="mobCalc">खर्चा कैलकुलेटर</span>
+  <a href="pages/signup.html" class="mob-bar-btn mob-bar-calc" data-open-signup-card aria-label="Free Sign Up and Estimate">
+    <span class="mob-bar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></span>
+    <span data-i18n="mobCalc">Free Sign Up</span>
   </a>
 </nav>
 
@@ -1350,9 +1337,9 @@
 
 <script src="js/three-inspector.js?v=1.4" defer></script>
 <script src="js/mirzapur-3d-plots.js?v=1.2" defer></script>
-<script src="js/mnc-corporate.js?v=1.3" defer></script>
+<script src="js/mnc-corporate.js?v=2.0" defer></script>
 <script src="js/main.js?v=1.6" defer></script>
 <script src="js/seo-config.js?v=1.0" defer></script>
-<script src="js/seo-plugin.js?v=1.0" defer></script>
+<script src="js/seo-plugin.js?v=1.1" defer></script>
 </body>
 </html>

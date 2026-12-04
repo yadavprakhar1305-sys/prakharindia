@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-site-mnc="demo3">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Portal | Prakhar India — Live Site Progress &amp; BOQ</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/home.css?v=1.4">
+<link rel="stylesheet" href="../css/mnc-corporate.css?v=2.0">
+</head>
+<body class="mnc-corp">
+<header class="header" id="siteHeader">
+  <div class="wrap">
+    <a class="logo brand" href="/" aria-label="Prakhar India Home">
+      <img src="../images/logo.png" alt="Prakhar India emblem" width="40" height="40" style="width:40px;height:40px;object-fit:contain;">
+      <div>
+        <b class="brand-name" style="display:block;font-size:0.98rem;line-height:1.1;">PRAKHAR INDIA</b>
+        <small class="brand-tag" style="display:block;font-size:0.68rem;">Client Control Portal · UP</small>
+      </div>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Portal Navigation">
+      <a href="/">Home Website</a>
+      <a href="/#showcase3d">3D Cinema</a>
+      <a href="construction.html">Packages</a>
+      <a href="plots-in-mirzapur.html">RERA Plots</a>
+      <a href="contact.html">Support</a>
+      <div class="nav-drawer-footer">
+        <a href="tel:+919044499111" class="nav-drawer-btn nav-drawer-call">Call +91 90444 99111</a>
+        <a href="https://wa.me/919044499111?text=Namaste%20Prakhar%20India%20Portal%20Desk" target="_blank" rel="noopener" class="nav-drawer-btn nav-drawer-wa">WhatsApp Engineer Desk</a>
+      </div>
+    </nav>
+    <div class="header-cta" style="display:flex;align-items:center;gap:10px;">
+      <span id="portalUserBadge" style="font-size:0.78rem;font-weight:700;color:#86efac;background:rgba(21,128,61,0.22);border:1px solid rgba(74,222,128,0.45);padding:5px 12px;border-radius:999px;">Demo Client Active</span>
+      <a href="tel:+919044499111" class="p-btn-outline p-header-phone" style="min-block-size:2.3rem;padding:0.4rem 0.9rem;font-size:0.78rem;">+91 90444 99111</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div id="navBackdrop" class="nav-backdrop"></div>
+
+<main id="main-content" class="d3-portal-shell">
+  <aside class="d3-portal-sidebar" aria-label="Client Portal Sections">
+    <div style="padding:8px 10px 14px;border-bottom:1px solid rgba(255,255,255,0.12);margin-bottom:6px;">
+      <span style="display:block;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:#f3d799;font-weight:800;">Prakhar Control Center</span>
+      <strong id="sideClientName" style="display:block;font-size:1.05rem;color:#ffffff;margin-top:3px;">Rajesh Verma</strong>
+      <small id="sideClientMeta" style="color:#cbd5e1;font-size:0.76rem;">Varanasi · 1,200 Sq.Ft Turnkey</small>
+    </div>
+
+    <button type="button" class="d3-portal-nav-btn" data-portal-tab="progress" aria-selected="true">My Project Progress (Active)</button>
+    <button type="button" class="d3-portal-nav-btn" data-portal-tab="photos" aria-selected="false">Daily Site Photos</button>
+    <button type="button" class="d3-portal-nav-btn" data-portal-tab="ledger" aria-selected="false">Payment &amp; BOQ Ledger</button>
+    <button type="button" class="d3-portal-nav-btn" data-portal-tab="docs" aria-selected="false">VDA / RERA Documents</button>
+    <button type="button" class="d3-portal-nav-btn" data-portal-tab="ticket" aria-selected="false">Book Engineer / Visit</button>
+
+    <div style="margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);display:grid;gap:8px;">
+      <a href="tel:+919044499111" class="nav-drawer-btn nav-drawer-call" style="font-size:0.8rem;padding:10px;">Call Senior Engineer</a>
+      <button type="button" id="portalLogoutBtn" style="background:rgba(255,255,255,0.08);color:#cbd5e1;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:8px;font-size:0.76rem;font-weight:700;cursor:pointer;">Sign Out</button>
+    </div>
+  </aside>
+
+  <section class="d3-portal-main">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px;">
+      <div>
+        <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#dcfce7;color:#15803d;font-size:0.72rem;font-weight:800;">Live Site Telemetry Verified</span>
+        <h1 id="portalProjectHeading" style="font-family:var(--font-sans);font-size:1.55rem;font-weight:800;color:#09182c;margin:6px 0 2px;">Namaste! Project: Varanasi G+1 Residence (1,200 Sq.Ft)</h1>
+        <p id="portalProjectSub" style="color:#475569;font-size:0.88rem;margin:0;">Status: <strong>68% Complete</strong> (First Floor Roof Slab Stage) · Fixed-Rate Zero Escalation</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="p-btn-outline" data-open-3d-tour>Inspect 3D Structural Model</button>
+        <a id="portalWaDispatch" href="https://wa.me/919044499111?text=Hello%20Prakhar%20India%2C%20requesting%20my%20BOQ%20and%20site%20visit%20details." target="_blank" rel="noopener" class="p-btn-primary">WhatsApp Site Engineer →</a>
+      </div>
+    </div>
+
+    <div class="d3-portal-kpis">
+      <div class="d3-portal-box">
+        <span style="font-size:0.74rem;font-weight:700;color:#475569;text-transform:uppercase;">Fixed Total Agreement</span>
+        <strong style="display:block;font-size:1.75rem;color:#09182c;margin:4px 0;">₹22,20,000</strong>
+        <span style="display:inline-block;background:#f1f5f9;color:#09182c;padding:3px 10px;border-radius:999px;font-size:0.74rem;font-weight:700;">Classic MNC ₹1,850/sq.ft · Zero Escalation</span>
+      </div>
+      <div class="d3-portal-box">
+        <span style="font-size:0.74rem;font-weight:700;color:#475569;text-transform:uppercase;">Paid Stage-Wise (60%)</span>
+        <strong style="display:block;font-size:1.75rem;color:#09182c;margin:4px 0;">₹13,32,000</strong>
+        <span style="display:inline-block;background:#dcfce7;color:#15803d;padding:3px 10px;border-radius:999px;font-size:0.74rem;font-weight:800;">Verified Receipt Ledger</span>
+      </div>
+      <div class="d3-portal-box">
+        <span style="font-size:0.74rem;font-weight:700;color:#475569;text-transform:uppercase;">Balance Milestone Schedule</span>
+        <strong style="display:block;font-size:1.75rem;color:#09182c;margin:4px 0;">₹8,88,000</strong>
+        <span style="display:inline-block;background:#fef3c7;color:#92400e;padding:3px 10px;border-radius:999px;font-size:0.74rem;font-weight:700;">Next: Finishing &amp; Handover Stages</span>
+      </div>
+    </div>
+
+    <!-- PANEL 1: PROGRESS -->
+    <div class="d3-portal-panel" id="panel-progress">
+      <div class="d3-portal-box" style="margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <h2 style="font-family:var(--font-sans);font-size:1.15rem;color:#09182c;margin:0;">Construction Stage Milestones</h2>
+          <strong style="color:#15803d;">68% Overall Completion</strong>
+        </div>
+        <div class="d3-prog-track"><div class="d3-prog-fill"></div></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px;">
+          <div style="padding:12px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;">
+            <strong style="display:block;color:#15803d;font-size:0.86rem;">Foundation</strong>
+            <small style="color:#166534;font-weight:700;">[Done] Soil + M25 RCC</small>
+          </div>
+          <div style="padding:12px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;">
+            <strong style="display:block;color:#15803d;font-size:0.86rem;">Brickwork</strong>
+            <small style="color:#166534;font-weight:700;">[Done] Ground Floor</small>
+          </div>
+          <div style="padding:12px;border-radius:10px;background:#fefce8;border:1.5px solid #c89b3c;">
+            <strong style="display:block;color:#854d0e;font-size:0.86rem;">Slab Casting</strong>
+            <small style="color:#92400e;font-weight:700;">[In Progress] Steel Check</small>
+          </div>
+          <div style="padding:12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <strong style="display:block;color:#475569;font-size:0.86rem;">Finishing &amp; MEP</strong>
+            <small style="color:#64748b;">Upcoming Milestone</small>
+          </div>
+          <div style="padding:12px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <strong style="display:block;color:#475569;font-size:0.86rem;">Key Handover</strong>
+            <small style="color:#64748b;">10-Yr Warranty Issue</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="d3-portal-box">
+        <h3 style="font-family:var(--font-sans);font-size:1.1rem;color:#09182c;margin:0 0 14px;">Recent Site Inspection Photos &amp; Engineer Sign-Off</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+          <article style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#f8fafc;">
+            <img src="../images/re-construction-site.jpg" alt="RCC steel checking inspection photo" width="1200" height="896" style="width:100%;height:150px;object-fit:cover;">
+            <div style="padding:12px;">
+              <span style="display:inline-block;background:#dcfce7;color:#15803d;font-size:0.7rem;font-weight:800;padding:2px 8px;border-radius:999px;">Engineer Sign-Off</span>
+              <strong style="display:block;margin-top:6px;color:#09182c;font-size:0.9rem;">Dec 04 · TATA Fe-550D Steel Check</strong>
+            </div>
+          </article>
+          <article style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#f8fafc;">
+            <img src="../images/infra_construction.jpg" alt="M25 concrete cube lab test site batch" width="1200" height="800" style="width:100%;height:150px;object-fit:cover;">
+            <div style="padding:12px;">
+              <span style="display:inline-block;background:#dcfce7;color:#15803d;font-size:0.7rem;font-weight:800;padding:2px 8px;border-radius:999px;">Engineer Sign-Off</span>
+              <strong style="display:block;margin-top:6px;color:#09182c;font-size:0.9rem;">Dec 02 · UltraTech M25 Cube Test</strong>
+            </div>
+          </article>
+          <article style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#f8fafc;">
+            <img src="../images/manpower-team.jpg" alt="Dedicated civil construction engineering team on site" width="1200" height="800" style="width:100%;height:150px;object-fit:cover;">
+            <div style="padding:12px;">
+              <span style="display:inline-block;background:#dcfce7;color:#15803d;font-size:0.7rem;font-weight:800;padding:2px 8px;border-radius:999px;">Engineer Sign-Off</span>
+              <strong style="display:block;margin-top:6px;color:#09182c;font-size:0.9rem;">Nov 29 · Brickwork Plumb &amp; Alignment</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 2: DAILY SITE PHOTOS + 3D FILM -->
+    <div class="d3-portal-panel" id="panel-photos" hidden>
+      <div class="d3-portal-box">
+        <h2 style="font-family:var(--font-sans);font-size:1.18rem;color:#09182c;margin:0 0 12px;">Live Construction Walkthrough &amp; Site Inspection Feed</h2>
+        <div style="border-radius:14px;overflow:hidden;border:1px solid #cbd5e1;margin-bottom:18px;background:#09182c;">
+          <video controls playsinline poster="../images/video-poster-3d.jpg" style="width:100%;max-height:380px;object-fit:cover;display:block;">
+            <source src="../videos/prakhar-3d-story.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p style="font-size:0.86rem;color:#475569;">Har Tuesday &amp; Friday site engineer verified steel, shuttering, plumbing pressure, aur brickwork alignment photos yahan upload hoti hain.</p>
+      </div>
+    </div>
+
+    <!-- PANEL 3: PAYMENT & BOQ LEDGER -->
+    <div class="d3-portal-panel" id="panel-ledger" hidden>
+      <div class="d3-portal-box">
+        <h2 style="font-family:var(--font-sans);font-size:1.18rem;color:#09182c;margin:0 0 12px;">Stage-Wise Milestone Ledger (Zero Escalation BOQ)</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+            <thead>
+              <tr style="background:#09182c;color:#ffffff;">
+                <th style="padding:10px 12px;text-align:left;">Construction Milestone</th>
+                <th style="padding:10px 12px;text-align:left;">Share</th>
+                <th style="padding:10px 12px;text-align:left;">Amount</th>
+                <th style="padding:10px 12px;text-align:left;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;">01 · Mobilization &amp; 3D Architectural Plan</td><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;">15%</td><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;">₹3,33,000</td><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#15803d;font-weight:800;">Cleared</td></tr>
+              <tr><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;">02 · Foundation &amp; Plinth Beam Completion</td><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;">25%</td><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;">₹5,55,000</td><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#15803d;font-weight:800;">Cleared</td></tr>
+              <tr><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;">03 · Ground + First Slab RCC Casting</td><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;">20%</td><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;">₹4,44,000</td><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#15803d;font-weight:800;">Verified</td></tr>
+              <tr><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;">04 · Brickwork, Concealed Conduit &amp; Plaster</td><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;">25%</td><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;">₹5,55,000</td><td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#854d0e;font-weight:700;">Upcoming</td></tr>
+              <tr><td style="padding:10px 12px;">05 · Tiles, Jaquar Fittings &amp; Key Handover</td><td style="padding:10px 12px;">15%</td><td style="padding:10px 12px;font-weight:700;">₹3,33,000</td><td style="padding:10px 12px;color:#475569;font-weight:700;">At Handover</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 4: DOCUMENTS -->
+    <div class="d3-portal-panel" id="panel-docs" hidden>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+        <div class="d3-portal-box">
+          <h3 style="font-family:var(--font-sans);font-size:1.05rem;color:#09182c;margin:0 0 8px;">VDA / LDA Map Approval Guide</h3>
+          <p style="font-size:0.84rem;color:#475569;margin-bottom:12px;">Approved setback, FAR, and UPVAS drawing compliance summary.</p>
+          <a href="../blog/vda-map-approval-house-construction-varanasi-process.html" class="p-btn-primary">Open Checklist</a>
+        </div>
+        <div class="d3-portal-box">
+          <h3 style="font-family:var(--font-sans);font-size:1.05rem;color:#09182c;margin:0 0 8px;">TATA Tiscon &amp; UltraTech BOQ</h3>
+          <p style="font-size:0.84rem;color:#475569;margin-bottom:12px;">Detailed material quantities &amp; item-wise rate breakdown.</p>
+          <a href="../blog/1200-sq-ft-30x40-house-construction-cost-design-up-2026.html" class="p-btn-outline">View Full BOQ</a>
+        </div>
+        <div class="d3-portal-box">
+          <h3 style="font-family:var(--font-sans);font-size:1.05rem;color:#09182c;margin:0 0 8px;">UP Stamp Duty &amp; Registry Ledger</h3>
+          <p style="font-size:0.84rem;color:#475569;margin-bottom:12px;">Check female 1% rebate (up to ₹1 Cr) and IGRSUP calculation.</p>
+          <a href="../blog/property-registration-stamp-duty-charges-up-2026.html" class="p-btn-outline">Calculate Stamp Duty</a>
+        </div>
+        <div class="d3-portal-box">
+          <h3 style="font-family:var(--font-sans);font-size:1.05rem;color:#09182c;margin:0 0 8px;">10-Yr Structural Warranty Standard</h3>
+          <p style="font-size:0.84rem;color:#475569;margin-bottom:12px;">Corporate legal warranty &amp; CIN compliance details.</p>
+          <a href="compliance.html" class="p-btn-outline">Compliance Desk</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 5: ENGINEER TICKET / SITE VISIT -->
+    <div class="d3-portal-panel" id="panel-ticket" hidden>
+      <div class="d3-portal-box" style="max-width:620px;">
+        <h2 style="font-family:var(--font-sans);font-size:1.2rem;color:#09182c;margin:0 0 8px;">Book Free Civil Engineer Site Visit or Request Custom BOQ</h2>
+        <p style="font-size:0.86rem;color:#475569;margin-bottom:16px;">Sidha hamare Varanasi ya Mirzapur senior civil engineer ko apna requirement bhejein.</p>
+        <form data-wa-dispatch style="display:grid;gap:12px;">
+          <input type="text" name="PlotSize" class="d3-input" placeholder="Plot Size (e.g. 1,200 sq.ft · 30x40)" required>
+          <input type="tel" class="d3-input" placeholder="10-Digit Mobile Number" required>
+          <select name="Service" class="d3-input">
+            <option value="Turnkey House Construction">Turnkey House Construction (₹1,450–₹2,400/sq.ft)</option>
+            <option value="UP-RERA Plot Visit & Map">UP-RERA Plot Site Visit &amp; Rate List</option>
+            <option value="3D Floor Plan & VDA Map">3D Elevation &amp; VDA / LDA Map Approval</option>
+          </select>
+          <button type="submit" class="d3-submit-gold">Send Direct Request on WhatsApp →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Mobile quick actions">
+  <a href="tel:+919044499111" class="mob-bar-btn mob-bar-call" aria-label="Call +91 90444 99111">
+    <span class="mob-bar-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+    <span>Call Now</span>
+  </a>
+  <a href="https://wa.me/919044499111" target="_blank" rel="noopener" class="mob-bar-btn mob-bar-wa" aria-label="WhatsApp">
+    <span class="mob-bar-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span>
+    <span>WhatsApp</span>
+  </a>
+  <button type="button" data-toggle-menu="true" class="mob-bar-btn mob-bar-calc" aria-label="Open menu">
+    <span class="mob-bar-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span>
+    <span>Menu</span>
+  </button>
+</nav>
+
+<dialog id="tour3dDialog" class="mnc-dialog" aria-labelledby="tour3dHeading">
+  <div class="mnc-dialog-head">
+    <div>
+      <span class="p-eyebrow" style="color:#d9b978;margin-bottom:2px;">Structural CAD Elevation</span>
+      <h2 id="tour3dHeading" style="font-size:1.45rem;color:#ffffff;margin:0;">3-Phase Turnkey RCC Building Model</h2>
+    </div>
+    <button type="button" class="mnc-dialog-close" data-close-3d-tour aria-label="Close 3D building inspector">&times;</button>
+  </div>
+  <div class="mnc-dialog-stage"><div id="3d-inspector-container" style="width:100%;height:100%;"></div></div>
+</dialog>
+
+<script>
+(function(){
+  try {
+    var raw = localStorage.getItem('prakhar_client_profile');
+    if (raw) {
+      var p = JSON.parse(raw);
+      if (p && p.name) {
+        document.getElementById('sideClientName').textContent = p.name;
+        document.getElementById('sideClientMeta').textContent = (p.city || 'Varanasi') + ' · ' + (p.goal || 'Turnkey Portal');
+        document.getElementById('portalProjectHeading').textContent = 'Namaste ' + p.name + '! Project Desk — ' + (p.city || 'Varanasi') + ' (1,200 Sq.Ft Reference)';
+        document.getElementById('portalUserBadge').textContent = p.phone || 'Verified Client';
+      }
+    }
+  } catch (e) {}
+
+  var tabs = document.querySelectorAll('[data-portal-tab]');
+  var panels = document.querySelectorAll('.d3-portal-panel');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var key = t.getAttribute('data-portal-tab');
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', String(x === t)); });
+      panels.forEach(function (pan) { pan.hidden = (pan.id !== 'panel-' + key); });
+    });
+  });
+
+  var out = document.getElementById('portalLogoutBtn');
+  if (out) {
+    out.addEventListener('click', function () {
+      try { localStorage.removeItem('prakhar_user_logged_in'); } catch (e) {}
+      window.location.href = 'login.html';
+    });
+  }
+})();
+</script>
+<script src="../js/three-inspector.js?v=1.4" defer></script>
+<script src="../js/mnc-corporate.js?v=2.0" defer></script>
+<script src="../js/main.js?v=1.6" defer></script>
+</body>
+</html>

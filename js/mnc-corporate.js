@@ -9,9 +9,10 @@
 
   const STORAGE_THEME = 'prakhar_mnc_tone';
   const STORAGE_LANG = 'prakhar_lang';
-  const VALID_THEMES = ['sovereign', 'corporate', 'biophilic', 'obsidian', 'motion'];
+  const VALID_THEMES = ['demo3', 'sovereign', 'corporate', 'biophilic', 'obsidian', 'motion'];
   const THEME_META = {
-    sovereign: { label: 'Emaar / DLF Sovereign Limestone', color: '#111317' },
+    demo3: { label: 'Prakhar MNC Control Platform (Demo 3)', color: '#09182c' },
+    sovereign: { label: 'Prakhar MNC Executive Navy & Gold', color: '#09182c' },
     corporate: { label: 'L&T / CBRE Institutional Navy', color: '#09182c' },
     biophilic: { label: 'Tata / Mahindra Cedar & Stone', color: '#0d261d' },
     obsidian: { label: 'Sobha / Sotheby’s Obsidian Atelier', color: '#08090d' },
@@ -20,84 +21,86 @@
 
   const I18N_COPY = {
     en: {
-      brandSub: 'Real Estate & Turnkey Construction · UP',
-      navServices: 'Services',
-      navCalc: 'Estimator',
+      brandSub: 'Prakhar Infradevelopers Pvt. Ltd. · UP',
+      navServices: 'Packages',
+      navCalc: 'Cost Estimator',
       navPlots: 'Mirzapur 3D',
-      navHow: 'Methodology',
-      navVisit: 'Book Site Visit',
-      heroBadge: 'RERA Approved · Lucknow · Varanasi · Mirzapur · Ayodhya',
-      heroTitle: 'Land Ownership, Custom Residences & Institutional Builds.',
-      heroLead: 'Verified freehold plots, RERA residences, and fixed-rate turnkey construction across Uttar Pradesh with 100% stage-wise billing transparency and a 10-year structural warranty.',
-      g1Title: 'Fixed-Rate Contracts',
+      navHow: 'How It Works',
+      navVideo: '3D Video',
+      navVisit: 'Free Sign Up',
+      heroBadge: 'UP-RERA Compliant · Varanasi · Mirzapur · Lucknow · Prayagraj',
+      heroTitle: 'Build Your Home at a Fixed Rate — Zero Escalation.',
+      heroLead: 'Turnkey house construction from ₹1,450/sq.ft and RERA-verified freehold plots across Uttar Pradesh with 100% branded TATA/UltraTech materials, live client portal tracking, and a 10-year structural warranty.',
+      g1Title: 'Fixed-Rate Contract',
       g2Title: 'Branded BOQ Specs',
       g3Title: '10-Yr Structural Warranty',
       ctaCalc: 'Estimate Project Cost',
       ctaPlots: 'Explore Mirzapur 3D Plots',
-      sec1Title: 'Integrated Real Estate & EPC Divisions',
-      sec1Sub: 'Transparent unit specifications, clear land titles, and dedicated engineering supervision across residential, plotted, and turnkey portfolios.',
+      sec1Title: 'Transparent Turnkey Packages & UP Divisions',
+      sec1Sub: 'Fixed per-sq.ft pricing, verified RERA land titles, and dedicated civil engineering supervision across UP.',
       tab1: 'Turnkey Home Construction',
-      tab2: 'RERA Approved Plots',
+      tab2: 'UP-RERA Approved Plots',
       tab3: 'Ready Villas & Flats',
       tab4: 'Manpower & Labour Supply',
-      calcTitle: 'Calculate Construction Budget',
-      calcSub: 'Set total plot footprint, number of floors, and finishing specification tier for an institutional BOQ estimate.',
-      calcCta: 'Request Detailed Engineering BOQ',
+      calcTitle: 'Calculate Construction Budget in 5 Seconds',
+      calcSub: 'Set your plot footprint, floors, and finishing tier for an instant engineering BOQ split.',
+      calcCta: 'Sign Up & Save BOQ in Client Portal →',
       calcNote: 'Includes foundation, RCC frame, brickwork, TATA/JSW steel, ACC/UltraTech cement, plumbing, and finishing.',
       propTitle: 'Featured Freehold Plots, Villas & Commercial Assets',
-      stepTitle: 'Four-Phase Turnkey Delivery Protocol',
-      s1T: '1. Soil Audit & 3D Elevation',
-      s1D: 'Geo-technical testing, architectural floor plans, Vaastu orientation, and structural beam layouts approved before mobilization.',
-      s2T: '2. Fixed BOQ Agreement',
-      s2D: 'Locked per-sq.ft rate mentioning steel, cement, tile, and sanitary brands on stamped legal agreement — zero escalation surprise.',
-      s3T: '3. Supervised Stage Casting',
-      s3D: 'Dedicated civil engineer site inspection with digital lab cube testing and stage-linked milestone billing.',
-      s4T: '4. Commissioning & 10-Yr Warranty',
-      s4D: 'Leakage pressure check, earthing verification, complete key handover, and 10-year structural coverage certificate.',
+      stepTitle: 'Home Building Made Simple — 4 Clear Steps',
+      s1T: '1. 10-Sec Free Sign Up',
+      s1D: 'Create your free account with your mobile number to unlock instant BOQ pricing, VDA map guidance, and site visit scheduling.',
+      s2T: '2. Free Site Visit & 3D Map',
+      s2D: 'Our civil engineer inspects your plot, tests soil conditions, and prepares Vaastu-compliant 3D elevation drawings.',
+      s3T: '3. Fixed-Rate Stamp Agreement',
+      s3D: 'Lock per-sq.ft pricing with TATA Tiscon steel & UltraTech cement mentioned upfront — zero hidden mid-project hikes.',
+      s4T: '4. Live Portal Photos & Handover',
+      s4D: 'Track daily slab & brickwork photos in your Client Portal before final key handover with our 10-year structural warranty.',
       faqTitle: 'Governance, Contracts & Buyer Assurance',
       mzpTitle: 'Mirzapur 3D Masterplan & Verified Plots',
       mzpSub: 'Drag to orbit our interactive Mirzapur land corridor model. Select any 3D enclave block to inspect road width, registry readiness, sq.ft rates, or calculate construction cost.',
       formHeading: 'Schedule a Private Advisory or Site Visit',
       formLead: 'Speak directly with Prakhar India engineering and plot advisory team in Lucknow, Varanasi, Prayagraj, Mirzapur, or Ayodhya.',
-      mobCall: 'Call Desk',
+      mobCall: 'Call Now',
       mobWa: 'WhatsApp',
-      mobCalc: 'Estimator'
+      mobCalc: 'Free Sign Up'
     },
     hinglish: {
-      brandSub: 'Real Estate & Turnkey Construction · UP',
-      navServices: 'Services',
+      brandSub: 'Prakhar Infradevelopers Pvt. Ltd. · UP',
+      navServices: 'Packages',
       navCalc: 'Kharcha Calculator',
-      navPlots: 'Mirzapur 3D Plots',
+      navPlots: 'Mirzapur 3D',
       navHow: 'Kaise Kaam Hota Hai',
-      navVisit: 'Site Visit Book Karein',
-      heroBadge: 'RERA Approved · Lucknow · Varanasi · Mirzapur · Ayodhya',
-      heroTitle: 'Sahi Zameen, Mazboot Ghar Aur Clear Title — Ek Hi Jagah.',
-      heroLead: 'UP ke 7+ shahron mein verified freehold plots, RERA flats, aur fixed-rate turnkey ghar construction — 100% branded material aur 10-saal ki structural warranty ke saath.',
+      navVideo: '3D Video',
+      navVisit: 'Free Sign Up',
+      heroBadge: 'UP-RERA Verified · Varanasi · Mirzapur · Lucknow · Prayagraj',
+      heroTitle: 'Apna Ghar Banwayein Fixed Rate Mein — Bina Kisi Tension Ke.',
+      heroLead: '₹1,450/sq.ft se Fixed-Rate Turnkey Ghar Construction aur verified freehold plots UP ke 7+ shahron mein — 100% branded material, live Client Portal photo tracking aur 10-saal ki structural warranty ke saath.',
       g1Title: 'Fixed Rate Contract',
-      g2Title: 'Branded BOQ Material',
+      g2Title: 'TATA & UltraTech BOQ',
       g3Title: '10-Saal Warranty',
-      ctaCalc: 'Ghar Banwane Ka Kharcha Dekhein',
+      ctaCalc: '5 Sec Mein Kharcha Dekhein',
       ctaPlots: 'Mirzapur 3D Plots Dekhein',
-      sec1Title: 'Real Estate Aur Turnkey Nirman Vibhag',
-      sec1Sub: 'Har budget aur family need ke hisab se transparent packages — Bina kisi hidden charge ke.',
+      sec1Title: 'Aasaan Turnkey Packages Aur RERA Plots',
+      sec1Sub: 'Har family budget ke hisab se seedha rate card — bina kisi hidden charge ya thekedar tension ke.',
       tab1: 'Turnkey Ghar Banwayein',
       tab2: 'RERA Approved Plots',
       tab3: 'Ready Villas & Flats',
       tab4: 'Manpower & Labour Thekedar',
-      calcTitle: 'Ghar Construction Budget Calculator',
-      calcSub: 'Plot size, floor count aur finishing tier chunein — turant engineering estimate dekhein.',
-      calcCta: 'Engineer Se Exact Quotation Mangwayein',
+      calcTitle: '5 Second Mein Apne Ghar Ka Exact Kharcha Dekhein',
+      calcSub: 'Plot size, floors aur package chunein — turant engineering budget aur cement-steel hisab dekhein.',
+      calcCta: 'Free Sign Up Karke BOQ PDF Portal Par Save Karein →',
       calcNote: 'Is estimate mein foundation, RCC structure, brickwork, TATA/JSW steel, ACC/UltraTech cement aur finishing shamil hai.',
-      propTitle: 'UP Ke Chune Hue Plots, Villas Aur Commercial Assets',
-      stepTitle: 'Hamare Kaam Karne Ka 4-Step Tareeka',
-      s1T: '1. Soil Audit & 3D Naksha',
-      s1D: 'Site visit, Vaastu orientation, 3D elevation aur structural layout — shuruat se pehle sab approve.',
-      s2T: '2. Fixed BOQ Agreement',
-      s2D: 'Sariya, cement aur sanitary brands likhit rate ke saath stamp agreement par — beech mein koi rate hike nahi.',
-      s3T: '3. Engineer Supervision',
-      s3D: 'Har stage par civil engineer checking, lab cube test aur stage-wise milestone billing.',
-      s4T: '4. Chaabi Handover & Warranty',
-      s4D: 'Leakage aur earthing test ke baad ghar ki chaabi handover + 10-saal ki structural warranty.',
+      propTitle: 'UP Ke Verified Plots, Villas Aur Commercial Assets',
+      stepTitle: 'Ghar Banwana Ab Aasaan Hai — 4 Simple Steps',
+      s1T: '1. 10-Sec Free Sign Up',
+      s1D: 'Mobile number se free account banayein aur turant apna BOQ budget & VDA/LDA plot checklist unlock karein.',
+      s2T: '2. Free Site Visit & 3D Naksha',
+      s2D: 'Civil engineer aapke plot par visit karke soil check aur Vaastu 3D elevation naksha taiyar karta hai.',
+      s3T: '3. Fixed-Rate Agreement',
+      s3D: 'Sariya, cement aur fittings ke brands stamp agreement par lock — kaam ke beech koi extra kharcha nahi.',
+      s4T: '4. Daily Portal Photos & Chaabi',
+      s4D: 'Roz ka construction update apne Client Portal par dekhein, phir 10-saal warranty ke saath chaabi paayein.',
       faqTitle: 'Sawaal Jawab — Contracts, Registry & Loan',
       mzpTitle: 'Mirzapur 3D Masterplan & Verified Plots',
       mzpSub: '3D model ko ghumayein aur kisi bhi zone par click karein — turant road width, Dakhil Kharij registry aur sq.ft rate check karein.',
@@ -105,16 +108,16 @@
       formLead: 'Lucknow, Varanasi, Prayagraj, Mirzapur aur Ayodhya team se seedha baat karein.',
       mobCall: 'कॉल करें',
       mobWa: 'व्हाट्सएप',
-      mobCalc: 'खर्चा कैलकुलेटर'
+      mobCalc: 'Free Sign Up'
     }
   };
 
   function getSavedTheme() {
     try {
       const t = localStorage.getItem(STORAGE_THEME);
-      return VALID_THEMES.includes(t) ? t : 'sovereign';
+      return VALID_THEMES.includes(t) ? t : 'demo3';
     } catch (_) {
-      return 'sovereign';
+      return 'demo3';
     }
   }
 
@@ -719,6 +722,178 @@
     filterRows();
   }
 
+  function init3dDepthStage() {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+    if (prefersReduced || !finePointer) return;
+
+    document.querySelectorAll('[data-tilt-3d]').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        const ry = (px * 7).toFixed(2);
+        const rx = (-py * 6).toFixed(2);
+        card.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(6px)`;
+      });
+      card.addEventListener('mouseleave', function () {
+        card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+      });
+    });
+  }
+
+  function initVideoStoryStage() {
+    const vid = document.getElementById('story3dVideo');
+    const playBtn = document.getElementById('storyPlayBtn');
+    const chBadge = document.getElementById('storyActivePartBadge');
+    const chapters = Array.prototype.slice.call(document.querySelectorAll('.d3-chapter-btn[data-vid-start]'));
+    if (!vid) return;
+
+    const CHAPTER_LABELS = [
+      'Part 01 · CAD Blueprint to 3D Villa',
+      'Part 02 · TATA Steel & Site Inspection',
+      'Part 03 · UP-RERA Plots & Bank Loan',
+      'Part 04 · Client Portal & Handover'
+    ];
+
+    function syncChaptersByTime(sec) {
+      let activeIdx = 0;
+      if (sec >= 18) activeIdx = 3;
+      else if (sec >= 12) activeIdx = 2;
+      else if (sec >= 6) activeIdx = 1;
+      chapters.forEach(function (btn, idx) {
+        btn.setAttribute('aria-pressed', String(idx === activeIdx));
+      });
+      if (chBadge && CHAPTER_LABELS[activeIdx]) {
+        chBadge.textContent = CHAPTER_LABELS[activeIdx];
+      }
+    }
+
+    vid.addEventListener('timeupdate', function () {
+      syncChaptersByTime(vid.currentTime || 0);
+    });
+
+    chapters.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const startSec = Number(btn.getAttribute('data-vid-start')) || 0;
+        vid.currentTime = startSec;
+        vid.play().catch(function () { });
+        if (playBtn) playBtn.textContent = 'Pause Story';
+        syncChaptersByTime(startSec);
+      });
+    });
+
+    if (playBtn) {
+      playBtn.addEventListener('click', function () {
+        if (vid.paused) {
+          vid.play().catch(function () { });
+          playBtn.textContent = 'Pause Story';
+        } else {
+          vid.pause();
+          playBtn.textContent = 'Play Story';
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-open-video-story]').forEach(function (trig) {
+      trig.addEventListener('click', function () {
+        const secEl = document.getElementById('showcase3d');
+        if (secEl) secEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        vid.play().catch(function () { });
+        if (playBtn) playBtn.textContent = 'Pause Story';
+      });
+    });
+  }
+
+  function initQuickPortalAuth() {
+    const card = document.getElementById('quickPortalCard');
+    if (!card) return;
+    const tabBtns = Array.prototype.slice.call(card.querySelectorAll('[data-auth-tab]'));
+    const goalBtns = Array.prototype.slice.call(card.querySelectorAll('[data-auth-goal]'));
+    const form = document.getElementById('heroAuthForm');
+    const nameRow = document.getElementById('heroNameFieldWrap');
+    const nameInput = document.getElementById('haName');
+    const phoneInput = document.getElementById('haPhone');
+    const citySelect = document.getElementById('haCity');
+    const submitBtn = document.getElementById('haSubmitBtn');
+    const statusEl = document.getElementById('haStatus');
+    const titleEl = document.getElementById('haTitle');
+    const subEl = document.getElementById('haSub');
+    let authMode = 'signup';
+    let goalVal = 'Ghar Banwana Hai';
+
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        authMode = btn.getAttribute('data-auth-tab') || 'signup';
+        tabBtns.forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
+        const isLogin = authMode === 'login';
+        if (nameRow) nameRow.style.display = isLogin ? 'none' : '';
+        if (nameInput) nameInput.required = !isLogin;
+        if (titleEl) titleEl.textContent = isLogin ? 'Welcome Back — Client Portal Login' : 'Apna Free BOQ Estimate & 3D Map Unlock Karein';
+        if (subEl) subEl.textContent = isLogin ? 'Apna registered +91 mobile number daalkar site progress & BOQ kholein.' : '10-second free registration · Immediate estimate & site tracking access.';
+        if (submitBtn) submitBtn.textContent = isLogin ? 'Login to Client Portal →' : 'Free Sign Up & Unlock Portal →';
+        if (statusEl) statusEl.textContent = '';
+      });
+    });
+
+    goalBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        goalVal = btn.getAttribute('data-auth-goal') || 'Ghar Banwana Hai';
+        goalBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      });
+    });
+
+    document.querySelectorAll('[data-open-signup-card]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        const signupTab = card.querySelector('[data-auth-tab="signup"]');
+        if (signupTab) signupTab.click();
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function () { if (phoneInput) phoneInput.focus(); }, 320);
+      });
+    });
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const rawPhone = (phoneInput && phoneInput.value || '').replace(/\D/g, '');
+        const cleanPhone = rawPhone.length === 12 && rawPhone.indexOf('91') === 0 ? rawPhone.slice(2) : (rawPhone.length === 11 && rawPhone.indexOf('0') === 0 ? rawPhone.slice(1) : rawPhone);
+        const nameVal = (nameInput && nameInput.value || '').trim();
+
+        if (authMode === 'signup' && nameVal.length < 2) {
+          if (statusEl) { statusEl.textContent = 'Kripya apna poora naam likhein.'; statusEl.style.color = '#b91c1c'; }
+          if (nameInput) nameInput.focus();
+          return;
+        }
+        if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+          if (statusEl) { statusEl.textContent = 'Valid 10-digit Indian mobile number daalein.'; statusEl.style.color = '#b91c1c'; }
+          if (phoneInput) phoneInput.focus();
+          return;
+        }
+
+        const profile = {
+          name: nameVal || 'Valued Client',
+          phone: '+91 ' + cleanPhone,
+          city: citySelect ? citySelect.value : 'Varanasi',
+          goal: goalVal,
+          loggedInAt: new Date().toISOString()
+        };
+        try {
+          localStorage.setItem('prakhar_user_logged_in', 'true');
+          localStorage.setItem('prakhar_client_profile', JSON.stringify(profile));
+        } catch (_) { }
+
+        if (statusEl) {
+          statusEl.style.color = '#15803d';
+          statusEl.textContent = 'Verified! Opening Prakhar India Client Portal...';
+        }
+        setTimeout(function () {
+          window.location.href = 'pages/portal.html';
+        }, 420);
+      });
+    }
+  }
+
   function initAll() {
     if (window.__prakharMncReady) return;
     window.__prakharMncReady = true;
@@ -744,6 +919,9 @@
     initLegacyAlertForms();
     init3dTourDialog();
     initAppleScrollyStage();
+    init3dDepthStage();
+    initVideoStoryStage();
+    initQuickPortalAuth();
     initStampDutyCalculator();
     initBlogCostCalculator();
     initColonyFilter();

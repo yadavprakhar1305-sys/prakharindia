@@ -8,7 +8,8 @@ export const EXCLUDED_PUBLIC_PAGES = new Set([
   "pages/admin.html",
   "pages/admin/dashboard.html",
   "pages/login.html",
-  "pages/signup.html"
+  "pages/signup.html",
+  "pages/portal.html"
 ]);
 
 const ENTITY_MAP = {
