@@ -201,12 +201,12 @@
               </select>
             </div>
             <div class="pk-tool-field">
-              <label for="bcCity">UP City Belt</label>
-              <select id="bcCity">
-                <option value="1.0" selected>Mirzapur / Sonbhadra (Base Rate)</option>
-                <option value="1.04">Varanasi / Prayagraj / Chandauli</option>
-                <option value="1.07">Lucknow / Kanpur / Ayodhya / Gorakhpur</option>
-                <option value="1.14">Noida / Ghaziabad NCR</option>
+              <label for="bcCity">UP District (All 75 Districts · 18 Mandals)</label>
+              <select id="bcCity" data-up-districts="mult" data-default-district="Mirzapur">
+                <option value="Mirzapur" data-mult="1.0" selected>Mirzapur / Sonbhadra / Bundelkhand (Base Rate)</option>
+                <option value="Varanasi" data-mult="1.04">Varanasi / Prayagraj / East UP (1.04x)</option>
+                <option value="Lucknow" data-mult="1.07">Lucknow / Kanpur / Ayodhya / Gorakhpur / Agra (1.07x)</option>
+                <option value="Noida / Gautam Buddh Nagar" data-mult="1.14">Noida / Ghaziabad / Meerut NCR (+14%)</option>
               </select>
             </div>
             <div class="pk-tool-field">
@@ -291,7 +291,7 @@
         </div>
 
         <div style="background:var(--ink-card); border-left:4px solid var(--gold); padding:22px; border-radius:8px; margin:28px 0;">
-          <h3 style="color:#fff; margin:0 0 8px;">Ready to Build Your 30x40 Home in Varanasi, Mirzapur, Prayagraj or Lucknow?</h3>
+          <h3 style="color:#fff; margin:0 0 8px;">Ready to Build Your 30x40 Home Anywhere in Uttar Pradesh (All 75 Districts)?</h3>
           <p style="color:var(--muted); margin:0 0 14px;">Book a plot survey with <strong>Prakhar Infradevelopers Private Limited</strong> for custom 2D/3D Vaastu layouts, soil audit, and stamped fixed-rate contracting.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;">
             <a href="../turnkey-house-construction-varanasi/" class="btn btn-gold">Varanasi Turnkey Packages →</a>
@@ -312,7 +312,7 @@
   </div>
 </footer>
 
-<script src="../js/mnc-corporate.js?v=1.3" defer></script>
+<script src="../js/mnc-corporate.js?v=2.4" defer></script>
 <script src="../js/main.js?v=1.6" defer></script>
 <nav class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Mobile quick actions">
   <a href="tel:+919044499111" class="mob-bar-btn mob-bar-call" aria-label="Call +91 90444 99111">

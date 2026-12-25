@@ -11,6 +11,12 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/pages/manpower(.*)",
+      "destination": "/api/gone"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -89,6 +95,19 @@
     {
       "source": "/pages/portal.html",
       "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/pages/manpower(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, max-age=0" },
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     }

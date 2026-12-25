@@ -28,9 +28,9 @@
       navHow: 'How It Works',
       navVideo: '3D Video',
       navVisit: 'Free Sign Up',
-      heroBadge: 'UP-RERA Compliant · Varanasi · Mirzapur · Lucknow · Prayagraj',
+      heroBadge: 'UP-RERA Compliant · Serving All 75 Districts of Uttar Pradesh',
       heroTitle: 'Fixed-Rate Home Build, Zero Escalation.',
-      heroLead: 'Turnkey house construction from ₹1,450/sq.ft and RERA-verified freehold plots across Uttar Pradesh with 100% branded TATA/UltraTech materials, live client portal tracking, and a 10-year structural warranty.',
+      heroLead: 'Turnkey house construction from ₹1,450/sq.ft, verified civil contractors & RERA freehold plots across all 75 UP districts with TATA/UltraTech materials, live portal tracking & 10-year structural warranty.',
       g1Title: 'Fixed-Rate Contract',
       g2Title: 'Branded BOQ Specs',
       g3Title: '10-Yr Structural Warranty',
@@ -41,7 +41,7 @@
       tab1: 'Turnkey Home Construction',
       tab2: 'UP-RERA Approved Plots',
       tab3: 'Ready Villas & Flats',
-      tab4: 'Manpower & Labour Supply',
+      tab4: 'Turnkey & Thekedar Contracting',
       calcTitle: 'Calculate Construction Budget in 5 Seconds',
       calcSub: 'Set your plot footprint, floors, and finishing tier for an instant engineering BOQ split.',
       calcCta: 'Sign Up & Save BOQ in Client Portal →',
@@ -60,7 +60,7 @@
       mzpTitle: 'Mirzapur 3D Masterplan & Verified Plots',
       mzpSub: 'Drag to orbit our interactive Mirzapur land corridor model. Select any 3D enclave block to inspect road width, registry readiness, sq.ft rates, or calculate construction cost.',
       formHeading: 'Schedule a Private Advisory or Site Visit',
-      formLead: 'Speak directly with Prakhar India engineering and plot advisory team in Lucknow, Varanasi, Prayagraj, Mirzapur, or Ayodhya.',
+      formLead: 'Speak directly with Prakhar India engineering and plot advisory team serving all 75 districts of Uttar Pradesh.',
       mobCall: 'Call Now',
       mobWa: 'WhatsApp',
       mobCalc: 'Free Sign Up'
@@ -73,9 +73,9 @@
       navHow: 'Kaise Kaam Hota Hai',
       navVideo: '3D Video',
       navVisit: 'Free Sign Up',
-      heroBadge: 'UP-RERA Verified · Varanasi · Mirzapur · Lucknow · Prayagraj',
+      heroBadge: 'UP-RERA Verified · Serving All 75 Districts of Uttar Pradesh',
       heroTitle: 'Fixed-Rate Ghar Banwayein, Bina Tension Ke.',
-      heroLead: '₹1,450/sq.ft se Fixed-Rate Turnkey Ghar Construction aur verified freehold plots UP ke 7+ shahron mein — 100% branded material, live Client Portal photo tracking aur 10-saal ki structural warranty ke saath.',
+      heroLead: '₹1,450/sq.ft se Fixed-Rate Turnkey Ghar Construction, verified thekedar aur RERA freehold plots poore Uttar Pradesh ke 75 zilon mein — 100% branded material, live Client Portal tracking aur 10-saal warranty ke saath.',
       g1Title: 'Fixed Rate Contract',
       g2Title: 'TATA & UltraTech BOQ',
       g3Title: '10-Saal Warranty',
@@ -86,7 +86,7 @@
       tab1: 'Turnkey Ghar Banwayein',
       tab2: 'RERA Approved Plots',
       tab3: 'Ready Villas & Flats',
-      tab4: 'Manpower & Labour Thekedar',
+      tab4: 'Turnkey & Civil Thekedar',
       calcTitle: '5 Second Mein Apne Ghar Ka Exact Kharcha Dekhein',
       calcSub: 'Plot size, floors aur package chunein — turant engineering budget aur cement-steel hisab dekhein.',
       calcCta: 'Free Sign Up Karke BOQ PDF Portal Par Save Karein →',
@@ -105,7 +105,7 @@
       mzpTitle: 'Mirzapur 3D Masterplan & Verified Plots',
       mzpSub: '3D model ko ghumayein aur kisi bhi zone par click karein — turant road width, Dakhil Kharij registry aur sq.ft rate check karein.',
       formHeading: 'Site Visit Ya Private Engineering Advice Book Karein',
-      formLead: 'Lucknow, Varanasi, Prayagraj, Mirzapur aur Ayodhya team se seedha baat karein.',
+      formLead: 'Poore Uttar Pradesh (sabhi 75 zilon) ke liye Prakhar India engineering team se seedha baat karein.',
       mobCall: 'कॉल करें',
       mobWa: 'व्हाट्सएप',
       mobCalc: 'Free Sign Up'
@@ -659,7 +659,9 @@
       const unitFactor = unitEl && unitEl.value === 'gaj' ? 9 : 1;
       const builtSqft = Math.round(rawArea * unitFactor * (Number(floorsEl && floorsEl.value) || 1));
       const baseRate = Number(tierEl && tierEl.value) || 1450;
-      const cityMult = Number(cityEl && cityEl.value) || 1.0;
+      const selOpt = cityEl && cityEl.options && cityEl.selectedIndex >= 0 ? cityEl.options[cityEl.selectedIndex] : null;
+      const cityMult = Number((selOpt && selOpt.getAttribute('data-mult')) || (cityEl && cityEl.value)) || 1.0;
+      const districtName = (selOpt && (selOpt.getAttribute('data-district') || selOpt.value)) || 'Uttar Pradesh';
       const effRate = Math.round(baseRate * cityMult);
       const totalCost = builtSqft * effRate;
       const cementBags = Math.round(builtSqft * 0.43);
@@ -668,11 +670,11 @@
       const months = Math.max(3, Math.round(4 + (builtSqft / 1000) * 1.5));
 
       if (totalOut) totalOut.textContent = formatINR(totalCost);
-      if (rateOut) rateOut.textContent = `₹${effRate.toLocaleString('en-IN')} / sq.ft (${builtSqft.toLocaleString('en-IN')} sq.ft)`;
+      if (rateOut) rateOut.textContent = `₹${effRate.toLocaleString('en-IN')} / sq.ft · ${districtName} (${builtSqft.toLocaleString('en-IN')} sq.ft)`;
       if (matOut) matOut.textContent = `${cementBags} Bags Cement · ${(steelKg / 1000).toFixed(1)} MT Steel · ${bricks.toLocaleString('en-IN')} Bricks`;
       if (timeOut) timeOut.textContent = `${months} – ${months + 2} Months`;
       if (waBtn) {
-        const msg = `Hello Prakhar India, I estimated ${builtSqft} sq.ft construction at ₹${effRate}/sq.ft = ${formatINR(totalCost)}. Please send itemized BOQ.`;
+        const msg = `Hello Prakhar India, I estimated ${builtSqft} sq.ft construction in ${districtName}, UP at ₹${effRate}/sq.ft = ${formatINR(totalCost)}. Please send itemized BOQ.`;
         waBtn.href = `https://wa.me/919044499111?text=${encodeURIComponent(msg)}`;
       }
     }
@@ -682,6 +684,138 @@
       if (el) el.addEventListener('change', compute);
     });
     compute();
+  }
+
+  // Authoritative 75-District / 18-Mandal Uttar Pradesh Construction Matrix
+  const UP_75_DISTRICTS = [
+    { d: 'Varanasi', m: 'Varanasi', mult: 1.04, major: true },
+    { d: 'Lucknow', m: 'Lucknow', mult: 1.07, major: true },
+    { d: 'Mirzapur', m: 'Mirzapur', mult: 1.0, major: true },
+    { d: 'Prayagraj', m: 'Prayagraj', mult: 1.04, major: true },
+    { d: 'Noida / Gautam Buddh Nagar', m: 'Meerut', mult: 1.14, major: true, ncr: true },
+    { d: 'Ghaziabad', m: 'Meerut', mult: 1.14, major: true, ncr: true },
+    { d: 'Kanpur Nagar', m: 'Kanpur', mult: 1.07, major: true },
+    { d: 'Gorakhpur', m: 'Gorakhpur', mult: 1.07, major: true },
+    { d: 'Ayodhya', m: 'Ayodhya', mult: 1.07, major: true },
+    { d: 'Agra', m: 'Agra', mult: 1.07, major: true },
+    { d: 'Meerut', m: 'Meerut', mult: 1.14, major: true, ncr: true },
+    { d: 'Bareilly', m: 'Bareilly', mult: 1.07, major: true },
+    { d: 'Jhansi', m: 'Jhansi', mult: 1.04, major: true },
+    { d: 'Aligarh', m: 'Aligarh', mult: 1.07, major: true },
+    { d: 'Mathura', m: 'Agra', mult: 1.07, major: true },
+    { d: 'Moradabad', m: 'Moradabad', mult: 1.07, major: true },
+    { d: 'Ambedkar Nagar', m: 'Ayodhya', mult: 1.04 },
+    { d: 'Amethi', m: 'Ayodhya', mult: 1.04 },
+    { d: 'Amroha', m: 'Moradabad', mult: 1.07 },
+    { d: 'Auraiya', m: 'Kanpur', mult: 1.04 },
+    { d: 'Azamgarh', m: 'Azamgarh', mult: 1.04 },
+    { d: 'Baghpat', m: 'Meerut', mult: 1.14, ncr: true },
+    { d: 'Bahraich', m: 'Devipatan', mult: 1.04 },
+    { d: 'Ballia', m: 'Azamgarh', mult: 1.04 },
+    { d: 'Balrampur', m: 'Devipatan', mult: 1.04 },
+    { d: 'Banda', m: 'Chitrakoot', mult: 1.0 },
+    { d: 'Barabanki', m: 'Ayodhya', mult: 1.04 },
+    { d: 'Basti', m: 'Basti', mult: 1.04 },
+    { d: 'Bhadohi', m: 'Mirzapur', mult: 1.0 },
+    { d: 'Bijnor', m: 'Moradabad', mult: 1.07 },
+    { d: 'Budaun', m: 'Bareilly', mult: 1.04 },
+    { d: 'Bulandshahr', m: 'Meerut', mult: 1.07, ncr: true },
+    { d: 'Chandauli', m: 'Varanasi', mult: 1.04 },
+    { d: 'Chitrakoot', m: 'Chitrakoot', mult: 1.0 },
+    { d: 'Deoria', m: 'Gorakhpur', mult: 1.04 },
+    { d: 'Etah', m: 'Aligarh', mult: 1.04 },
+    { d: 'Etawah', m: 'Kanpur', mult: 1.04 },
+    { d: 'Farrukhabad', m: 'Kanpur', mult: 1.04 },
+    { d: 'Fatehpur', m: 'Prayagraj', mult: 1.04 },
+    { d: 'Firozabad', m: 'Agra', mult: 1.04 },
+    { d: 'Ghazipur', m: 'Varanasi', mult: 1.04 },
+    { d: 'Gonda', m: 'Devipatan', mult: 1.04 },
+    { d: 'Hamirpur', m: 'Chitrakoot', mult: 1.0 },
+    { d: 'Hapur', m: 'Meerut', mult: 1.14, ncr: true },
+    { d: 'Hardoi', m: 'Lucknow', mult: 1.04 },
+    { d: 'Hathras', m: 'Aligarh', mult: 1.04 },
+    { d: 'Jalaun (Orai)', m: 'Jhansi', mult: 1.0 },
+    { d: 'Jaunpur', m: 'Varanasi', mult: 1.04 },
+    { d: 'Kannauj', m: 'Kanpur', mult: 1.04 },
+    { d: 'Kanpur Dehat', m: 'Kanpur', mult: 1.04 },
+    { d: 'Kasganj', m: 'Aligarh', mult: 1.04 },
+    { d: 'Kaushambi', m: 'Prayagraj', mult: 1.0 },
+    { d: 'Kushinagar', m: 'Gorakhpur', mult: 1.04 },
+    { d: 'Lakhimpur Kheri', m: 'Lucknow', mult: 1.04 },
+    { d: 'Lalitpur', m: 'Jhansi', mult: 1.0 },
+    { d: 'Maharajganj', m: 'Gorakhpur', mult: 1.04 },
+    { d: 'Mahoba', m: 'Chitrakoot', mult: 1.0 },
+    { d: 'Mainpuri', m: 'Agra', mult: 1.04 },
+    { d: 'Mau', m: 'Azamgarh', mult: 1.04 },
+    { d: 'Muzaffarnagar', m: 'Saharanpur', mult: 1.07 },
+    { d: 'Pilibhit', m: 'Bareilly', mult: 1.04 },
+    { d: 'Pratapgarh', m: 'Prayagraj', mult: 1.04 },
+    { d: 'Raebareli', m: 'Lucknow', mult: 1.04 },
+    { d: 'Rampur', m: 'Moradabad', mult: 1.04 },
+    { d: 'Saharanpur', m: 'Saharanpur', mult: 1.07 },
+    { d: 'Sambhal', m: 'Moradabad', mult: 1.04 },
+    { d: 'Sant Kabir Nagar', m: 'Basti', mult: 1.04 },
+    { d: 'Shahjahanpur', m: 'Bareilly', mult: 1.04 },
+    { d: 'Shamli', m: 'Saharanpur', mult: 1.07 },
+    { d: 'Shravasti', m: 'Devipatan', mult: 1.04 },
+    { d: 'Siddharthnagar', m: 'Basti', mult: 1.04 },
+    { d: 'Sitapur', m: 'Lucknow', mult: 1.04 },
+    { d: 'Sonbhadra', m: 'Mirzapur', mult: 1.0 },
+    { d: 'Sultanpur', m: 'Ayodhya', mult: 1.04 },
+    { d: 'Unnao', m: 'Lucknow', mult: 1.04 }
+  ];
+
+  function resolveDistrictValue(raw) {
+    if (!raw) return 'Varanasi';
+    if (raw === 'Noida' || raw === 'Gautam Buddh Nagar') return 'Noida / Gautam Buddh Nagar';
+    if (raw === 'Kanpur') return 'Kanpur Nagar';
+    return raw;
+  }
+
+  function initUpDistrictSelects() {
+    document.querySelectorAll('select[data-up-districts]').forEach(function (sel) {
+      const mode = sel.getAttribute('data-up-districts') || 'city';
+      const preferred = resolveDistrictValue(sel.getAttribute('data-default-district') || '');
+      const prevVal = resolveDistrictValue(sel.value || '');
+      const targetVal = preferred || prevVal || 'Varanasi';
+
+      sel.innerHTML = '';
+      const majorsGroup = document.createElement('optgroup');
+      majorsGroup.label = 'Major UP Construction Hubs (16 Cities)';
+      const restGroup = document.createElement('optgroup');
+      restGroup.label = 'All Other UP Districts (Complete 75 Districts)';
+
+      const majors = UP_75_DISTRICTS.filter(function (item) { return item.major; });
+      const others = UP_75_DISTRICTS.filter(function (item) { return !item.major; })
+        .sort(function (a, b) { return a.d.localeCompare(b.d); });
+
+      function buildOption(item) {
+        const opt = document.createElement('option');
+        opt.setAttribute('data-district', item.d);
+        opt.setAttribute('data-mult', String(item.mult));
+        if (mode === 'mult') {
+          opt.value = item.d;
+          const rateTag = item.mult === 1.0
+            ? 'Base Rate ₹1,450+'
+            : item.mult >= 1.14
+              ? 'NCR Rate +14%'
+              : `${item.m} Mandal · ${item.mult}x`;
+          opt.textContent = `${item.d} (${rateTag})`;
+        } else {
+          opt.value = item.d;
+          opt.textContent = item.ncr
+            ? `${item.d} (NCR · +₹150 logistics)`
+            : `${item.d} (${item.m} Mandal)`;
+        }
+        if (item.d === targetVal) opt.selected = true;
+        return opt;
+      }
+
+      majors.forEach(function (item) { majorsGroup.appendChild(buildOption(item)); });
+      others.forEach(function (item) { restGroup.appendChild(buildOption(item)); });
+      sel.appendChild(majorsGroup);
+      sel.appendChild(restGroup);
+    });
   }
 
   function initColonyFilter() {
@@ -822,6 +956,38 @@
     let authMode = 'signup';
     let goalVal = 'Ghar Banwana Hai';
 
+    const heroOtpCtrl = (form && window.PrakharOtpAuth && document.getElementById('haOtpWrap'))
+      ? window.PrakharOtpAuth.createOtpController({
+          form: form,
+          phoneInput: phoneInput,
+          otpWrap: document.getElementById('haOtpWrap'),
+          otpInput: document.getElementById('haOtp'),
+          otpMeta: document.getElementById('haOtpMeta'),
+          resendBtn: document.getElementById('haResendBtn'),
+          editPhoneBtn: document.getElementById('haEditPhoneBtn'),
+          submitBtn: submitBtn,
+          statusEl: statusEl,
+          portalHref: 'pages/portal.html',
+          getContext: function () {
+            return {
+              mode: authMode,
+              name: nameInput ? nameInput.value : '',
+              city: citySelect ? citySelect.value : 'Varanasi',
+              goal: goalVal,
+              focusName: function () {
+                if (nameInput) nameInput.focus();
+              }
+            };
+          },
+          getSendLabel: function () {
+            return authMode === 'login' ? 'Send Login OTP →' : 'Send Free OTP & Unlock Portal →';
+          },
+          getVerifyLabel: function () {
+            return authMode === 'login' ? 'Verify OTP & Login →' : 'Verify OTP & Unlock Portal →';
+          }
+        })
+      : null;
+
     tabBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         authMode = btn.getAttribute('data-auth-tab') || 'signup';
@@ -830,9 +996,13 @@
         if (nameRow) nameRow.style.display = isLogin ? 'none' : '';
         if (nameInput) nameInput.required = !isLogin;
         if (titleEl) titleEl.textContent = isLogin ? 'Welcome Back — Client Portal Login' : 'Apna Free BOQ Estimate & 3D Map Unlock Karein';
-        if (subEl) subEl.textContent = isLogin ? 'Apna registered +91 mobile number daalkar site progress & BOQ kholein.' : '10-second free registration · Immediate estimate & site tracking access.';
-        if (submitBtn) submitBtn.textContent = isLogin ? 'Login to Client Portal →' : 'Free Sign Up & Unlock Portal →';
-        if (statusEl) statusEl.textContent = '';
+        if (subEl) subEl.textContent = isLogin ? 'Apna registered +91 mobile number daalkar Fast2SMS OTP se login karein.' : '10-second free registration · Mobile OTP verification ke saath turant portal kholein.';
+        if (heroOtpCtrl) {
+          heroOtpCtrl.reset(true);
+        } else if (submitBtn) {
+          submitBtn.textContent = isLogin ? 'Send Login OTP →' : 'Send Free OTP & Unlock Portal →';
+          if (statusEl) statusEl.textContent = '';
+        }
       });
     });
 
@@ -853,7 +1023,7 @@
       });
     });
 
-    if (form) {
+    if (form && !heroOtpCtrl) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         const rawPhone = (phoneInput && phoneInput.value || '').replace(/\D/g, '');
@@ -899,34 +1069,58 @@
     const outSub = document.getElementById('quickBudgetSub');
     if (!outMain) return;
     const cityBtns = Array.prototype.slice.call(document.querySelectorAll('[data-quick-city]'));
+    const districtSelect = document.getElementById('quickDistrictSelect');
     const areaBtns = Array.prototype.slice.call(document.querySelectorAll('[data-quick-area]'));
+    const NCR_DISTRICTS = ['Noida', 'Noida / Gautam Buddh Nagar', 'Gautam Buddh Nagar', 'Greater Noida', 'Ghaziabad', 'Hapur', 'Meerut', 'Baghpat', 'Bulandshahr'];
     let activeCity = 'Varanasi';
     let activeArea = 1200;
     let activeRate = 1850;
 
     function refreshQuickBanner() {
-      const total = activeArea * activeRate;
+      const ncrDelta = NCR_DISTRICTS.indexOf(activeCity) !== -1 ? 150 : 0;
+      const effectiveRate = activeRate + ncrDelta;
+      const total = activeArea * effectiveRate;
       outMain.textContent = `${activeArea.toLocaleString('en-IN')} Sq.Ft = ${formatINR(total)} Fixed`;
       if (outSub) {
-        outSub.textContent = `${activeCity} · ₹${activeRate.toLocaleString('en-IN')}/sq.ft Branded Material & 10-Yr Warranty`;
+        const zoneNote = ncrDelta ? ' (NCR logistics adjusted)' : ' (Pan-UP fixed rate)';
+        outSub.textContent = `${activeCity}, UP · ₹${effectiveRate.toLocaleString('en-IN')}/sq.ft Branded Material${zoneNote} & 10-Yr Warranty`;
       }
       const estAreaInput = document.getElementById('estArea');
       if (estAreaInput) {
         estAreaInput.value = String(activeArea);
         estAreaInput.dispatchEvent(new Event('input'));
       }
-      if (typeof setRateFn === 'function') setRateFn(activeRate);
+      if (typeof setRateFn === 'function') setRateFn(effectiveRate);
     }
 
     cityBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        activeCity = btn.getAttribute('data-quick-city') || 'Varanasi';
+        const rawCity = btn.getAttribute('data-quick-city') || 'Varanasi';
+        activeCity = resolveDistrictValue(rawCity);
         cityBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        if (districtSelect) districtSelect.value = activeCity;
         const haCity = document.getElementById('haCity');
         if (haCity) haCity.value = activeCity;
+        const eCity = document.getElementById('eCity');
+        if (eCity) eCity.value = activeCity;
         refreshQuickBanner();
       });
     });
+
+    if (districtSelect) {
+      districtSelect.addEventListener('change', function () {
+        activeCity = resolveDistrictValue(districtSelect.value || 'Varanasi');
+        cityBtns.forEach(function (b) {
+          const pillVal = resolveDistrictValue(b.getAttribute('data-quick-city') || '');
+          b.setAttribute('aria-pressed', String(pillVal === activeCity));
+        });
+        const haCity = document.getElementById('haCity');
+        if (haCity) haCity.value = activeCity;
+        const eCity = document.getElementById('eCity');
+        if (eCity) eCity.value = activeCity;
+        refreshQuickBanner();
+      });
+    }
 
     areaBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -964,6 +1158,7 @@
       });
     });
 
+    initUpDistrictSelects();
     const setRateFn = initEstimator();
     initQuickCityCalc(setRateFn);
     initServiceTabs(setRateFn);

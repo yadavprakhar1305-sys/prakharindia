@@ -1,115 +1,147 @@
 <!DOCTYPE html>
 <html lang="en" data-site-mnc="demo3">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Sign Up &amp; BOQ Unlock | Prakhar India Construction UP</title>
-<meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="../images/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="../images/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/demo3.css?v=1.1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Sign Up &amp; BOQ Unlock | Prakhar India Construction UP</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/demo3.css?v=1.0">
 </head>
+
 <body class="d3-body">
-<header class="d3-header header" id="siteHeader">
-  <div class="d3-wrap d3-header-inner">
-    <a href="/" class="d3-brand brand">
-      <img src="../images/logo.png" alt="Prakhar India emblem" width="36" height="36">
-      <div>
-        <span class="d3-brand-name">PRAKHAR INDIA</span>
-        <span class="d3-brand-sub">Prakhar Infradevelopers Pvt. Ltd. · UP</span>
-      </div>
-    </a>
-    <nav class="nav" id="mainNav">
-      <a href="/">Home</a>
-      <a href="construction.html">Turnkey Build</a>
-      <a href="plots-in-mirzapur.html">RERA Plots</a>
-      <a href="projects.html">Projects</a>
-      <a href="contact.html">Contact</a>
-      <div class="nav-drawer-footer">
-        <a href="tel:+919044499111" class="nav-drawer-btn nav-drawer-call">Call +91 90444 99111</a>
-        <a href="https://wa.me/919044499111" target="_blank" rel="noopener" class="nav-drawer-btn nav-drawer-wa">WhatsApp Advisory</a>
-      </div>
-    </nav>
-    <div class="d3-hdr-actions">
-      <a href="login.html" class="d3-hdr-login">Client Login</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu" type="button"><span></span><span></span><span></span></button>
-    </div>
-  </div>
-</header>
-<div id="navBackdrop" class="nav-backdrop"></div>
-
-<main id="main-content" class="d3-auth-page">
-  <div class="d3-wrap d3-auth-split">
-    <div>
-      <span class="d3-verified-pill"><i></i> 10-Second Free Registration · UP-RERA Compliant</span>
-      <h1 style="color:#ffffff;font-size:clamp(1.75rem,3.4vw,2.6rem);font-weight:800;margin:14px 0 10px;line-height:1.12;">Free BOQ Estimate &amp; 3D Plot Layout Paayein.</h1>
-      <p style="color:#cbd5e1;font-size:0.96rem;max-width:48ch;margin-bottom:16px;">Sirf 10 second mein apna free Prakhar India Client Account banayein aur ₹1,450–₹2,400/sq.ft detailed material breakup, VDA map checklist, aur site visit token unlock karein.</p>
-    </div>
-
-    <div class="d3-sheet-form-wrap" data-tilt-3d>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <h2 style="font-size:1.2rem;font-weight:800;color:#09182c;margin:0;">Create Free Account</h2>
-        <a href="login.html" style="font-size:0.78rem;font-weight:800;color:#7a550e;text-decoration:underline;">Login Now</a>
-      </div>
-      <p class="d3-auth-sub">Apna naam, city aur 10-digit mobile number daalein.</p>
-      <form id="pageSignupForm" class="d3-field-grid">
-        <input type="text" id="suName" class="d3-input" required placeholder="Full Name *">
-        <input type="tel" id="suPhone" class="d3-input" required maxlength="10" placeholder="10-Digit Mobile Number *">
-        <div class="d3-field-row2">
-          <select id="suCity" class="d3-input">
-            <option value="Varanasi">Varanasi</option>
-            <option value="Mirzapur">Mirzapur</option>
-            <option value="Lucknow">Lucknow</option>
-            <option value="Prayagraj">Prayagraj</option>
-            <option value="Ayodhya">Ayodhya</option>
-          </select>
-          <select id="suGoal" class="d3-input">
-            <option value="Ghar Banwana Hai">Ghar Banwana Hai</option>
-            <option value="RERA Plot Chahiye">RERA Plot Chahiye</option>
-            <option value="Manpower Supply">Manpower Supply</option>
-          </select>
+  <header class="d3-header header" id="siteHeader">
+    <div class="d3-wrap d3-header-inner">
+      <a href="/" class="d3-brand brand">
+        <img src="../images/logo.png" alt="Prakhar India emblem" width="36" height="36">
+        <div>
+          <span class="d3-brand-name">PRAKHAR INDIA</span>
+          <span class="d3-brand-sub">Prakhar Infradevelopers Pvt. Ltd. · UP</span>
         </div>
-        <input type="password" class="d3-input" required placeholder="Create 4+ Digit PIN / Password *">
-        <button type="submit" class="d3-btn-gold">Free Sign Up &amp; Open Client Portal →</button>
-        <p id="signupMsg" role="status" aria-live="polite" style="font-size:0.84rem;font-weight:700;color:#15803d;margin:4px 0 0;"></p>
-      </form>
-      <div style="text-align:center;font-size:0.74rem;font-weight:700;color:#15803d;margin-top:8px;">Zero Spam Guarantee · Call +91 90444 99111</div>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="/">Home</a>
+        <a href="construction.html">Turnkey Build</a>
+        <a href="plots-in-mirzapur.html">RERA Plots</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+        <div class="nav-drawer-footer">
+          <a href="tel:+919044499111" class="nav-drawer-btn nav-drawer-call">Call +91 90444 99111</a>
+          <a href="https://wa.me/919044499111" target="_blank" rel="noopener"
+            class="nav-drawer-btn nav-drawer-wa">WhatsApp Advisory</a>
+        </div>
+      </nav>
+      <div class="d3-hdr-actions">
+        <a href="login.html" class="d3-hdr-login">Client Login</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation menu"
+          type="button"><span></span><span></span><span></span></button>
+      </div>
     </div>
-  </div>
-</main>
+  </header>
+  <div id="navBackdrop" class="nav-backdrop"></div>
 
-<nav class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Mobile quick actions">
-  <a href="tel:+919044499111" class="mob-bar-btn mob-bar-call"><span class="mob-bar-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span>Call Now</span></a>
-  <a href="https://wa.me/919044499111" target="_blank" rel="noopener" class="mob-bar-btn mob-bar-wa"><span class="mob-bar-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span><span>WhatsApp</span></a>
-  <a href="login.html" class="mob-bar-btn mob-bar-calc"><span class="mob-bar-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg></span><span>Client Login</span></a>
-</nav>
+  <main id="main-content" class="d3-auth-page">
+    <div class="d3-wrap d3-auth-split">
+      <div>
+        <span class="d3-verified-pill"><i></i> 10-Second Free Registration · UP-RERA Compliant</span>
+        <h1
+          style="color:#ffffff;font-size:clamp(1.75rem,3.4vw,2.6rem);font-weight:800;margin:14px 0 10px;line-height:1.12;">
+          Free BOQ Estimate &amp; 3D Plot Layout Paayein.</h1>
+        <p style="color:#cbd5e1;font-size:0.96rem;max-width:48ch;margin-bottom:16px;">Sirf 10 second mein apna free
+          Prakhar India Client Account banayein aur ₹1,450–₹2,400/sq.ft detailed material breakup, VDA map checklist,
+          aur site visit token unlock karein.</p>
+      </div>
 
-<script>
-document.getElementById('pageSignupForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  var name = (document.getElementById('suName').value || '').trim();
-  var phone = (document.getElementById('suPhone').value || '').replace(/\D/g, '');
-  var city = document.getElementById('suCity').value;
-  var goal = document.getElementById('suGoal').value;
-  var msg = document.getElementById('signupMsg');
-  if (!/^[6-9]\d{9}$/.test(phone)) {
-    msg.style.color = '#b91c1c';
-    msg.textContent = 'Please enter a valid 10-digit Indian mobile number.';
-    return;
-  }
-  try {
-    localStorage.setItem('prakhar_user_logged_in', 'true');
-    localStorage.setItem('prakhar_client_profile', JSON.stringify({ name: name, phone: '+91 ' + phone, city: city, goal: goal }));
-  } catch (err) {}
-  msg.style.color = '#15803d';
-  msg.textContent = 'Account created! Redirecting to your Client Portal...';
-  setTimeout(function () { window.location.href = 'portal.html'; }, 380);
-});
-</script>
-<script src="../js/mnc-corporate.js?v=2.1" defer></script>
-<script src="../js/main.js?v=1.6" defer></script>
+      <div class="d3-sheet-form-wrap" data-tilt-3d>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h2 style="font-size:1.2rem;font-weight:800;color:#09182c;margin:0;">Create Free Account</h2>
+          <a href="login.html" style="font-size:0.78rem;font-weight:800;color:#7a550e;text-decoration:underline;">Login
+            Now</a>
+        </div>
+        <p class="d3-auth-sub">Apna naam, city aur 10-digit mobile number daalein.</p>
+        <form id="pageSignupForm" class="d3-field-grid" novalidate>
+          <input type="text" id="suName" class="d3-input" required autocomplete="name" placeholder="Full Name *">
+          <input type="tel" id="suPhone" class="d3-input" inputmode="numeric" required maxlength="10"
+            autocomplete="tel-national" placeholder="10-Digit Mobile Number *">
+          <div class="d3-field-row2">
+            <select id="suCity" class="d3-input" data-up-districts="city" data-default-district="Varanasi">
+              <option value="Varanasi">Varanasi (HQ)</option>
+              <option value="Mirzapur">Mirzapur</option>
+              <option value="Lucknow">Lucknow</option>
+              <option value="Prayagraj">Prayagraj</option>
+              <option value="Ayodhya">Ayodhya</option>
+              <option value="Gorakhpur">Gorakhpur</option>
+              <option value="Kanpur">Kanpur</option>
+              <option value="Agra">Agra</option>
+              <option value="Noida">Noida / Greater Noida</option>
+              <option value="Ghaziabad">Ghaziabad</option>
+              <option value="Meerut">Meerut</option>
+              <option value="Pan-UP (All 75 Districts)">Other UP District (All 75)</option>
+            </select>
+            <select id="suGoal" class="d3-input">
+              <option value="Ghar Banwana Hai">Ghar Banwana Hai</option>
+              <option value="RERA Plot Chahiye">RERA Plot Chahiye</option>
+              <option value="Commercial / Office Build">Commercial / Office Build</option>
+            </select>
+          </div>
+          <div id="suOtpWrap" hidden
+            style="display:none;gap:8px;padding:12px;border-radius:10px;background:#fffbeb;border:1px solid #f59e0b;">
+            <div id="suOtpMeta" style="font-size:0.78rem;font-weight:700;color:#92400e;"></div>
+            <input type="text" id="suOtp" class="d3-input" inputmode="numeric" autocomplete="one-time-code"
+              maxlength="6" placeholder="Enter 6-Digit SMS OTP *">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;">
+              <button type="button" id="suEditPhoneBtn"
+                style="background:none;border:0;padding:0;font:inherit;font-weight:700;color:#475569;text-decoration:underline;cursor:pointer;">Change
+                Mobile</button>
+              <button type="button" id="suResendBtn"
+                style="background:none;border:0;padding:0;font:inherit;font-weight:800;color:#9a6700;text-decoration:underline;cursor:pointer;">Resend
+                OTP</button>
+            </div>
+          </div>
+          <button type="submit" id="suSubmitBtn" class="d3-btn-gold">Send Free OTP &amp; Continue →</button>
+          <a href="portal.html?demo=1" class="d3-btn-outline">1-Click Demo Client Portal Dekhein</a>
+          <p id="signupMsg" role="status" aria-live="polite"
+            style="font-size:0.84rem;font-weight:700;color:#15803d;margin:4px 0 0;"></p>
+        </form>
+        <div style="text-align:center;font-size:0.74rem;font-weight:700;color:#15803d;margin-top:8px;">Zero Spam
+          Guarantee · Call +91 90444 99111</div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Mobile quick actions">
+    <a href="tel:+919044499111" class="mob-bar-btn mob-bar-call"><span class="mob-bar-icon"><svg viewBox="0 0 24 24"
+          width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path
+            d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+        </svg></span><span>Call Now</span></a>
+    <a href="https://wa.me/919044499111" target="_blank" rel="noopener" class="mob-bar-btn mob-bar-wa"><span
+        class="mob-bar-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" />
+        </svg></span><span>WhatsApp</span></a>
+    <a href="login.html" class="mob-bar-btn mob-bar-calc"><span class="mob-bar-icon"><svg viewBox="0 0 24 24" width="20"
+          height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+          <polyline points="10 17 15 12 10 7" />
+          <line x1="15" y1="12" x2="3" y2="12" />
+        </svg></span><span>Client Login</span></a>
+  </nav>
+
+  <script src="../js/otp-auth.js?v=1.0" defer></script>
+  <script src="../js/mnc-corporate.js?v=2.4" defer></script>
+  <script src="../js/main.js?v=1.6" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.PrakharOtpAuth) {
+        window.PrakharOtpAuth.initSignupPage();
+      }
+    });
+  </script>
 </body>
+
 </html>
