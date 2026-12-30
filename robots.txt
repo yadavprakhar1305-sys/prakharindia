@@ -1,5 +1,5 @@
 # Prakhar India Real Estate & Construction - robots.txt
-# Legal Entity: Prakhar Infradevelopers Private Limited
+# Proprietorship Firm · Operations Office: Mirzapur, UP 231001
 # Domain: https://prakharind.com
 
 User-agent: *

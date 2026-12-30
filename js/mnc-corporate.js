@@ -21,7 +21,7 @@
 
   const I18N_COPY = {
     en: {
-      brandSub: 'Prakhar Infradevelopers Pvt. Ltd. · UP',
+      brandSub: 'Real Estate & Construction · UP',
       navServices: 'Packages',
       navCalc: 'Cost Estimator',
       navPlots: 'RERA Plots',
@@ -66,7 +66,7 @@
       mobCalc: 'Free Sign Up'
     },
     hinglish: {
-      brandSub: 'Prakhar Infradevelopers Pvt. Ltd. · UP',
+      brandSub: 'Real Estate & Construction · UP',
       navServices: 'Packages',
       navCalc: 'Kharcha Calculator',
       navPlots: 'RERA Plots',
