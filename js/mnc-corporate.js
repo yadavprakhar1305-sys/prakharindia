@@ -297,83 +297,360 @@
     });
   }
 
-  function initAdvisoryForm() {
-    const form = document.getElementById('enquiryForm');
+  const STORAGE_LEADS = 'prakhar_leads';
+
+  function normalizeIndianMobile(raw) {
+    let digits = String(raw || '').replace(/\D/g, '');
+    if (digits.length === 12 && digits.indexOf('91') === 0) digits = digits.slice(2);
+    if (digits.length === 11 && digits.indexOf('0') === 0) digits = digits.slice(1);
+    return /^[6-9]\d{9}$/.test(digits) ? digits : '';
+  }
+
+  function saveStructuredLead(lead) {
+    const entry = {
+      refId: 'PI-' + Date.now().toString(36).toUpperCase().slice(-6),
+      createdAt: new Date().toISOString(),
+      page: window.location.pathname || '/',
+      name: lead.name || '',
+      phone: lead.phone || '',
+      intent: lead.intent || '',
+      district: lead.district || '',
+      locality: lead.locality || '',
+      budget: lead.budget || '',
+      timeline: lead.timeline || '',
+      loan: lead.loan || '',
+      notes: lead.notes || ''
+    };
+    try {
+      const existing = JSON.parse(localStorage.getItem(STORAGE_LEADS) || '[]');
+      const list = Array.isArray(existing) ? existing : [];
+      list.unshift(entry);
+      localStorage.setItem(STORAGE_LEADS, JSON.stringify(list.slice(0, 50)));
+    } catch (err) { }
+    return entry;
+  }
+
+  function selectMatchingOption(selectEl, targetText) {
+    if (!selectEl || !targetText) return false;
+    const needle = String(targetText).toLowerCase();
+    const opts = Array.prototype.slice.call(selectEl.options || []);
+    let matched = opts.find(function (o) {
+      const txt = (o.text || o.textContent || '').toLowerCase();
+      return (o.value || '').toLowerCase() === needle || txt === needle;
+    });
+    if (!matched) {
+      const keyword = needle.indexOf('brochure') !== -1 || needle.indexOf('rera') !== -1
+        ? 'brochure'
+        : (needle.indexOf('visit') !== -1 || needle.indexOf('plot') !== -1 ? 'visit' : 'turnkey');
+      matched = opts.find(function (o) {
+        const txt = (o.text || o.textContent || '');
+        return ((o.value || '') + ' ' + txt).toLowerCase().indexOf(keyword) !== -1;
+      });
+    }
+    if (matched) {
+      selectEl.value = matched.value;
+      return true;
+    }
+    return false;
+  }
+
+  function showLeadFeedback(feedbackEl, saved, waUrl) {
+    if (!feedbackEl) return;
+    feedbackEl.innerHTML = '';
+    feedbackEl.style.color = '#22c55e';
+    const txt = document.createElement('span');
+    txt.textContent = 'Request Saved (' + saved.refId + ') — Opening WhatsApp Advisory Desk (+91 90444 99111)... ';
+    const link = document.createElement('a');
+    link.href = waUrl;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'Open WhatsApp Now →';
+    link.style.cssText = 'color:var(--gold,#d9b978);text-decoration:underline;font-weight:700;margin-left:4px;';
+    feedbackEl.appendChild(txt);
+    feedbackEl.appendChild(link);
+  }
+
+  function dispatchQualifiedLead(payload, feedbackEl) {
+    const saved = saveStructuredLead(payload);
+    const lines = [
+      'Namaste Prakhar India Advisory Desk,',
+      'Lead Ref: ' + saved.refId,
+      'Page: ' + (document.title.split('|')[0].trim() || 'Prakhar India'),
+      'Request Type: ' + (saved.intent || 'Turnkey / Real Estate Enquiry'),
+      saved.name ? 'Name: ' + saved.name : '',
+      'Mobile: +91 ' + saved.phone,
+      saved.district ? 'District: ' + saved.district : '',
+      saved.locality ? 'Preferred Locality: ' + saved.locality : '',
+      saved.budget ? 'Budget Band: ' + saved.budget : '',
+      saved.timeline ? 'Target Timeline: ' + saved.timeline : '',
+      saved.loan ? 'Loan / Finance: ' + saved.loan : '',
+      saved.notes ? 'Requirement Notes: ' + saved.notes : ''
+    ].filter(Boolean);
+
+    const waUrl = 'https://wa.me/919044499111?text=' + lines.map(encodeURIComponent).join('%0A');
+    showLeadFeedback(feedbackEl, saved, waUrl);
+    window.open(waUrl, '_blank', 'noopener');
+    return saved;
+  }
+
+  function bindConfiguredForm(cfg) {
+    const form = document.getElementById(cfg.formId);
     if (!form) return;
-    const feedback = document.getElementById('formFeedback');
+    const feedback = document.getElementById(cfg.feedbackId);
+
+    if (typeof cfg.onReady === 'function') cfg.onReady(form);
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      const nameEl = document.getElementById('eName');
-      const phoneEl = document.getElementById('ePhone');
-      const interestEl = document.getElementById('eInterest');
-      const cityEl = document.getElementById('eCity');
-      const msgEl = document.getElementById('eMsg');
+      const getVal = function (id) {
+        const el = document.getElementById(id);
+        return el ? (el.value || '').trim() : '';
+      };
+      const focusError = function (id, msg) {
+        if (feedback) {
+          feedback.textContent = msg;
+          feedback.style.color = '#ef4444';
+        }
+        const el = document.getElementById(id);
+        if (el) el.focus();
+      };
 
-      const name = (nameEl && nameEl.value || '').trim();
-      let digits = (phoneEl && phoneEl.value || '').replace(/\D/g, '');
-      if (digits.length === 12 && digits.indexOf('91') === 0) digits = digits.slice(2);
-      if (digits.length === 11 && digits.indexOf('0') === 0) digits = digits.slice(1);
+      const name = getVal(cfg.nameId);
+      const digits = normalizeIndianMobile(getVal(cfg.phoneId));
+      const budget = getVal(cfg.budgetId);
+      const timeline = getVal(cfg.timelineId);
 
       if (name.length < 2) {
-        if (feedback) {
-          feedback.textContent = 'Please enter your full name so our senior engineer can address your enquiry.';
-          feedback.style.color = '#b91c1c';
-        }
-        if (nameEl) nameEl.focus();
+        focusError(cfg.nameId, cfg.nameMsg || 'Please enter your full name.');
+        return;
+      }
+      if (!digits) {
+        focusError(cfg.phoneId, 'Please enter a valid 10-digit Indian mobile number.');
+        return;
+      }
+      if (document.getElementById(cfg.budgetId) && !budget) {
+        focusError(cfg.budgetId, 'Please select your approximate project budget band.');
+        return;
+      }
+      if (document.getElementById(cfg.timelineId) && !timeline) {
+        focusError(cfg.timelineId, 'Please select your target site-visit or build timeline.');
         return;
       }
 
-      if (!/^[6-9]\d{9}$/.test(digits)) {
-        if (feedback) {
-          feedback.textContent = 'Please enter a valid 10-digit Indian mobile number.';
-          feedback.style.color = '#b91c1c';
+      dispatchQualifiedLead({
+        name: name,
+        phone: digits,
+        intent: getVal(cfg.intentId) || cfg.defaultIntent,
+        district: getVal(cfg.cityId) || 'Uttar Pradesh',
+        locality: getVal(cfg.localityId),
+        budget: budget,
+        timeline: timeline,
+        loan: getVal(cfg.loanId) || 'Self-Funded / Cash',
+        notes: getVal(cfg.msgId)
+      }, feedback);
+    });
+  }
+
+  function initAdvisoryForm() {
+    bindConfiguredForm({
+      formId: 'enquiryForm',
+      feedbackId: 'formFeedback',
+      nameId: 'eName',
+      phoneId: 'ePhone',
+      intentId: 'eInterest',
+      cityId: 'eCity',
+      localityId: 'eLocality',
+      budgetId: 'eBudget',
+      timelineId: 'eTimeline',
+      loanId: 'eLoan',
+      msgId: 'eMsg',
+      defaultIntent: 'Turnkey House Construction',
+      nameMsg: 'Please enter your full name so our senior engineer can address your enquiry.'
+    });
+  }
+
+  function initContactLeadForm() {
+    bindConfiguredForm({
+      formId: 'contactLeadForm',
+      feedbackId: 'contactFormFeedback',
+      nameId: 'cName',
+      phoneId: 'cPhone',
+      intentId: 'cIntent',
+      cityId: 'cCity',
+      localityId: 'cLocality',
+      budgetId: 'cBudget',
+      timelineId: 'cTimeline',
+      loanId: 'cLoan',
+      msgId: 'cMsg',
+      defaultIntent: 'Turnkey Construction Proposal',
+      onReady: function () {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const cityParam = params.get('city');
+          const intentParam = params.get('intent');
+          if (cityParam) selectMatchingOption(document.getElementById('cCity'), resolveDistrictValue(cityParam));
+          if (intentParam) selectMatchingOption(document.getElementById('cIntent'), intentParam);
+        } catch (err) { }
+      }
+    });
+  }
+
+  function enhanceQualificationForms(form) {
+    if (!form || form.hasAttribute('data-qualified-static') || form.dataset.qualEnhanced === '1') return;
+    if (/career/i.test(window.location.pathname)) return;
+    const contextBlob = (form.textContent + ' ' + document.title).toLowerCase();
+    if (!/site visit|brochure|turnkey|plot|flat|office|commercial|thekedar|house|property|boq|construction/.test(contextBlob)) return;
+
+    form.dataset.qualEnhanced = '1';
+
+    const refSample = form.querySelector('select, input[type="text"], input[type="tel"]');
+    const sampleClass = refSample ? refSample.className : '';
+    const sampleStyle = refSample && !sampleClass ? refSample.getAttribute('style') : '';
+
+    function applyControlStyle(el) {
+      if (sampleClass) {
+        el.className = sampleClass;
+      } else if (sampleStyle) {
+        el.setAttribute('style', sampleStyle);
+      } else {
+        el.style.cssText = 'padding:14px;background:var(--ink,#09182c);border:1px solid var(--line-dark,rgba(255,255,255,0.16));color:#fff;border-radius:8px;width:100%;box-sizing:border-box;';
+      }
+      el.style.width = '100%';
+      el.style.boxSizing = 'border-box';
+    }
+
+    function buildSelect(name, ariaLabel, required, options) {
+      const sel = document.createElement('select');
+      sel.name = name;
+      sel.setAttribute('aria-label', ariaLabel);
+      if (required) sel.required = true;
+      options.forEach(function (opt) {
+        const o = document.createElement('option');
+        o.value = opt[0];
+        o.textContent = opt[1];
+        sel.appendChild(o);
+      });
+      applyControlStyle(sel);
+      return sel;
+    }
+
+    const existingFieldSignals = Array.prototype.slice.call(form.querySelectorAll('input, select')).map(function (el) {
+      const opts = el.tagName === 'SELECT'
+        ? Array.prototype.slice.call(el.options).map(function (o) { return o.text || o.textContent || ''; }).join(' ')
+        : '';
+      const wrapLabel = el.parentElement ? el.parentElement.querySelector('label') : null;
+      const lbl = wrapLabel ? wrapLabel.textContent : '';
+      return ((el.name || '') + ' ' + (el.placeholder || el.getAttribute('placeholder') || '') + ' ' + lbl + ' ' + opts).toLowerCase();
+    }).join(' ');
+
+    const grid = document.createElement('div');
+    grid.className = 'prakhar-qual-grid';
+    grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;width:100%;';
+
+    let appended = 0;
+
+    if (!form.querySelector('[name="Intent"]') && !/requirement type|service/i.test(existingFieldSignals)) {
+      grid.appendChild(buildSelect('Intent', 'Request Type', true, [
+        ['Turnkey Construction Proposal', 'Request: Turnkey Proposal (₹1,450+)'],
+        ['Plot Site Visit & Inventory Sheet', 'Request: Plot Site Visit + Inventory Sheet'],
+        ['Brochure & UP-RERA Verification Kit', 'Request: Brochure & UP-RERA Docket']
+      ]));
+      appended++;
+    }
+
+    const hasLocalityCapture = Boolean(form.querySelector('[name="Locality"]')) ||
+      /locality|location|corridor|sector|sultanpur|vindhyachal|gomti|shaheed/.test(existingFieldSignals);
+    if (!hasLocalityCapture) {
+      const locInput = document.createElement('input');
+      locInput.type = 'text';
+      locInput.name = 'Locality';
+      locInput.placeholder = 'Preferred Locality / Corridor (e.g. Ring Rd, Civil Lines)';
+      locInput.setAttribute('aria-label', 'Preferred Locality or Corridor');
+      applyControlStyle(locInput);
+      grid.appendChild(locInput);
+      appended++;
+    }
+
+    if (!form.querySelector('[name="Budget"]')) {
+      grid.appendChild(buildSelect('Budget', 'Budget Band', true, [
+        ['', 'Select Budget Band *'],
+        ['Under ₹20 Lakh', 'Under ₹20 Lakh (Plot)'],
+        ['₹20 Lakh – ₹45 Lakh', '₹20 Lakh – ₹45 Lakh (Plot / Compact Home)'],
+        ['₹45 Lakh – ₹85 Lakh', '₹45 Lakh – ₹85 Lakh (Turnkey Duplex)'],
+        ['₹85 Lakh – ₹2 Cr+', '₹85 Lakh – ₹2 Cr+ (Villa / Commercial)']
+      ]));
+      appended++;
+    }
+
+    if (!form.querySelector('[name="Timeline"]')) {
+      grid.appendChild(buildSelect('Timeline', 'Target Timeline', true, [
+        ['', 'Target Timeline *'],
+        ['Site Visit This Week', 'Site Visit This Week'],
+        ['Within 1–3 Months', 'Start Within 1–3 Months'],
+        ['3–6 Months Planning', '3–6 Months Planning'],
+        ['Brochure & RERA Audit First', 'Brochure & RERA Audit First']
+      ]));
+      appended++;
+    }
+
+    if (!form.querySelector('[name="LoanNeed"]')) {
+      grid.appendChild(buildSelect('LoanNeed', 'Bank Loan Requirement', true, [
+        ['Self-Funded / Cash', 'Funding: Self-Funded (No Loan)'],
+        ['SBI / PSU Bank Loan', 'Funding: Need SBI / PSU Bank Loan'],
+        ['HDFC / ICICI Loan', 'Funding: Need HDFC / ICICI Loan'],
+        ['Compare Cash vs Bank Loan', 'Funding: Compare Cash vs Bank Loan']
+      ]));
+      appended++;
+    }
+
+    if (appended > 0) {
+      const anchorEl = form.querySelector('textarea') || form.querySelector('button[type="submit"], input[type="submit"]');
+      let anchorChild = anchorEl;
+      while (anchorChild && anchorChild.parentNode !== form) {
+        anchorChild = anchorChild.parentNode;
+      }
+      if (anchorChild && anchorChild.parentNode === form) {
+        form.insertBefore(grid, anchorChild);
+      } else {
+        form.appendChild(grid);
+      }
+    }
+  }
+
+  function bindLeadIntentTriggers() {
+    document.querySelectorAll('[data-lead-intent]').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        const intent = trigger.getAttribute('data-lead-intent') || '';
+        const href = trigger.getAttribute('href') || '';
+        let targetForm = null;
+        if (href.indexOf('#') === 0 && href.length > 1) {
+          const sec = document.querySelector(href);
+          if (sec) targetForm = sec.tagName === 'FORM' ? sec : sec.querySelector('form');
         }
-        if (phoneEl) phoneEl.focus();
-        return;
-      }
-
-      const interest = interestEl ? interestEl.value : 'General Real Estate / Turnkey Enquiry';
-      const city = cityEl ? cityEl.value : 'Uttar Pradesh';
-      const notes = (msgEl && msgEl.value || '').trim();
-
-      const waText =
-        'Namaste Prakhar India Advisory Desk,%0A' +
-        'Name: ' + encodeURIComponent(name) + '%0A' +
-        'Mobile: ' + encodeURIComponent('+91 ' + digits) + '%0A' +
-        'Division: ' + encodeURIComponent(interest) + '%0A' +
-        'City: ' + encodeURIComponent(city) +
-        (notes ? '%0ANotes: ' + encodeURIComponent(notes) : '');
-
-      const waUrl = 'https://wa.me/919044499111?text=' + waText;
-      if (feedback) {
-        feedback.innerHTML = '';
-        feedback.style.color = 'var(--p-accent-ink)';
-        const msgSpan = document.createElement('span');
-        msgSpan.textContent = 'Opening WhatsApp advisory desk for ' + name + '... ';
-        const link = document.createElement('a');
-        link.href = waUrl;
-        link.target = '_blank';
-        link.rel = 'noopener';
-        link.textContent = 'Click here if WhatsApp did not open →';
-        link.style.cssText = 'color:var(--p-accent-ink);text-decoration:underline;font-weight:700;';
-        feedback.appendChild(msgSpan);
-        feedback.appendChild(link);
-      }
-
-      window.open(waUrl, '_blank', 'noopener');
+        if (!targetForm) {
+          targetForm = document.querySelector('#varanasiLeadForm, #visit-form form, #enquiry form, #enquire form, form[data-wa-bound="1"]');
+        }
+        if (!targetForm) return;
+        const intentSel = targetForm.querySelector('[name="Intent"], #eInterest, #cIntent');
+        if (intentSel) selectMatchingOption(intentSel, intent);
+        setTimeout(function () {
+          const firstInput = targetForm.querySelector('input[type="text"], input[type="tel"]');
+          if (firstInput) firstInput.focus({ preventScroll: true });
+        }, 300);
+      });
     });
   }
 
   function initLegacyAlertForms() {
     document.querySelectorAll('form').forEach(function (form) {
-      if (form.id === 'enquiryForm' || form.dataset.waBound === '1') return;
+      if (form.id === 'enquiryForm' || form.id === 'contactLeadForm' || form.dataset.waBound === '1') return;
       if (form.querySelector('input[type="password"]')) return;
       const inlineHandler = form.getAttribute('onsubmit') || '';
-      if (inlineHandler.indexOf('alert(') === -1 && !form.hasAttribute('data-wa-dispatch')) return;
+      if (inlineHandler.indexOf('alert(') === -1 && !form.hasAttribute('data-wa-dispatch') && !form.hasAttribute('data-qualified-static')) return;
 
       form.removeAttribute('onsubmit');
       form.dataset.waBound = '1';
+      enhanceQualificationForms(form);
 
       let statusEl = form.querySelector('.form-wa-status');
       if (!statusEl) {
@@ -388,49 +665,80 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         const fields = Array.prototype.slice.call(form.querySelectorAll('input, select, textarea'));
-        const summaryParts = [];
+        let name = '';
         let phoneDigits = '';
+        let hasPhoneInput = false;
+        let intent = '';
+        let locality = '';
+        let budget = '';
+        let timeline = '';
+        let loan = '';
+        const extraNotes = [];
 
-        fields.forEach(function (el) {
+        for (let i = 0; i < fields.length; i++) {
+          const el = fields[i];
           const val = (el.value || '').trim();
-          if (!val) return;
-          const label = el.getAttribute('placeholder') || el.getAttribute('name') || el.type || 'Detail';
-          if (el.type === 'tel') {
-            let d = val.replace(/\D/g, '');
-            if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2);
-            if (d.length === 11 && d.indexOf('0') === 0) d = d.slice(1);
-            phoneDigits = d;
-          }
-          summaryParts.push(label.replace(/\*+/g, '').trim() + ': ' + val);
-        });
+          const wrapLabel = el.parentElement ? el.parentElement.querySelector('label') : null;
+          const labelTxt = wrapLabel ? wrapLabel.textContent : '';
+          const key = (el.name || el.id || el.getAttribute('aria-label') || el.getAttribute('placeholder') || labelTxt || '').toLowerCase();
 
-        if (phoneDigits && !/^[6-9]\d{9}$/.test(phoneDigits)) {
+          if (el.hasAttribute('required') && !val) {
+            statusEl.textContent = 'Please fill all required qualification details (' + (el.getAttribute('aria-label') || el.placeholder || el.name || labelTxt || 'field').replace(/\*+/g, '').trim() + ').';
+            statusEl.style.color = '#ef4444';
+            el.focus();
+            return;
+          }
+
+          if (el.type === 'tel') {
+            hasPhoneInput = true;
+            phoneDigits = normalizeIndianMobile(val);
+            if (!phoneDigits) {
+              statusEl.textContent = 'Please enter a valid 10-digit Indian mobile number.';
+              statusEl.style.color = '#ef4444';
+              el.focus();
+              return;
+            }
+            continue;
+          }
+
+          if (!val) continue;
+          if ((/fullname|name|naam|नाम/.test(key) || (i === 0 && el.type === 'text' && !/plotsize|size|locality/.test(key))) && !name && el.tagName === 'INPUT') {
+            name = val;
+          } else if (/intent|service|requirement/.test(key)) {
+            intent = intent ? intent + ' · ' + val : val;
+          } else if (/locality|location|corridor|sector|gomti|sultanpur|vindhyachal/.test(key)) {
+            locality = locality ? locality + ' · ' + val : val;
+          } else if (/budget/.test(key)) {
+            budget = val;
+          } else if (/timeline/.test(key)) {
+            timeline = val;
+          } else if (/loan/.test(key)) {
+            loan = val;
+          } else if (el.tagName === 'SELECT' && !locality) {
+            locality = val;
+          } else {
+            const label = (el.getAttribute('placeholder') || el.getAttribute('name') || labelTxt || 'Detail').replace(/\*+/g, '').trim();
+            extraNotes.push(label + ': ' + val);
+          }
+        }
+
+        if (hasPhoneInput && !phoneDigits) {
           statusEl.textContent = 'Please enter a valid 10-digit Indian mobile number.';
-          statusEl.style.color = '#f87171';
+          statusEl.style.color = '#ef4444';
           return;
         }
 
-        const pageTitle = document.title.split('|')[0].trim();
-        const waMsg =
-          'Namaste Prakhar India,%0A' +
-          'Page: ' + encodeURIComponent(pageTitle) + '%0A' +
-          summaryParts.map(encodeURIComponent).join('%0A');
-        const waUrl = 'https://wa.me/919044499111?text=' + waMsg;
-
-        statusEl.innerHTML = '';
-        statusEl.style.color = '#22c55e';
-        const txt = document.createElement('span');
-        txt.textContent = 'Opening WhatsApp Advisory Desk (+91 90444 99111)... ';
-        const link = document.createElement('a');
-        link.href = waUrl;
-        link.target = '_blank';
-        link.rel = 'noopener';
-        link.textContent = 'Open WhatsApp Now →';
-        link.style.cssText = 'color:#d9b978;text-decoration:underline;font-weight:700;';
-        statusEl.appendChild(txt);
-        statusEl.appendChild(link);
-
-        window.open(waUrl, '_blank', 'noopener');
+        dispatchQualifiedLead({
+          name: name,
+          phone: phoneDigits,
+          intent: intent || document.title.split('|')[0].trim(),
+          district: '',
+          locality: locality,
+          budget: budget,
+          timeline: timeline,
+          loan: loan,
+          notes: extraNotes.join(' | ')
+        }, statusEl);
       });
     });
   }
@@ -945,10 +1253,8 @@
     const tabBtns = Array.prototype.slice.call(card.querySelectorAll('[data-auth-tab]'));
     const goalBtns = Array.prototype.slice.call(card.querySelectorAll('[data-auth-goal]'));
     const form = document.getElementById('heroAuthForm');
-    const nameRow = document.getElementById('heroNameFieldWrap');
     const nameInput = document.getElementById('haName');
     const phoneInput = document.getElementById('haPhone');
-    const citySelect = document.getElementById('haCity');
     const submitBtn = document.getElementById('haSubmitBtn');
     const statusEl = document.getElementById('haStatus');
     const titleEl = document.getElementById('haTitle');
@@ -956,53 +1262,34 @@
     let authMode = 'signup';
     let goalVal = 'Ghar Banwana Hai';
 
-    const heroOtpCtrl = (form && window.PrakharOtpAuth && document.getElementById('haOtpWrap'))
-      ? window.PrakharOtpAuth.createOtpController({
-          form: form,
-          phoneInput: phoneInput,
-          otpWrap: document.getElementById('haOtpWrap'),
-          otpInput: document.getElementById('haOtp'),
-          otpMeta: document.getElementById('haOtpMeta'),
-          resendBtn: document.getElementById('haResendBtn'),
-          editPhoneBtn: document.getElementById('haEditPhoneBtn'),
-          submitBtn: submitBtn,
-          statusEl: statusEl,
-          portalHref: 'pages/portal.html',
-          getContext: function () {
-            return {
-              mode: authMode,
-              name: nameInput ? nameInput.value : '',
-              city: citySelect ? citySelect.value : 'Varanasi',
-              goal: goalVal,
-              focusName: function () {
-                if (nameInput) nameInput.focus();
-              }
-            };
-          },
-          getSendLabel: function () {
-            return authMode === 'login' ? 'Send Login OTP →' : 'Send Free OTP & Unlock Portal →';
-          },
-          getVerifyLabel: function () {
-            return authMode === 'login' ? 'Verify OTP & Login →' : 'Verify OTP & Unlock Portal →';
-          }
-        })
-      : null;
+    if (form && window.PrakharSupabaseAuth && nameInput && phoneInput) {
+      window.PrakharSupabaseAuth.bindAuthForm({
+        form: form,
+        nameInput: nameInput,
+        phoneInput: phoneInput,
+        submitBtn: submitBtn,
+        statusEl: statusEl,
+        portalHref: 'pages/portal.html',
+        getContext: function () {
+          return {
+            mode: authMode,
+            name: nameInput.value,
+            phone: phoneInput.value,
+            goal: goalVal
+          };
+        }
+      });
+    }
 
     tabBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         authMode = btn.getAttribute('data-auth-tab') || 'signup';
         tabBtns.forEach(function (b) { b.setAttribute('aria-selected', String(b === btn)); });
         const isLogin = authMode === 'login';
-        if (nameRow) nameRow.style.display = isLogin ? 'none' : '';
-        if (nameInput) nameInput.required = !isLogin;
-        if (titleEl) titleEl.textContent = isLogin ? 'Welcome Back — Client Portal Login' : 'Apna Free BOQ Estimate & 3D Map Unlock Karein';
-        if (subEl) subEl.textContent = isLogin ? 'Apna registered +91 mobile number daalkar Fast2SMS OTP se login karein.' : '10-second free registration · Mobile OTP verification ke saath turant portal kholein.';
-        if (heroOtpCtrl) {
-          heroOtpCtrl.reset(true);
-        } else if (submitBtn) {
-          submitBtn.textContent = isLogin ? 'Send Login OTP →' : 'Send Free OTP & Unlock Portal →';
-          if (statusEl) statusEl.textContent = '';
-        }
+        if (titleEl) titleEl.textContent = isLogin ? 'Welcome Back — Client Portal Login' : 'Free BOQ Estimate & 3D Map Unlock Karein';
+        if (subEl) subEl.textContent = isLogin ? 'Sirf apna naam aur registered 10-digit mobile number daalkar login karein.' : 'Sirf naam aur mobile number daalkar 10 second mein Supabase account banayein.';
+        if (submitBtn) submitBtn.textContent = isLogin ? 'Login with Supabase →' : 'Create Free Supabase Account →';
+        if (statusEl) statusEl.textContent = '';
       });
     });
 
@@ -1019,49 +1306,9 @@
         const signupTab = card.querySelector('[data-auth-tab="signup"]');
         if (signupTab) signupTab.click();
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(function () { if (phoneInput) phoneInput.focus(); }, 320);
+        setTimeout(function () { if (nameInput) nameInput.focus(); else if (phoneInput) phoneInput.focus(); }, 320);
       });
     });
-
-    if (form && !heroOtpCtrl) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const rawPhone = (phoneInput && phoneInput.value || '').replace(/\D/g, '');
-        const cleanPhone = rawPhone.length === 12 && rawPhone.indexOf('91') === 0 ? rawPhone.slice(2) : (rawPhone.length === 11 && rawPhone.indexOf('0') === 0 ? rawPhone.slice(1) : rawPhone);
-        const nameVal = (nameInput && nameInput.value || '').trim();
-
-        if (authMode === 'signup' && nameVal.length < 2) {
-          if (statusEl) { statusEl.textContent = 'Kripya apna poora naam likhein.'; statusEl.style.color = '#b91c1c'; }
-          if (nameInput) nameInput.focus();
-          return;
-        }
-        if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
-          if (statusEl) { statusEl.textContent = 'Valid 10-digit Indian mobile number daalein.'; statusEl.style.color = '#b91c1c'; }
-          if (phoneInput) phoneInput.focus();
-          return;
-        }
-
-        const profile = {
-          name: nameVal || 'Valued Client',
-          phone: '+91 ' + cleanPhone,
-          city: citySelect ? citySelect.value : 'Varanasi',
-          goal: goalVal,
-          loggedInAt: new Date().toISOString()
-        };
-        try {
-          localStorage.setItem('prakhar_user_logged_in', 'true');
-          localStorage.setItem('prakhar_client_profile', JSON.stringify(profile));
-        } catch (_) { }
-
-        if (statusEl) {
-          statusEl.style.color = '#15803d';
-          statusEl.textContent = 'Verified! Opening Prakhar India Client Portal...';
-        }
-        setTimeout(function () {
-          window.location.href = 'pages/portal.html';
-        }, 420);
-      });
-    }
   }
 
   function initQuickCityCalc(setRateFn) {
@@ -1164,7 +1411,9 @@
     initServiceTabs(setRateFn);
     initPortfolioFilter();
     initAdvisoryForm();
+    initContactLeadForm();
     initLegacyAlertForms();
+    bindLeadIntentTriggers();
     init3dTourDialog();
     initAppleScrollyStage();
     init3dDepthStage();

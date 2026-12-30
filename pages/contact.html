@@ -151,6 +151,61 @@
   </div>
 </section>
 
+<section class="sec" id="enquire" style="padding-bottom:24px;">
+  <div class="wrap" style="max-width:880px;">
+    <div style="background:var(--ink-card,#121215); border:1px solid var(--line-dark,rgba(255,255,255,0.12)); border-radius:16px; padding:32px;">
+      <div class="tag" style="margin-bottom:10px;">QUALIFIED ADVISORY DESK · PAN-UTTAR PRADESH</div>
+      <h2 style="margin:0 0 8px; color:#fff;">Book a Site Visit, Request Brochure / RERA Docket, or Get Turnkey BOQ</h2>
+      <p style="color:#cfcac1; font-size:0.95rem; margin:0 0 22px;">Share your exact locality, budget band, timeline, and bank-loan status once — our assigned district project head prepares matched plot inventory or an itemised ₹1,450 / ₹1,850 / ₹2,400+ BOQ before calling.</p>
+      <form id="contactLeadForm" style="display:grid; gap:14px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;">
+          <input type="text" id="cName" required placeholder="Full Name *" style="padding:13px 14px; background:#0b0b0d; border:1px solid rgba(255,255,255,0.16); color:#fff; border-radius:8px; width:100%;">
+          <input type="tel" id="cPhone" required placeholder="10-Digit Mobile / WhatsApp *" style="padding:13px 14px; background:#0b0b0d; border:1px solid rgba(255,255,255,0.16); color:#fff; border-radius:8px; width:100%;">
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;">
+          <select id="cIntent" required style="padding:13px 14px; background:#0b0b0d; border:1px solid rgba(255,255,255,0.16); color:#fff; border-radius:8px; width:100%;">
+            <option value="Turnkey Construction Proposal">Turnkey Construction (₹1,450 / ₹1,850 / ₹2,400+ per sq.ft)</option>
+            <option value="Plot Site Visit &amp; Inventory Sheet">Plot Site Visit + Locality Inventory Comparison</option>
+            <option value="Brochure &amp; UP-RERA Verification Kit">Brochure, Plot Map &amp; UP-RERA / Sec.143 Docket</option>
+            <option value="Commercial Land or Office">Commercial / Retail Leasing Enquiry</option>
+          </select>
+          <select id="cCity" data-up-districts="city" data-default-district="Varanasi" required style="padding:13px 14px; background:#0b0b0d; border:1px solid rgba(255,255,255,0.16); color:#fff; border-radius:8px; width:100%;">
+            <option value="Varanasi">Varanasi</option>
+          </select>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;">
+          <input type="text" id="cLocality" placeholder="Preferred Locality / Corridor (e.g. Vindhyachal, Gomti Nagar Ext, Shivpur)" style="padding:13px 14px; background:#0b0b0d; border:1px solid rgba(255,255,255,0.16); color:#fff; border-radius:8px; width:100%;">
+          <select id="cBudget" required style="padding:13px 14px; background:#0b0b0d; border:1px solid rgba(255,255,255,0.16); color:#fff; border-radius:8px; width:100%;">
+            <option value="">Select Budget Band *</option>
+            <option value="Under ₹20 Lakh">Under ₹20 Lakh (Residential Plot)</option>
+            <option value="₹20 Lakh – ₹45 Lakh">₹20 Lakh – ₹45 Lakh (Plot / Compact Home)</option>
+            <option value="₹45 Lakh – ₹85 Lakh">₹45 Lakh – ₹85 Lakh (Turnkey Duplex / Villa)</option>
+            <option value="₹85 Lakh – ₹2 Cr+">₹85 Lakh – ₹2 Cr+ (Luxury Villa / Commercial)</option>
+          </select>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;">
+          <select id="cTimeline" required style="padding:13px 14px; background:#0b0b0d; border:1px solid rgba(255,255,255,0.16); color:#fff; border-radius:8px; width:100%;">
+            <option value="">Select Target Timeline *</option>
+            <option value="Site Visit This Week">Site Visit This Week (Immediate)</option>
+            <option value="Within 1–3 Months">Registry / Construction in 1–3 Months</option>
+            <option value="3–6 Months Planning">3–6 Months Planning</option>
+            <option value="Brochure &amp; Rate Research Only">Downloading Brochure &amp; Cost Sheet First</option>
+          </select>
+          <select id="cLoan" required style="padding:13px 14px; background:#0b0b0d; border:1px solid rgba(255,255,255,0.16); color:#fff; border-radius:8px; width:100%;">
+            <option value="Self-Funded / Cash">Self-Funded (No Loan Required)</option>
+            <option value="SBI / PSU Bank Loan">Require SBI / PSU Bank Loan Assistance</option>
+            <option value="HDFC / ICICI Loan">Require HDFC / ICICI Plot or Construction Loan</option>
+            <option value="Undecided — Compare Cash vs Loan">Compare Self-Funded vs Bank Finance</option>
+          </select>
+        </div>
+        <textarea id="cMsg" rows="3" placeholder="Required plot dimensions (e.g. 1,200 sq.ft East-facing) or built-up floors (e.g. G+1 2,200 sq.ft)..." style="padding:13px 14px; background:#0b0b0d; border:1px solid rgba(255,255,255,0.16); color:#fff; border-radius:8px; width:100%;"></textarea>
+        <button type="submit" class="btn btn-gold" style="width:100%; padding:14px 20px; font-weight:700;">Submit Qualified Request &amp; Connect with District Head →</button>
+        <p id="contactFormFeedback" role="status" aria-live="polite" style="font-size:0.88rem; font-weight:600; min-height:1.2em; margin:0;"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section class="sec">
   <div class="wrap">
     <div class="contact-grid">
@@ -281,6 +336,6 @@
 <script src="../js/main.js?v=1.6" defer></script>
 <script defer src="../js/seo-config.js?v=1.0"></script>
 <script defer src="../js/seo-plugin.js?v=1.0"></script>
-<script src="../js/mnc-corporate.js?v=1.3" defer></script>
+<script src="../js/mnc-corporate.js?v=2.7" defer></script>
 </body>
 </html>

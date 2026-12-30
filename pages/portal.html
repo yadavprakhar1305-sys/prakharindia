@@ -147,7 +147,7 @@
             </div>
           </article>
           <article style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#f8fafc;">
-            <img src="../images/manpower-team.jpg" alt="Dedicated civil construction engineering team on site" width="1200" height="800" style="width:100%;height:150px;object-fit:cover;">
+            <img src="../images/re-construction-site.jpg" alt="Dedicated civil construction engineering team on site" width="1200" height="896" style="width:100%;height:150px;object-fit:cover;">
             <div style="padding:12px;">
               <span style="display:inline-block;background:#dcfce7;color:#15803d;font-size:0.7rem;font-weight:800;padding:2px 8px;border-radius:999px;">Engineer Sign-Off</span>
               <strong style="display:block;margin-top:6px;color:#09182c;font-size:0.9rem;">Nov 29 · Brickwork Plumb &amp; Alignment</strong>
@@ -268,21 +268,10 @@
   <div class="mnc-dialog-stage"><div id="3d-inspector-container" style="width:100%;height:100%;"></div></div>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+<script src="../js/supabase-auth.js?v=1.1" defer></script>
 <script>
-(function(){
-  try {
-    var raw = localStorage.getItem('prakhar_client_profile');
-    if (raw) {
-      var p = JSON.parse(raw);
-      if (p && p.name) {
-        document.getElementById('sideClientName').textContent = p.name;
-        document.getElementById('sideClientMeta').textContent = (p.city || 'Varanasi') + ' · ' + (p.goal || 'Turnkey Portal');
-        document.getElementById('portalProjectHeading').textContent = 'Namaste ' + p.name + '! Project Desk — ' + (p.city || 'Varanasi') + ' (1,200 Sq.Ft Reference)';
-        document.getElementById('portalUserBadge').textContent = p.phone || 'Verified Client';
-      }
-    }
-  } catch (e) {}
-
+document.addEventListener('DOMContentLoaded', function () {
   var tabs = document.querySelectorAll('[data-portal-tab]');
   var panels = document.querySelectorAll('.d3-portal-panel');
   tabs.forEach(function (t) {
@@ -293,17 +282,13 @@
     });
   });
 
-  var out = document.getElementById('portalLogoutBtn');
-  if (out) {
-    out.addEventListener('click', function () {
-      try { localStorage.removeItem('prakhar_user_logged_in'); } catch (e) {}
-      window.location.href = 'login.html';
-    });
+  if (window.PrakharSupabaseAuth) {
+    window.PrakharSupabaseAuth.initPortalSession();
   }
-})();
+});
 </script>
 <script src="../js/three-inspector.js?v=1.4" defer></script>
-<script src="../js/mnc-corporate.js?v=2.1" defer></script>
+<script src="../js/mnc-corporate.js?v=2.7" defer></script>
 <script src="../js/main.js?v=1.6" defer></script>
 </body>
 </html>

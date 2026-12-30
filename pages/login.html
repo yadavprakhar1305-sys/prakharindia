@@ -54,18 +54,11 @@
         <h2 style="font-size:1.2rem;font-weight:800;color:#09182c;margin:0;">Client Portal Login</h2>
         <a href="signup.html" style="font-size:0.78rem;font-weight:800;color:#7a550e;text-decoration:underline;">Free Sign Up →</a>
       </div>
-      <p class="d3-auth-sub">Apna 10-digit mobile number daalein aur Fast2SMS OTP se login karein.</p>
+      <p class="d3-auth-sub">Apna poora naam aur registered 10-digit mobile number daalkar login karein.</p>
       <form id="pageLoginForm" class="d3-field-grid" novalidate>
+        <input type="text" id="loginName" class="d3-input" autocomplete="name" required placeholder="Full Name *">
         <input type="tel" id="loginPhone" class="d3-input" inputmode="numeric" maxlength="10" autocomplete="tel-national" required placeholder="Registered 10-Digit Mobile Number *">
-        <div id="loginOtpWrap" hidden style="display:none;gap:8px;padding:12px;border-radius:10px;background:#fffbeb;border:1px solid #f59e0b;">
-          <div id="loginOtpMeta" style="font-size:0.78rem;font-weight:700;color:#92400e;"></div>
-          <input type="text" id="loginOtp" class="d3-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-Digit SMS OTP *">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;">
-            <button type="button" id="loginEditPhoneBtn" style="background:none;border:0;padding:0;font:inherit;font-weight:700;color:#475569;text-decoration:underline;cursor:pointer;">Change Mobile</button>
-            <button type="button" id="loginResendBtn" style="background:none;border:0;padding:0;font:inherit;font-weight:800;color:#9a6700;text-decoration:underline;cursor:pointer;">Resend OTP</button>
-          </div>
-        </div>
-        <button type="submit" id="loginSubmitBtn" class="d3-btn-gold">Send Login OTP →</button>
+        <button type="submit" id="loginSubmitBtn" class="d3-btn-gold">Login with Supabase →</button>
         <a href="portal.html?demo=1" class="d3-btn-outline">1-Click Demo Client Portal Dekhein</a>
         <p id="loginMsg" role="status" aria-live="polite" style="font-size:0.84rem;font-weight:700;color:#15803d;margin:4px 0 0;"></p>
       </form>
@@ -92,13 +85,14 @@
         </svg></span><span>Free Sign Up</span></a>
   </nav>
 
-<script src="../js/otp-auth.js?v=1.0" defer></script>
-<script src="../js/mnc-corporate.js?v=2.3" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+<script src="../js/supabase-auth.js?v=1.1" defer></script>
+<script src="../js/mnc-corporate.js?v=2.7" defer></script>
 <script src="../js/main.js?v=1.6" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  if (window.PrakharOtpAuth) {
-    window.PrakharOtpAuth.initLoginPage();
+  if (window.PrakharSupabaseAuth) {
+    window.PrakharSupabaseAuth.initLoginPage();
   }
 });
 </script>
