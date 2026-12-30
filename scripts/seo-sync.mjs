@@ -119,8 +119,8 @@ function syncSitemapsAndRss() {
 
   // Add top hub pages to RSS feed alongside all blog posts so cornerstones stay fresh.
   const cornerstoneHubs = [
-    "pages/real-estate-mirzapur.html",
     "pages/plots-in-mirzapur.html",
+    "pages/makan-banane-wala-thekedar.html",
     "pages/construction.html"
   ];
   for (const relPath of cornerstoneHubs) {

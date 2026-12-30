@@ -763,8 +763,8 @@
   if (isPluginActive('autoLinking', true)) {
     (function() {
       var linkKeywords = [
-        { term: 'construction company in varanasi', url: 'pages/construction-company-varanasi.html' },
-        { term: 'construction in prayagraj', url: 'pages/construction-company-prayagraj.html' },
+        { term: 'construction company in varanasi', url: 'turnkey-house-construction-varanasi/' },
+        { term: 'construction in prayagraj', url: 'pages/real-estate-construction-prayagraj.html' },
         { term: 'civil construction company', url: 'pages/construction.html' },
         { term: 'turnkey construction contractor', url: 'pages/construction.html' },
         { term: 'house construction cost in uttar pradesh', url: 'blog/construction-cost-per-sqft-uttar-pradesh.html' },

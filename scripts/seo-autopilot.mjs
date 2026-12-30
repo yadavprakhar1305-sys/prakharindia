@@ -14,8 +14,9 @@ const LOG_PATH = path.join(DESKTOP_AGENT_DIR, "autopilot-history.log");
 
 const LIVE_URLS = [
   `${SITE_URL}/`,
-  `${SITE_URL}/pages/real-estate-mirzapur.html`,
+  `${SITE_URL}/pages/makan-banane-wala-thekedar.html`,
   `${SITE_URL}/pages/plots-in-mirzapur.html`,
+  `${SITE_URL}/pages/construction.html`,
   `${SITE_URL}/blog/vindhyachal-corridor-plots-for-sale-mirzapur-real-estate.html`,
   `${SITE_URL}/sitemap.xml`,
   `${SITE_URL}/sitemap-blog.xml`,

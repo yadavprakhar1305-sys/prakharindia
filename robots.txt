@@ -9,12 +9,10 @@ Allow: /blog/
 Allow: /turnkey-house-construction-varanasi/
 Allow: /images/
 
-# Block admin, authentication and internal helper folders
-Disallow: /pages/admin.html
+# Allow utility/auth pages to be fetched so Googlebot sees X-Robots-Tag noindex cleanly
+# Block internal dashboards, API routes, scratch & repo internals
 Disallow: /pages/admin/
-Disallow: /pages/login.html
-Disallow: /pages/signup.html
-Disallow: /legacy-site/
+Disallow: /api/
 Disallow: /scratch/
 Disallow: /.git/
 Disallow: /.vercel/

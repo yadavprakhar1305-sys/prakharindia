@@ -20,6 +20,146 @@
       "source": "/index",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/blog/index.html",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/turnkey-house-construction-varanasi/index.html",
+      "destination": "/turnkey-house-construction-varanasi/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/flats-for-rent-lucknow.html",
+      "destination": "/pages/real-estate-construction-lucknow.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/office-space-for-rent-lucknow.html",
+      "destination": "/pages/real-estate-construction-lucknow.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/mirzapur.html",
+      "destination": "/pages/plots-in-mirzapur.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/real-estate-mirzapur.html",
+      "destination": "/pages/plots-in-mirzapur.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/construction-company-varanasi.html",
+      "destination": "/turnkey-house-construction-varanasi/",
+      "permanent": true
+    },
+    {
+      "source": "/pages/construction-company-prayagraj.html",
+      "destination": "/pages/real-estate-construction-prayagraj.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/careers.html",
+      "destination": "/pages/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/grievance.html",
+      "destination": "/pages/compliance.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/construction-company-azamgarh.html",
+      "destination": "/pages/locations.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/construction-company-ballia.html",
+      "destination": "/pages/locations.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/construction-company-bhadohi.html",
+      "destination": "/pages/locations.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/construction-company-chandauli.html",
+      "destination": "/pages/locations.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/construction-company-ghazipur.html",
+      "destination": "/pages/locations.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/construction-company-jaunpur.html",
+      "destination": "/pages/locations.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/construction-company-mau.html",
+      "destination": "/pages/locations.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/construction-company-sonbhadra.html",
+      "destination": "/pages/locations.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/real-estate-construction-agra.html",
+      "destination": "/pages/locations.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/real-estate-construction-bareilly.html",
+      "destination": "/pages/locations.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/real-estate-construction-ghaziabad.html",
+      "destination": "/pages/real-estate-construction-noida.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/real-estate-construction-jhansi.html",
+      "destination": "/pages/locations.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/real-estate-construction-mathura-aligarh.html",
+      "destination": "/pages/locations.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/real-estate-construction-meerut.html",
+      "destination": "/pages/real-estate-construction-noida.html",
+      "permanent": true
+    },
+    {
+      "source": "/pages/real-estate-construction-moradabad.html",
+      "destination": "/pages/locations.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/best-areas-to-buy-flat-in-lucknow-2026.html",
+      "destination": "/pages/plots-in-lucknow.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/plots-for-sale-in-mirzapur-buying-guide.html",
+      "destination": "/blog/vindhyachal-corridor-plots-for-sale-mirzapur-real-estate.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/real-estate-investment-guide-uttar-pradesh-2026.html",
+      "destination": "/blog/up-expressway-corridors-real-estate-construction-guide-2026.html",
+      "permanent": true
     }
   ],
   "rewrites": [
