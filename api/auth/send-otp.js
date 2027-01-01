@@ -9,7 +9,11 @@ const {
   checkAndMarkSendCooldown,
   resetSendCooldown,
   readJsonBody,
-  sendJson
+  sendJson,
+  isAllowedOrigin,
+  getClientIp,
+  checkAndMarkIpQuota,
+  verifyTurnstileToken
 } = require('../_otp');
 
 function normalizeFast2SmsMessage(data, fallbackText) {
@@ -119,11 +123,43 @@ module.exports = async function handler(req, res) {
     );
   }
 
+  // Disabled by default to eliminate SMS pumping risk while Supabase Auth is active.
+  if (process.env.ENABLE_FAST2SMS_OTP !== 'true') {
+    return sendJson(res, 410, {
+      ok: false,
+      error: 'Legacy Fast2SMS OTP endpoint is disabled to prevent SMS pumping. Sign in via Supabase Client Portal.'
+    });
+  }
+
+  if (!isAllowedOrigin(req.headers && req.headers.origin)) {
+    return sendJson(res, 403, { ok: false, error: 'Origin not allowed.' });
+  }
+
   let body;
   try {
     body = await readJsonBody(req);
   } catch (_) {
     return sendJson(res, 400, { ok: false, error: 'Invalid JSON request body.' });
+  }
+
+  const clientIp = getClientIp(req);
+  const captcha = await verifyTurnstileToken(body.captchaToken, clientIp);
+  if (!captcha.ok) {
+    return sendJson(res, 400, { ok: false, error: captcha.error });
+  }
+
+  const ipQuota = checkAndMarkIpQuota(clientIp);
+  if (!ipQuota.allowed) {
+    return sendJson(
+      res,
+      429,
+      {
+        ok: false,
+        error: 'Too many OTP requests from this network. Please retry later.',
+        retryAfterSeconds: ipQuota.retryAfterSeconds
+      },
+      { 'Retry-After': String(ipQuota.retryAfterSeconds) }
+    );
   }
 
   const phone = cleanIndianPhone(body.phone);

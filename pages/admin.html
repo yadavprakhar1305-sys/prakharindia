@@ -57,12 +57,17 @@
 <main id="main-content">
 <section class="sec" style="padding:80px 0;"><div class="wrap" style="max-width:440px;">
 <div class="form-glass" style="background:#fff;border:1px solid #ece5da;">
-<h3 style="color:#0d0e10;">Admin Sign In</h3>
-<p style="color:#6f6a62;">Internal portal for property leads and project management.</p>
+<h3 style="color:#0d0e10;">Admin Sign In (Supabase Auth + MFA)</h3>
+<p style="color:#6f6a62;font-size:0.9rem;">Protected by Supabase Auth, role verification, and optional TOTP 2FA.</p>
 <form id="adminLoginForm" novalidate>
-<div class="f-group"><label for="adminUser" style="color:#2a2723;">Username *</label><input id="adminUser" name="username" type="text" autocomplete="username" required value="prakhar_admin" style="color:#0d0e10;border:1px solid #ccc;"></div>
-<div class="f-group"><label for="adminPass" style="color:#2a2723;">Password *</label><input id="adminPass" name="password" type="password" autocomplete="current-password" required placeholder="Password" style="color:#0d0e10;border:1px solid #ccc;"></div>
-<button type="submit" class="btn btn-gold" style="width:100%;">Dashboard Login</button>
+<div class="f-group"><label for="adminEmail" style="color:#2a2723;">Admin Email *</label><input id="adminEmail" name="email" type="email" autocomplete="email" required placeholder="Admin email address *" style="color:#0d0e10;border:1px solid #ccc;"></div>
+<div class="f-group" id="adminPassGroup"><label for="adminPass" style="color:#2a2723;">Password *</label><input id="adminPass" name="password" type="password" autocomplete="current-password" required placeholder="Supabase admin password *" style="color:#0d0e10;border:1px solid #ccc;"></div>
+<div class="f-group" id="adminMfaGroup" style="display:none;"><label for="adminMfaCode" style="color:#2a2723;">Authenticator App 6-Digit MFA Code *</label><input id="adminMfaCode" name="totp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6-digit TOTP code *" style="color:#0d0e10;border:1px solid #ccc;"></div>
+<button type="submit" id="adminSubmitBtn" class="btn btn-gold" style="width:100%;">Sign In with Supabase</button>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:0.8rem;">
+  <button type="button" id="adminResetBtn" style="background:none;border:none;color:#7a550e;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;">Forgot / Reset Admin Password</button>
+  <a href="login.html" style="color:#6f6a62;">Client Login →</a>
+</div>
 <p id="adminAuthStatus" class="auth-status" role="status" aria-live="polite" style="margin-top:10px;font-size:0.85rem;font-weight:700;color:#15803d;"></p></form>
 </div>
 </div></section>
@@ -140,57 +145,186 @@
       <span>मेनू खोलें</span>
     </button>
   </nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+<script src="../js/supabase-auth.js?v=1.2" defer></script>
 <script src="../js/mnc-corporate.js?v=2.7" defer></script>
 <script src="../js/main.js?v=1.6" defer></script>
 <script>
-(function() {
-  const DEFAULT_CREDS = { id: 'prakhar_admin', password: 'Prakhar#Secured2026!' };
-  const form = document.getElementById('adminLoginForm');
-  const userInput = document.getElementById('adminUser');
-  const passInput = document.getElementById('adminPass');
-  const statusEl = document.getElementById('adminAuthStatus');
+document.addEventListener('DOMContentLoaded', function() {
+  // Purge legacy client-side credential artifacts if previously saved
+  try {
+    localStorage.removeItem('prakhar_admin_creds');
+    localStorage.removeItem('prakhar_admin_logged_in');
+    localStorage.removeItem('prakhar_admin_login_time');
+  } catch (_) {}
 
-  function getStoredCreds() {
+  var form = document.getElementById('adminLoginForm');
+  var emailInput = document.getElementById('adminEmail');
+  var passGroup = document.getElementById('adminPassGroup');
+  var passInput = document.getElementById('adminPass');
+  var mfaGroup = document.getElementById('adminMfaGroup');
+  var mfaInput = document.getElementById('adminMfaCode');
+  var submitBtn = document.getElementById('adminSubmitBtn');
+  var resetBtn = document.getElementById('adminResetBtn');
+  var statusEl = document.getElementById('adminAuthStatus');
+  var pendingMfaFactorId = null;
+  var recoveryMode = window.location.hash.indexOf('type=recovery') !== -1 || window.location.search.indexOf('type=recovery') !== -1;
+
+  function setStatus(msg, isErr) {
+    if (!statusEl) return;
+    statusEl.style.color = isErr ? '#dc2626' : '#15803d';
+    statusEl.textContent = msg || '';
+  }
+
+  function isAdminUser(user) {
+    return Boolean(user && user.app_metadata && user.app_metadata.role === 'admin');
+  }
+
+  async function ensureVerifiedAdminSession(client, user) {
+    if (!isAdminUser(user)) {
+      await client.auth.signOut();
+      setStatus('Unauthorized: Account does not have Supabase Admin role.', true);
+      return false;
+    }
+    var aalRes = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+    var aalData = aalRes && aalRes.data;
+    if (aalData && aalData.nextLevel === 'aal2' && aalData.currentLevel !== 'aal2') {
+      var factorsRes = await client.auth.mfa.listFactors();
+      var totpFactors = (factorsRes && factorsRes.data && factorsRes.data.totp) || [];
+      var verifiedFactor = totpFactors.find(function (f) { return f.status === 'verified'; });
+      if (verifiedFactor) {
+        pendingMfaFactorId = verifiedFactor.id;
+        if (mfaGroup) mfaGroup.style.display = 'block';
+        if (mfaInput) { mfaInput.required = true; mfaInput.focus(); }
+        if (submitBtn) submitBtn.textContent = 'Verify 2FA Code & Open Dashboard';
+        setStatus('Enter your 6-digit Authenticator app MFA code to complete login.', false);
+        return false;
+      }
+    }
+    setStatus('Verified Admin session active. Opening dashboard...', false);
+    window.location.replace('admin/dashboard.html');
+    return true;
+  }
+
+  (async function checkExistingSession() {
+    if (!window.PrakharSupabaseAuth) return;
     try {
-      const parsed = JSON.parse(localStorage.getItem('prakhar_admin_creds') || 'null');
-      if (parsed && typeof parsed.id === 'string' && typeof parsed.password === 'string') {
-        return parsed;
+      var client = await window.PrakharSupabaseAuth.getAdminClient();
+      if (recoveryMode) {
+        if (emailInput) emailInput.closest('.f-group').style.display = 'none';
+        if (emailInput) emailInput.required = false;
+        if (passInput) {
+          passInput.placeholder = 'Enter new strong admin password (min 12 chars) *';
+          passInput.autocomplete = 'new-password';
+        }
+        if (submitBtn) submitBtn.textContent = 'Save New Admin Password';
+        setStatus('Recovery link verified. Set your new strong admin password below.', false);
+        return;
+      }
+      var res = await client.auth.getSession();
+      var session = res && res.data ? res.data.session : null;
+      if (session && session.user && isAdminUser(session.user)) {
+        await ensureVerifiedAdminSession(client, session.user);
       }
     } catch (_) {}
-    return DEFAULT_CREDS;
+  })();
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', async function() {
+      var email = emailInput ? emailInput.value.trim() : '';
+      if (!email || email.indexOf('@') === -1) {
+        setStatus('Please enter your Admin Email first, then click Forgot / Reset Password.', true);
+        if (emailInput) emailInput.focus();
+        return;
+      }
+      try {
+        var client = await window.PrakharSupabaseAuth.getAdminClient();
+        var redirectUrl = window.location.origin + '/pages/admin.html';
+        var r = await client.auth.resetPasswordForEmail(email, { redirectTo: redirectUrl });
+        if (r.error) { setStatus(r.error.message, true); return; }
+        setStatus('If that admin email exists in Supabase Auth, a password reset link was sent.', false);
+      } catch (err) {
+        setStatus((err && err.message) || 'Unable to trigger password reset.', true);
+      }
+    });
   }
 
   if (form) {
-    form.addEventListener('submit', function(e) {
+    form.addEventListener('submit', async function(e) {
       e.preventDefault();
-      const creds = getStoredCreds();
-      const enteredUser = userInput ? userInput.value.trim() : '';
-      const enteredPass = passInput ? passInput.value : '';
-
-      if (!enteredUser || !enteredPass) {
-        statusEl.style.color = '#dc2626';
-        statusEl.textContent = 'Please enter both username and password.';
+      if (!window.PrakharSupabaseAuth) {
+        setStatus('Supabase client module failed to load.', true);
         return;
       }
 
-      if (enteredUser !== creds.id || enteredPass !== creds.password) {
-        localStorage.removeItem('prakhar_admin_logged_in');
-        statusEl.style.color = '#dc2626';
-        statusEl.textContent = 'Invalid username or password.';
-        if (passInput) {
-          passInput.value = '';
-          passInput.focus();
+      try {
+        var client = await window.PrakharSupabaseAuth.getAdminClient();
+
+        if (recoveryMode) {
+          var newPwd = passInput ? passInput.value : '';
+          if (!newPwd || newPwd.length < 12) {
+            setStatus('New password must be at least 12 characters long.', true);
+            return;
+          }
+          var upRes = await client.auth.updateUser({ password: newPwd });
+          if (upRes.error) { setStatus(upRes.error.message, true); return; }
+          recoveryMode = false;
+          setStatus('Admin password updated cleanly. Please sign in now.', false);
+          window.location.replace('admin.html');
+          return;
         }
-        return;
-      }
 
-      localStorage.setItem('prakhar_admin_logged_in', 'true');
-      localStorage.setItem('prakhar_admin_login_time', new Date().toISOString());
-      statusEl.style.color = '#15803d';
-      statusEl.textContent = 'Signed in. Redirecting to dashboard...';
-      window.location.href = 'admin/dashboard.html';
+        if (pendingMfaFactorId) {
+          var code = mfaInput ? mfaInput.value.replace(/\D/g, '') : '';
+          if (code.length !== 6) {
+            setStatus('Please enter your valid 6-digit Authenticator MFA code.', true);
+            return;
+          }
+          if (submitBtn) submitBtn.disabled = true;
+          var ch = await client.auth.mfa.challengeAndVerify({ factorId: pendingMfaFactorId, code: code });
+          if (submitBtn) submitBtn.disabled = false;
+          if (ch.error) {
+            setStatus(ch.error.message || 'Invalid MFA code.', true);
+            if (mfaInput) { mfaInput.value = ''; mfaInput.focus(); }
+            return;
+          }
+          var uRes = await client.auth.getUser();
+          await ensureVerifiedAdminSession(client, uRes.data && uRes.data.user);
+          return;
+        }
+
+        var email = emailInput ? emailInput.value.trim() : '';
+        var password = passInput ? passInput.value : '';
+        if (!email || !password) {
+          setStatus('Please enter both Admin Email and Password.', true);
+          return;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Verifying with Supabase...';
+        }
+        var loginRes = await client.auth.signInWithPassword({ email: email, password: password });
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign In with Supabase';
+        }
+        if (loginRes.error || !loginRes.data || !loginRes.data.user) {
+          setStatus((loginRes.error && loginRes.error.message) || 'Invalid admin email or password.', true);
+          if (passInput) { passInput.value = ''; passInput.focus(); }
+          return;
+        }
+
+        await ensureVerifiedAdminSession(client, loginRes.data.user);
+      } catch (err) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Sign In with Supabase';
+        }
+        setStatus((err && err.message) || 'Supabase login error.', true);
+      }
     });
   }
-})();
+});
 </script>
 </body></html>

@@ -6,11 +6,83 @@ const OTP_TTL_SECONDS = 300;
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7;
 const RESEND_COOLDOWN_MS = 25 * 1000;
 const MAX_VERIFY_ATTEMPTS = 5;
+const IP_HOURLY_WINDOW_MS = 60 * 60 * 1000;
+const MAX_OTP_PER_IP_HOUR = 8;
+
+const ALLOWED_EXACT_ORIGINS = new Set([
+  'https://prakharind.com',
+  'https://www.prakharind.com',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+  'http://localhost:5500',
+  'http://127.0.0.1:5500'
+]);
 
 // Best-effort in-memory anti-abuse tracking inside warm serverless instances.
 // Cryptographic verification remains 100% stateless across cold starts/instances.
 const sendCooldownByPhone = new Map();
+const sendHitsByIp = new Map();
 const failedAttemptsByNonce = new Map();
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  if (ALLOWED_EXACT_ORIGINS.has(origin)) return true;
+  return /^https:\/\/prakharindia(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(origin);
+}
+
+function getClientIp(req) {
+  const headers = (req && req.headers) || {};
+  const xff = headers['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim()) return xff.split(',')[0].trim();
+  const realIp = headers['x-real-ip'] || headers['cf-connecting-ip'];
+  return typeof realIp === 'string' && realIp.trim() ? realIp.trim() : 'unknown';
+}
+
+function checkAndMarkIpQuota(ip) {
+  const nowMs = Date.now();
+  const key = ip || 'unknown';
+  pruneMapIfNeeded(sendHitsByIp, nowMs);
+  const existing = sendHitsByIp.get(key);
+  if (!existing || existing.expiresAt <= nowMs) {
+    sendHitsByIp.set(key, { count: 1, expiresAt: nowMs + IP_HOURLY_WINDOW_MS });
+    return { allowed: true, retryAfterSeconds: 0 };
+  }
+  if (existing.count >= MAX_OTP_PER_IP_HOUR) {
+    return {
+      allowed: false,
+      retryAfterSeconds: Math.max(1, Math.ceil((existing.expiresAt - nowMs) / 1000))
+    };
+  }
+  existing.count += 1;
+  return { allowed: true, retryAfterSeconds: 0 };
+}
+
+async function verifyTurnstileToken(token, remoteIp) {
+  const secret = (process.env.TURNSTILE_SECRET_KEY || '').trim();
+  if (!secret) {
+    return { ok: false, error: 'CAPTCHA protection is not configured on the OTP server.' };
+  }
+  if (!token || typeof token !== 'string' || token.length < 10) {
+    return { ok: false, error: 'Please complete the security CAPTCHA check before requesting OTP.' };
+  }
+  try {
+    const form = new URLSearchParams({ secret, response: token });
+    if (remoteIp && remoteIp !== 'unknown') form.set('remoteip', remoteIp);
+    const resp = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: form.toString(),
+      signal: AbortSignal.timeout(8000)
+    });
+    const out = await resp.json();
+    if (!out || out.success !== true) {
+      return { ok: false, error: 'Security CAPTCHA check failed. Please retry.' };
+    }
+    return { ok: true };
+  } catch (_) {
+    return { ok: false, error: 'Unable to verify CAPTCHA right now. Please retry.' };
+  }
+}
 
 function pruneMapIfNeeded(map, nowMs, maxEntries = 2000) {
   if (map.size <= maxEntries) return;
@@ -248,8 +320,13 @@ module.exports = {
   readJsonBody,
   sendJson,
   isHttpsRequest,
+  isAllowedOrigin,
+  getClientIp,
+  checkAndMarkIpQuota,
+  verifyTurnstileToken,
   _internals: {
     sendCooldownByPhone,
+    sendHitsByIp,
     failedAttemptsByNonce
   }
 };

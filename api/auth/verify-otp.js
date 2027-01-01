@@ -7,7 +7,8 @@ const {
   createSessionToken,
   readJsonBody,
   sendJson,
-  isHttpsRequest
+  isHttpsRequest,
+  isAllowedOrigin
 } = require('../_otp');
 
 module.exports = async function handler(req, res) {
@@ -21,6 +22,17 @@ module.exports = async function handler(req, res) {
       { ok: false, error: 'Method not allowed. Use POST.' },
       { Allow: 'POST, OPTIONS' }
     );
+  }
+
+  if (process.env.ENABLE_FAST2SMS_OTP !== 'true') {
+    return sendJson(res, 410, {
+      ok: false,
+      error: 'Legacy Fast2SMS OTP endpoint is disabled to prevent SMS pumping. Sign in via Supabase Client Portal.'
+    });
+  }
+
+  if (!isAllowedOrigin(req.headers && req.headers.origin)) {
+    return sendJson(res, 403, { ok: false, error: 'Origin not allowed.' });
   }
 
   let body;

@@ -550,8 +550,10 @@ body {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+<script src="../../js/supabase-auth.js?v=1.2" defer></script>
 </head>
-<body>
+<body style="visibility:hidden">
 
 <!-- ═══ WP ADMIN BAR ═══ -->
 <div class="wp-admin-bar">
@@ -561,7 +563,7 @@ body {
     <a href="#" onclick="event.preventDefault(); switchSection('leads')">📋 New Lead</a>
   </div>
   <div class="wp-admin-bar-right">
-    <span style="color:#8c8f94">Howdy, <strong>Administrator</strong></span>
+    <span style="color:#8c8f94">Howdy, <strong class="admin-user-display">Administrator</strong></span>
     <div class="topbar-avatar" style="width:20px;height:20px;font-size:10px;margin:0 8px;background:#2271b1;color:#fff;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;" title="Administrator">A</div>
     <a href="#" onclick="event.preventDefault(); logout()">🚪 Log Out</a>
   </div>
@@ -596,7 +598,7 @@ body {
     <button class="menu-item" data-section="settings"><span class="mi-icon">⚙️</span>Settings</button>
   </nav>
   <div class="sidebar-footer">
-    <div class="sidebar-user">Logged in as<strong>Administrator</strong></div>
+    <div class="sidebar-user">Logged in as<strong class="admin-user-display">Administrator</strong></div>
     <button class="sidebar-btn btn-view-site" onclick="window.open('../../index.html','_blank')">🌐 View Site</button>
     <button class="sidebar-btn btn-logout" onclick="logout()">🚪 Logout</button>
   </div>
@@ -961,25 +963,35 @@ body {
           <!-- Admin Account -->
           <div class="settings-panel" id="sp-admin">
             <div class="settings-field">
-              <h3>🔒 Security & Admin Credentials</h3>
-              <div class="wp-notice warning">⚠️ Updating your Admin Username or Password will immediately save the new credentials and log you out for security.</div>
+              <h3>🔒 Security &amp; Supabase Admin Credentials</h3>
+              <div class="wp-notice warning">⚠️ Admin access is secured by Supabase Auth (`role: admin`). Updating your password triggers Supabase Security Notification Emails &amp; leaked-password checks.</div>
               <div class="form-group">
-                <label>Admin Username / ID</label>
-                <input type="text" id="cfg-admin-username" placeholder="e.g. prakhar_admin" value="prakhar_admin">
+                <label>Admin Email (Supabase Auth)</label>
+                <input type="email" id="cfg-admin-username" readonly placeholder="Signed-in admin email">
               </div>
               <div class="form-group">
-                <label>Current Password *</label>
-                <input type="password" id="cfg-old-pass" placeholder="Enter current password">
-              </div>
-              <div class="form-group">
-                <label>New Password * (min 8 characters)</label>
+                <label>New Password * (min 12 characters)</label>
                 <input type="password" id="cfg-new-pass" placeholder="Enter strong new password">
               </div>
               <div class="form-group">
                 <label>Confirm New Password *</label>
                 <input type="password" id="cfg-confirm-pass" placeholder="Re-enter new password">
               </div>
-              <button class="btn btn-primary" onclick="changeAdminPass()">🔒 Update Admin Credentials</button>
+              <button class="btn btn-primary" onclick="changeAdminPass()">🔒 Update Admin Password</button>
+            </div>
+            <div class="settings-field" style="margin-top:16px;">
+              <h3>🛡️ Two-Factor Authentication (TOTP MFA)</h3>
+              <p id="mfa-status-text" style="font-size:.82rem;color:#50575e;margin-bottom:10px;">Checking MFA enrollment status...</p>
+              <button type="button" class="btn btn-primary" id="btn-enroll-mfa" onclick="enrollAdminMfa()">Enable 2FA Authenticator App</button>
+              <div id="mfa-enroll-box" style="display:none;margin-top:12px;padding:12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;">
+                <p style="font-size:.8rem;margin-bottom:8px;">Scan this QR code in Google Authenticator / 1Password, then enter the 6-digit code below:</p>
+                <img id="mfa-qr-img" alt="Supabase TOTP QR Code" width="160" height="160" style="display:block;margin-bottom:8px;border:1px solid #cbd5e1;background:#fff;padding:6px;">
+                <p id="mfa-secret-text" style="font-size:.74rem;color:#475569;word-break:break-all;margin-bottom:8px;"></p>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <input type="text" id="mfa-verify-code" maxlength="6" inputmode="numeric" placeholder="6-digit code" style="max-width:160px;">
+                  <button type="button" class="btn btn-primary" onclick="verifyAdminMfa()">Confirm 2FA</button>
+                </div>
+              </div>
             </div>
           </div>
           <!-- Pricing -->
@@ -1411,11 +1423,45 @@ body {
 
 <script>
 // ══════════════════════════════════════
-//  AUTH GUARD
+//  AUTH GUARD (SUPABASE SESSION + ROLE + MFA)
 // ══════════════════════════════════════
-if (localStorage.getItem('prakhar_admin_logged_in') !== 'true') {
-  window.location.href = '../admin.html';
-}
+try {
+  localStorage.removeItem('prakhar_admin_creds');
+  localStorage.removeItem('prakhar_admin_logged_in');
+  localStorage.removeItem('prakhar_admin_login_time');
+} catch (_) {}
+
+document.addEventListener('DOMContentLoaded', async function () {
+  if (!window.PrakharSupabaseAuth) {
+    window.location.replace('../admin.html');
+    return;
+  }
+  try {
+    const client = await window.PrakharSupabaseAuth.getAdminClient();
+    const res = await client.auth.getSession();
+    const session = res && res.data ? res.data.session : null;
+    const user = session && session.user;
+    if (!user || !user.app_metadata || user.app_metadata.role !== 'admin') {
+      if (session) await client.auth.signOut();
+      window.location.replace('../admin.html');
+      return;
+    }
+    const aal = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (aal && aal.data && aal.data.nextLevel === 'aal2' && aal.data.currentLevel !== 'aal2') {
+      window.location.replace('../admin.html');
+      return;
+    }
+    document.body.style.visibility = 'visible';
+    const emailInput = document.getElementById('cfg-admin-username');
+    if (emailInput && user.email) emailInput.value = user.email;
+    document.querySelectorAll('.admin-user-display').forEach(el => {
+      if (user.email) el.textContent = user.email;
+    });
+    if (typeof loadAdminMfaStatus === 'function') loadAdminMfaStatus();
+  } catch (_) {
+    window.location.replace('../admin.html');
+  }
+});
 
 // ══════════════════════════════════════
 //  NAVIGATION
@@ -1906,24 +1952,79 @@ function saveGeneralSettings(){
   toast('Settings saved!','success');
 }
 
-function changeAdminPass(){
-  const newId = document.getElementById('cfg-admin-username') ? document.getElementById('cfg-admin-username').value.trim() : '';
-  const old   = document.getElementById('cfg-old-pass').value;
-  const nw    = document.getElementById('cfg-new-pass').value;
-  const cf    = document.getElementById('cfg-confirm-pass').value;
-  const creds = JSON.parse(localStorage.getItem('prakhar_admin_creds')||'{"id":"prakhar_admin","password":"Prakhar#Secured2026!"}');
+let pendingEnrollFactorId = null;
 
-  if(old !== creds.password){ toast('Current password incorrect.','error'); return; }
-  if(!nw || nw.length < 8){ toast('New password must be at least 8 characters.','error'); return; }
+async function changeAdminPass(){
+  const nw = document.getElementById('cfg-new-pass').value;
+  const cf = document.getElementById('cfg-confirm-pass').value;
+  if(!nw || nw.length < 12){ toast('New password must be at least 12 characters.','error'); return; }
   if(nw !== cf){ toast('New passwords do not match.','error'); return; }
-
-  if(newId && newId.length >= 4) {
-    creds.id = newId;
+  if(!window.PrakharSupabaseAuth){ toast('Supabase client unavailable.','error'); return; }
+  try {
+    const client = await window.PrakharSupabaseAuth.getAdminClient();
+    const res = await client.auth.updateUser({ password: nw });
+    if (res.error) { toast(res.error.message || 'Password update failed.', 'error'); return; }
+    document.getElementById('cfg-new-pass').value = '';
+    document.getElementById('cfg-confirm-pass').value = '';
+    toast('Admin password updated via Supabase Auth! Logging out...','success');
+    setTimeout(logout, 1600);
+  } catch (e) {
+    toast((e && e.message) || 'Unable to update password.', 'error');
   }
-  creds.password = nw;
-  localStorage.setItem('prakhar_admin_creds', JSON.stringify(creds));
-  toast('Admin credentials updated successfully! Logging out...','success');
-  setTimeout(logout, 1600);
+}
+
+async function loadAdminMfaStatus() {
+  const statusEl = document.getElementById('mfa-status-text');
+  const btnEl = document.getElementById('btn-enroll-mfa');
+  if (!statusEl || !window.PrakharSupabaseAuth) return;
+  try {
+    const client = await window.PrakharSupabaseAuth.getAdminClient();
+    const res = await client.auth.mfa.listFactors();
+    const verified = ((res && res.data && res.data.totp) || []).filter(f => f.status === 'verified');
+    if (verified.length > 0) {
+      statusEl.textContent = '2FA Active (' + verified.length + ' verified Authenticator factor enrolled).';
+      statusEl.style.color = '#00a32a';
+      if (btnEl) btnEl.textContent = 'Add Another Authenticator Device';
+    } else {
+      statusEl.textContent = '2FA is NOT enabled yet. Enable an Authenticator App for maximum protection.';
+      statusEl.style.color = '#d63638';
+    }
+  } catch (_) {}
+}
+
+async function enrollAdminMfa() {
+  if (!window.PrakharSupabaseAuth) return;
+  try {
+    const client = await window.PrakharSupabaseAuth.getAdminClient();
+    const res = await client.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Prakhar Admin Authenticator' });
+    if (res.error || !res.data) { toast((res.error && res.error.message) || 'Unable to start 2FA setup.', 'error'); return; }
+    pendingEnrollFactorId = res.data.id;
+    const box = document.getElementById('mfa-enroll-box');
+    const qr = document.getElementById('mfa-qr-img');
+    const sec = document.getElementById('mfa-secret-text');
+    if (qr) qr.src = res.data.totp.qr_code;
+    if (sec) sec.textContent = 'Manual TOTP Key: ' + res.data.totp.secret;
+    if (box) box.style.display = 'block';
+  } catch (e) {
+    toast((e && e.message) || 'MFA enrollment failed.', 'error');
+  }
+}
+
+async function verifyAdminMfa() {
+  if (!pendingEnrollFactorId || !window.PrakharSupabaseAuth) return;
+  const code = (document.getElementById('mfa-verify-code').value || '').replace(/\D/g, '');
+  if (code.length !== 6) { toast('Enter a valid 6-digit Authenticator code.', 'error'); return; }
+  try {
+    const client = await window.PrakharSupabaseAuth.getAdminClient();
+    const res = await client.auth.mfa.challengeAndVerify({ factorId: pendingEnrollFactorId, code });
+    if (res.error) { toast(res.error.message || 'Invalid 2FA code.', 'error'); return; }
+    pendingEnrollFactorId = null;
+    document.getElementById('mfa-enroll-box').style.display = 'none';
+    toast('2FA TOTP Authenticator enabled cleanly!', 'success');
+    loadAdminMfaStatus();
+  } catch (e) {
+    toast((e && e.message) || 'MFA verification failed.', 'error');
+  }
 }
 
 function savePricingSettings(){
@@ -2057,9 +2158,16 @@ document.querySelectorAll('.modal-overlay').forEach(o=>{
 // ══════════════════════════════════════
 //  AUTH
 // ══════════════════════════════════════
-function logout(){
-  localStorage.removeItem('prakhar_admin_logged_in');
-  localStorage.removeItem('prakhar_admin_login_time');
+async function logout(){
+  try {
+    localStorage.removeItem('prakhar_admin_logged_in');
+    localStorage.removeItem('prakhar_admin_login_time');
+    localStorage.removeItem('prakhar_admin_creds');
+    if (window.PrakharSupabaseAuth) {
+      const client = await window.PrakharSupabaseAuth.getAdminClient();
+      await client.auth.signOut();
+    }
+  } catch (_) {}
   window.location.href='../admin.html';
 }
 

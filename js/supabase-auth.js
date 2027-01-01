@@ -5,8 +5,10 @@
   var DEFAULT_SUPABASE_KEY = 'sb_publishable_Ag59M6a2JMWYN7feC8p7yA_RCNU_PK4';
   var SUPABASE_CDN_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
   var AUTH_STORAGE_KEY = 'prakhar_supabase_auth';
+  var ADMIN_STORAGE_KEY = 'prakhar_admin_supabase_auth';
 
   var clientPromise = null;
+  var adminClientPromise = null;
 
   function cleanIndianPhone(raw) {
     var digits = String(raw || '').replace(/\D/g, '');
@@ -72,6 +74,31 @@
     }
   }
 
+  async function getAdminClient() {
+    if (adminClientPromise) return adminClientPromise;
+    adminClientPromise = (async function () {
+      var sdk = await loadSdkScript();
+      if (!sdk || typeof sdk.createClient !== 'function') {
+        throw new Error('Supabase SDK unavailable.');
+      }
+      var cfg = getConfig();
+      return sdk.createClient(cfg.url, cfg.key, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true,
+          storageKey: ADMIN_STORAGE_KEY
+        }
+      });
+    })();
+    try {
+      return await adminClientPromise;
+    } catch (err) {
+      adminClientPromise = null;
+      throw err;
+    }
+  }
+
   function formatProfile(user, profileRow, fallback) {
     var meta = (user && user.user_metadata) || {};
     var row = profileRow || {};
@@ -130,6 +157,16 @@
     var endpoint = cfg.url.replace(/\/+$/, '') + '/functions/v1/quick-auth';
 
     var resp;
+    var payload = {
+      mode: mode,
+      name: name,
+      phone: digits,
+      city: city,
+      goal: goal
+    };
+    if (params.captchaToken) {
+      payload.captchaToken = String(params.captchaToken);
+    }
     try {
       resp = await fetch(endpoint, {
         method: 'POST',
@@ -137,13 +174,7 @@
           'Content-Type': 'application/json',
           apikey: cfg.key
         },
-        body: JSON.stringify({
-          mode: mode,
-          name: name,
-          phone: digits,
-          city: city,
-          goal: goal
-        })
+        body: JSON.stringify(payload)
       });
     } catch (_) {
       return { ok: false, error: 'Network error connecting to Supabase server. Please retry.' };
@@ -219,12 +250,15 @@
       setStatus(statusEl, mode === 'signup' ? 'Supabase account bana rahe hain...' : 'Account check ho raha hai...', false);
 
       try {
+        var tsInput = form.querySelector('[name="cf-turnstile-response"]');
+        var captchaToken = ctx.captchaToken || (tsInput ? tsInput.value : '');
         var result = await authenticateByNameAndPhone({
           mode: mode,
           name: ctx.name,
           phone: ctx.phone,
           city: ctx.city,
-          goal: ctx.goal
+          goal: ctx.goal,
+          captchaToken: captchaToken
         });
 
         if (!result.ok) {
@@ -369,6 +403,7 @@
     DEFAULT_SUPABASE_URL: DEFAULT_SUPABASE_URL,
     cleanIndianPhone: cleanIndianPhone,
     getClient: getClient,
+    getAdminClient: getAdminClient,
     authenticateByNameAndPhone: authenticateByNameAndPhone,
     bindAuthForm: bindAuthForm,
     initLoginPage: initLoginPage,
